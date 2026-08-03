@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>५४६ - कर्मप्रवचनीयाः</title>
+    <title>५४७ - अनुर्लक्षणे</title>
     
     <!-- Google Fonts: Laila for normal text, Inknut Antiqua for special words -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,11 @@
             --card-bg: #F0E6D2;
             --white-bg: #FFFFFF;
             --text-dark: #333333;
+            
+            /* Educational Color Codes */
+            --color-karma: #0056b3; /* Blue for Karmapravachaniya */
+            --color-lakshana: #d9534f; /* Red for Lakshanam/Cause */
+            --color-phala: #28a745; /* Green for Grammatical Effect/Result */
         }
 
         body {
@@ -30,7 +35,7 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             width: 100%;
         }
 
@@ -40,6 +45,11 @@
             color: var(--primary-red);
             font-weight: 700;
         }
+
+        /* Color Coding Classes */
+        .hl-karma { color: var(--color-karma); font-weight: bold; padding: 2px 5px; background: #e6f2ff; border-radius: 5px;}
+        .hl-lakshana { color: var(--color-lakshana); font-weight: bold; padding: 2px 5px; background: #fdf0ef; border-radius: 5px;}
+        .hl-phala { color: var(--color-phala); font-weight: bold; padding: 2px 5px; background: #eafaf1; border-radius: 5px;}
 
         /* Top Title Card */
         .header-card {
@@ -59,60 +69,125 @@
             font-size: 0.9em;
             display: inline-block;
             margin-bottom: 10px;
-            font-family: 'Laila', sans-serif;
         }
 
-        /* Siddhanta Kaumudi Section */
-        .kaumudi-section {
-            background-color: var(--card-bg);
-            border: 2px solid #DEB887;
-            border-radius: 15px;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        /* Rule / Explanation Box (Dashed Border) */
-        .rule-box {
+        /* Content Boxes */
+        .content-box {
             background-color: var(--white-bg);
-            border: 2px dashed var(--primary-red);
-            border-radius: 15px;
+            border-left: 5px solid var(--primary-red);
+            border-radius: 10px;
             padding: 20px;
             margin-bottom: 20px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-
-        .rule-title {
-            text-align: center;
-            color: var(--primary-red);
-            font-weight: bold;
-            font-size: 1.2em;
-            margin-bottom: 15px;
-        }
-
-        ul.description-list {
             line-height: 1.8;
+            font-size: 1.2em;
+            text-align: justify;
+        }
+
+        .box-title {
+            color: var(--primary-red);
+            font-family: 'Inknut Antiqua', serif;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #DEB887;
+            padding-bottom: 5px;
+            text-align: left;
+        }
+
+        /* Color Legend Box */
+        .legend-box {
+            display: flex;
+            justify-content: space-around;
+            background-color: #fff8e1;
+            border: 2px solid #ffe082;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
             font-size: 1.1em;
         }
 
-        /* Sutra List Specific Style */
-        ol.sutra-list {
-            line-height: 2;
-            font-size: 1.1em;
+        /* Example Cards */
+        .example-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .example-card {
+            background-color: var(--white-bg);
+            border: 2px solid #DEB887;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            line-height: 1.7;
+            font-size: 1.15em;
+        }
+
+        .example-card h4 {
+            margin-top: 0;
+            font-size: 1.4em;
             color: var(--text-dark);
+            text-align: center;
+            background-color: #FFF3CD;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        /* Game Section */
+        .game-box {
+            background-color: #e3f2fd;
+            border: 3px dashed #2196f3;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: none;
+        }
+        .question.active { display: block; }
+
+        .options button {
+            background-color: var(--white-bg);
+            border: 2px solid #2196f3;
+            color: #2196f3;
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Laila', sans-serif;
         }
         
-        ol.sutra-list li {
-            margin-bottom: 10px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 5px;
+        .options button:hover { background-color: #2196f3; color: white; }
+        .options button.correct { background-color: var(--color-phala) !important; border-color: var(--color-phala) !important; color: white !important; }
+        .options button.wrong { background-color: var(--color-lakshana) !important; border-color: var(--color-lakshana) !important; color: white !important; }
+
+        #next-sutra-btn {
+            display: none;
+            background-color: var(--primary-red);
+            color: white;
+            font-size: 1.3em;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-family: 'Inknut Antiqua', serif;
+            animation: popIn 0.5s ease-out forwards;
+        }
+        #next-sutra-btn:hover { background-color: #600000; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
 
-        .sutra-number {
-            font-size: 0.85em;
-            color: #666;
-            margin-left: 10px;
-        }
     </style>
 </head>
 <body>
@@ -121,52 +196,181 @@
     
     <!-- Header Section -->
     <div class="header-card">
-        <div class="level-badge">सिद्धान्तकौमुदी - ५४६</div>
-        <h1 class="special-word" style="font-size: 2.5em; margin: 10px 0;">कर्मप्रवचनीयाः</h1>
-        <span style="font-size: 0.9em; color: #666;">(अष्टाध्यायी १.४.८३ - अधिकारसूत्रम्, संज्ञासूत्रम्)</span>
+        <div class="level-badge">सिद्धान्तकौमुदी - ५४७</div>
+        <h1 class="special-word" style="font-size: 2.8em; margin: 10px 0;">अनुर्लक्षणे</h1>
         
-        <div class="kaumudi-section" style="margin-top: 20px;">
-            <h3 class="special-word" style="margin-top: 0;">सिद्धान्तकौमुदी</h3>
-            <p style="font-size: 1.2em; margin-bottom: 0;">इत्यधिकृत्य ॥</p>
+        <div class="content-box" style="margin-top:20px; text-align: center; border-left: none; border-top: 5px solid var(--primary-red); padding: 15px;">
+            <p style="font-size: 1.4em; margin: 0; font-weight: 600;">लक्षणे द्योत्येऽनुरुक्तसंज्ञः स्यात् । गत्युपसर्गसंज्ञापवादः ॥</p>
         </div>
-        
-        <p style="font-size: 1.2em;">
-            <b>पदच्छेदः:</b> <span class="special-word">कर्मप्रवचनीयाः</span> (प्रथमा-बहुवचनम्)
+    </div>
+
+    <!-- Educational Color Legend -->
+    <div class="legend-box">
+        <div><span class="hl-lakshana">लक्षणम् (कारणम्)</span></div>
+        <div>+</div>
+        <div><span class="hl-karma">कर्मप्रवचनीयः (अनु)</span></div>
+        <div>=</div>
+        <div><span class="hl-phala">व्याकरण-फलम् (द्वितीया / षत्वाभावः)</span></div>
+    </div>
+
+    <!-- Intro Box with the user's exact Sanskrit text -->
+    <div class="content-box">
+        <div class="box-title">📖 सूत्रार्थः तथा विवरणम्</div>
+        <p>
+            <span class="hl-lakshana">कारणम्</span> द्योतयितुम् प्रयुक्तः <span class="hl-karma">"अनु"</span> इति शब्दः <b>कर्मप्रवचनीयसंज्ञकः</b> भवति । यथा - <b>जपम् अनु प्रावर्षत् ।</b>
+        </p>
+        <p>
+            <b>कर्मप्रवचनीयाः १.४.८३</b> अस्मिन् अधिकारे आहत्य पञ्चदशभिः सूत्रैः कर्मप्रवचनीयसंज्ञायाः विधानं क्रियते । तेषु इदं प्रथमं सूत्रम् । <span class="hl-karma">अनु</span> इत्यस्य शब्दस्य अनेन सूत्रेण कर्मप्रवचनीयसंज्ञा भवति । 
+            <span class="hl-karma">अनु</span> इति शब्दः यदा <span class="hl-lakshana">कारणम् (लक्षणम्)</span> इत्यस्य निर्देशार्थम् प्रयुज्यते, तदा सः कर्मप्रवचनीयसंज्ञः भवति - इति प्रकृतसूत्रस्य आशयः । 
+        </p>
+        <p>
+            किञ्च, अस्य <span class="hl-karma">अनु</span> इति कर्मप्रवचनीयस्य प्रयोगे कारणवाचकशब्दस्य <i>'कर्मप्रवचनीययुक्ते द्वितीया २.३.८'</i> इत्यनेन <span class="hl-phala">द्वितीयाविभक्तिः भवति</span> । उदाहरणानि एतादृशानि -
         </p>
     </div>
 
-    <!-- Explanation Section -->
-    <div class="rule-box">
-        <div class="rule-title">📖 सूत्रार्थः तथा विवरणम्</div>
-        <ul class="description-list">
-            <li>इदम् <span class="special-word">अधिकारसूत्रम्</span> तथा च <span class="special-word">संज्ञासूत्रम्</span> अस्ति।</li>
-            <li>अनेन सूत्रेण <b>'कर्मप्रवचनीयः'</b> इति विशिष्टा व्याकरणसंज्ञा दीयते। अस्य अधिकारः 'अधिरीश्वरे' (१.४.९७) पर्यन्तं प्रचलति।</li>
-            <li>ये शब्दाः (प्रादयः) साक्षात् क्रियां न दर्शयन्ति, परन्तु <b>क्रियावाचकशब्दस्य स्थाने</b> प्रयुज्यन्ते, ते <span class="special-word">कर्मप्रवचनीयाः</span> इति कथ्यन्ते।</li>
-            <li>एतेषाम् योगे उपसर्गकार्याणि अथवा गतिकार्याणि न भवन्ति।</li>
-        </ul>
+    <!-- Examples Section -->
+    <div class="box-title" style="text-align: center; font-size: 1.8em; margin-top: 30px; border-bottom: none;">चित्रसहितानि उदाहरणानि</div>
+    
+    <div class="example-grid">
+        
+        <!-- Example 1 -->
+        <div class="example-card">
+            <h4>१. देवः <span class="hl-lakshana">जपम्</span> <span class="hl-karma">अनु</span> प्रावर्षत् ।</h4>
+            <div style="text-align: center; margin-bottom: 15px;">
+                <img src="images/japa_varsha.png" alt="जपम् अनु प्रावर्षत्" style="max-width:100%; border-radius:10px;">
+            </div>
+            <p>
+                <span class="hl-lakshana">जपस्य कारणात्</span> देवः प्रसन्नः जातः, ततश्च सः वर्षाम् अकरोत् - इति अर्थः । अत्र <span class="hl-lakshana">जपम्</span> इत्यस्य कारणत्वम् / लक्षणत्वम् <span class="hl-karma">अनु</span> इति शब्देन निर्दिश्यते, अतः अत्र <span class="hl-karma">अनु</span> इति शब्दस्य <b>कर्मप्रवचनीयसंज्ञा</b> भवति । अपि च, कारणवाचकस्य जपपदार्थस्य निर्देशार्थम् अत्र <i>'कर्मप्रवचनीययुक्ते द्वितीया २.३.८'</i> इत्यनेन <span class="hl-phala">द्वितीयाविभक्तिः कृता अस्ति</span> ।
+            </p>
+        </div>
+
+        <!-- Example 2 -->
+        <div class="example-card">
+            <h4>२. देव: शाकल्यस्य <span class="hl-lakshana">संहिताम्</span> <span class="hl-karma">अनु</span> प्रावर्षत् ।</h4>
+            <div style="text-align: center; margin-bottom: 15px;">
+                <img src="images/samhita_varsha.png" alt="शाकल्यस्य संहिताम् अनु प्रावर्षत्" style="max-width:100%; border-radius:10px;">
+            </div>
+            <p>
+                शाकल्यस्य <span class="hl-lakshana">यज्ञस्य (संहितायाः) कारणात्</span> वर्षा सञ्जाता - इति अर्थः । <span class="hl-phala">संहिताम् इति द्वितीया</span> <i>'कर्मप्रवचनीययुक्ते द्वितीया २.३.८'</i> इत्यनेन सिद्ध्यति ।
+            </p>
+        </div>
+
+        <!-- Example 3 -->
+        <div class="example-card">
+            <h4>३. देव: <span class="hl-lakshana">अनडुद्यज्ञम्</span> <span class="hl-karma">अन्व</span>सिञ्चत् ।</h4>
+            <div style="text-align: center; margin-bottom: 15px;">
+                <img src="images/anadud_yajna.png" alt="अनडुद्यज्ञम् अन्वसिञ्चत्" style="max-width:100%; border-radius:10px;">
+            </div>
+            <p>
+                "अनडुद्" इत्याख्यस्य <span class="hl-lakshana">यज्ञस्य कारणात्</span> देवः अवर्षत् - इति अर्थः । <span class="hl-phala">यज्ञम्</span> इत्यत्र <i>'कर्मप्रवचनीययुक्ते द्वितीया २.३.८'</i> इत्यनेन <span class="hl-phala">द्वितीया विधीयते</span> । (अत्र उपसर्गसंज्ञायाः बाधः भवति, अतः सिञ्च्-धातोः सकारस्य <span class="hl-phala">षत्वं न भवति</span>)।
+            </p>
+        </div>
+
+        <!-- Example 4 -->
+        <div class="example-card">
+            <h4>४. देवाः <span class="hl-lakshana">अगस्त्यम्</span> <span class="hl-karma">अन्व</span>सिञ्चन् <span class="hl-phala">प्रजाः</span> ।</h4>
+            <div style="text-align: center; margin-bottom: 15px;">
+                <img src="images/agastya_varsha.png" alt="अगस्त्यम् अन्वसिञ्चन् प्रजाः" style="max-width:100%; border-radius:10px;">
+            </div>
+            <p>
+                "अगस्त्यम्" इत्याख्यस्य <span class="hl-lakshana">नक्षत्रस्य कारणात्</span> देवाः महतीं वर्षां अकुर्वन् - इति अर्थः । अत्र <span class="hl-phala">प्रजाः</span> इति कर्मपदम् अस्ति, अतः तत्र <i>'कर्मणि द्वितीया २.३.२'</i> इति द्वितीया विधीयते । <span class="hl-phala">कर्मप्रवचनीयद्वितीया</span> तु <span class="hl-lakshana">अगस्त्यम्</span> इति कारणवाचकशब्दस्य निर्देशार्थम् प्रयुक्ता अस्ति ।
+            </p>
+        </div>
+
     </div>
 
-    <!-- Sutra List Section -->
-    <div class="rule-box">
-        <div class="rule-title">📜 कर्मप्रवचनीयाधिकारे आगतानि सूत्राणि</div>
-        <ol class="sutra-list">
-            <li><span class="special-word">अनुर्लक्षणे</span> <span class="sutra-number">(१.४.८४)</span></li>
-            <li><span class="special-word">तृतीयार्थे</span> <span class="sutra-number">(१.४.८५)</span></li>
-            <li><span class="special-word">हीने</span> <span class="sutra-number">(१.४.८६)</span></li>
-            <li><span class="special-word">उपोऽधिके च</span> <span class="sutra-number">(१.४.८७)</span></li>
-            <li><span class="special-word">अपपरि वर्जने</span> <span class="sutra-number">(१.४.८८)</span></li>
-            <li><span class="special-word">आङ् मर्यादावचने</span> <span class="sutra-number">(१.४.८९)</span></li>
-            <li><span class="special-word">लक्षणेत्थम्भूताख्यानभागवीप्सासु प्रतिपर्यनवः</span> <span class="sutra-number">(१.४.९०)</span></li>
-            <li><span class="special-word">अभिरभागे</span> <span class="sutra-number">(१.४.९१)</span></li>
-            <li><span class="special-word">प्रति प्रतिनिधिप्रतिदानयोः</span> <span class="sutra-number">(१.४.९२)</span></li>
-            <li><span class="special-word">अधिपरी अनर्थकौ</span> <span class="sutra-number">(१.४.९३)</span></li>
-            <li><span class="special-word">सुः पूजायाम्</span> <span class="sutra-number">(१.४.९४)</span></li>
-            <li><span class="special-word">अतिरतिक्रमणे च</span> <span class="sutra-number">(१.४.९५)</span></li>
-            <li><span class="special-word">अपिः पदार्थसम्भावनान्ववसर्गगर्हासमुच्चयेषु</span> <span class="sutra-number">(१.४.९६)</span></li>
-        </ol>
+    <!-- Interactive Exam/Game Section -->
+    <div class="game-box" id="exam-section">
+        <h2 class="special-word" style="color:#1565c0; margin-top:0;">🎮 ज्ञान-परीक्षा (Level 1)</h2>
+        <p style="color:#666;">सर्वेषां प्रश्नानाम् उत्तरं दत्त्वा अग्रिमसूत्रं गच्छन्तु!</p>
+        
+        <!-- Question 1: Concept Based -->
+        <div class="question active" id="q1">
+            <p><b>प्रश्नः १:</b> 'अनुर्लक्षणे' इति सूत्रे 'लक्षणम्' इत्यस्य कः अर्थः?</p>
+            <div class="options">
+                <button onclick="checkAnswer(this, 1, false)">चिह्नम्</button>
+                <button onclick="checkAnswer(this, 1, true)">कारणम् (हेतुः)</button>
+                <button onclick="checkAnswer(this, 1, false)">स्वभावः</button>
+            </div>
+        </div>
+
+        <!-- Question 2: Rule Based -->
+        <div class="question" id="q2">
+            <p><b>प्रश्नः २:</b> 'अनु' शब्दस्य कर्मप्रवचनीयसंज्ञायां सत्यां कारणवाचकात् शब्दात् का विभक्तिः भवति?</p>
+            <div class="options">
+                <button onclick="checkAnswer(this, 2, false)">तृतीया</button>
+                <button onclick="checkAnswer(this, 2, false)">पञ्चमी</button>
+                <button onclick="checkAnswer(this, 2, true)">द्वितीया</button>
+            </div>
+        </div>
+
+        <!-- Question 3: Effect/Application Based -->
+        <div class="question" id="q3">
+            <p><b>प्रश्नः ३:</b> 'अन्वसिञ्चत्' इत्यत्र सिञ्च्-धातोः सकारस्य अनिष्टं 'षत्वं' किमर्थं न भवति?</p>
+            <div class="options">
+                <button onclick="checkAnswer(this, 3, true)">उपसर्गसंज्ञायाः अभावात्</button>
+                <button onclick="checkAnswer(this, 3, false)">सन्धिकारणात्</button>
+                <button onclick="checkAnswer(this, 3, false)">गतिसंज्ञायाः अभावात्</button>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div id="success-msg" style="display:none;">
+            <h3 style="color:var(--color-phala);">🌟 उत्तमम्! भवान्/भवती एतत् सूत्रं सम्यक् ज्ञातवान्/ज्ञातवती।</h3>
+            <button id="next-sutra-btn" onclick="alert('Moving to Sutra 548...')">अग्रिमसूत्रं गच्छामः ➡️</button>
+        </div>
     </div>
 
 </div>
+
+<!-- JavaScript for the Game -->
+<script>
+    let currentQuestion = 1;
+    let score = 0;
+
+    function checkAnswer(btn, qNum, isCorrect) {
+        let buttons = btn.parentElement.getElementsByTagName('button');
+        for(let b of buttons) {
+            b.disabled = true;
+            b.style.opacity = "0.7";
+            b.style.cursor = "not-allowed";
+        }
+
+        if(isCorrect) {
+            btn.classList.add('correct');
+            btn.style.opacity = "1";
+            score++;
+            
+            setTimeout(() => {
+                document.getElementById('q' + qNum).classList.remove('active');
+                if(qNum < 3) {
+                    document.getElementById('q' + (qNum + 1)).classList.add('active');
+                } else {
+                    showSuccess();
+                }
+            }, 1000);
+        } else {
+            btn.classList.add('wrong');
+            btn.style.opacity = "1";
+            
+            for(let b of buttons) {
+                if(b.getAttribute('onclick').includes('true')) {
+                    b.classList.add('correct');
+                    b.style.opacity = "1";
+                }
+            }
+            
+            alert("चिन्ता मास्तु! पुनः प्रयत्नं करोतु। (Try Again!)");
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+        }
+    }
+
+    function showSuccess() {
+        document.getElementById('success-msg').style.display = 'block';
+    }
+</script>
 
 </body>
 </html>
