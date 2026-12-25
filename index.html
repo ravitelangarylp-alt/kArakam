@@ -1,0 +1,552 @@
+
+
+index
+
+Export
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कारक-सेतुः | Kāraka-Setuḥ — Pāṇinian Kāraka Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@500;700&family=Laila:wght@400;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --surface: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5a0000;
+      --gold: #d4af37;
+      --gold-soft: #faf3dc;
+      --text-main: #2c1e18;
+      --text-muted: #5c4d45;
+      --border: #e8dcc8;
+
+      /* Karaka Palette */
+      --kriya: #800000;      --kriya-bg: #fceaea;
+      --kartr: #1565c0;      --kartr-bg: #e3f2fd;
+      --karma: #2e7d32;      --karma-bg: #e8f5e9;
+      --karana: #d84315;     --karana-bg: #fbe9e7;
+      --sampradana: #6a1b9a; --sampradana-bg: #f3e5f5;
+      --apadana: #6d4c41;    --apadana-bg: #efebe9;
+      --adhikarana: #00695c; --adhikarana-bg: #e0f2f1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skt {
+      font-family: 'Tiro Devanagari Sanskrit', 'Laila', serif;
+      letter-spacing: 0.01em;
+    }
+
+    .heading-font {
+      font-family: 'Inknut Antiqua', 'Laila', serif;
+    }
+
+    /* Header Banner */
+    header {
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 65%, #991b1b 100%);
+      color: #fff;
+      padding: 3rem 1.5rem 2.75rem;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid var(--gold);
+      color: #fde68a;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-family: 'Inknut Antiqua', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 0.4rem;
+    }
+
+    header h1 span.sub-en {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 500;
+      color: #fde68a;
+      margin-top: 0.35rem;
+      letter-spacing: 0.02em;
+    }
+
+    header p.lead {
+      max-width: 720px;
+      margin: 1rem auto 0;
+      color: #f8e8e8;
+      font-size: 0.98rem;
+    }
+
+    /* Legend Bar */
+    .legend-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      box-shadow: 0 2px 8px rgba(44, 30, 24, 0.04);
+    }
+
+    .legend-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .legend-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 0.35rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .pill-kriya      { background: var(--kriya-bg); color: var(--kriya); border-color: #f5c2c2; }
+    .pill-kartr      { background: var(--kartr-bg); color: var(--kartr); border-color: #bbdefb; }
+    .pill-karma      { background: var(--karma-bg); color: var(--karma); border-color: #c8e6c9; }
+    .pill-karana     { background: var(--karana-bg); color: var(--karana); border-color: #ffccbc; }
+    .pill-sampradana { background: var(--sampradana-bg); color: var(--sampradana); border-color: #e1bee7; }
+    .pill-apadana    { background: var(--apadana-bg); color: var(--apadana); border-color: #d7ccc8; }
+    .pill-adhikarana { background: var(--adhikarana-bg); color: var(--adhikarana); border-color: #b2dfdb; }
+
+    /* Main Content */
+    main {
+      max-width: 1080px;
+      width: 100%;
+      margin: 2.25rem auto 3rem;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-title h2 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: 1.35rem;
+    }
+
+    .section-title span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Featured Intro Card */
+    .featured-card {
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(128, 0, 0, 0.06);
+      position: relative;
+    }
+
+    .featured-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    .featured-card h3 {
+      font-size: 1.45rem;
+      color: var(--maroon);
+      margin-bottom: 0.45rem;
+    }
+
+    .featured-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 660px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--maroon);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      border: 2px solid var(--maroon);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(128, 0, 0, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--maroon-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(128, 0, 0, 0.24);
+    }
+
+    /* Grid for 6 Karakas */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--maroon);
+      border-radius: 14px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 3px 10px rgba(44, 30, 24, 0.04);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(44, 30, 24, 0.08);
+    }
+
+    .card.c-kartr      { border-top-color: var(--kartr); }
+    .card.c-karma      { border-top-color: var(--karma); }
+    .card.c-karana     { border-top-color: var(--karana); }
+    .card.c-sampradana { border-top-color: var(--sampradana); }
+    .card.c-apadana    { border-top-color: var(--apadana); }
+    .card.c-adhikarana { border-top-color: var(--adhikarana); }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.7rem;
+    }
+
+    .module-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .status-soon {
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #f3efe8;
+      color: var(--text-muted);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    .card .def-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.05rem;
+      color: var(--maroon);
+      background: var(--bg-cream);
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+      margin: 0.55rem 0 0.75rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.84rem;
+    }
+
+    .q-tag {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .btn-disabled {
+      color: #9e8f85;
+      font-weight: 600;
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.6rem 1rem;
+      background: #f5efe3;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer .skt-quote {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      color: var(--maroon);
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    @media (max-width: 720px) {
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+      .btn-primary {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="badge-top">Vyākaraṇa 2 • Interactive Self-Study Portal</div>
+      <h1>
+        <span class="skt">कारक-सेतुः</span>
+        <span class="sub-en">Kāraka-Setuḥ — Pāṇinian Kāraka Learning Hub</span>
+      </h1>
+      <p class="lead">
+        A structured, colour-coded guide to understanding how Sanskrit nouns connect with verbs through Pāṇini’s six Kārakas. Study step-by-step and test yourself with interactive exercises.
+      </p>
+    </div>
+  </header>
+
+  <div class="legend-strip">
+    <div class="legend-inner">
+      <span class="legend-label">Colour Code:</span>
+      <span class="pill pill-kriya"><span class="skt">क्रिया</span> (Verb)</span>
+      <span class="pill pill-kartr"><span class="skt">कर्ता</span> (Agent)</span>
+      <span class="pill pill-karma"><span class="skt">कर्म</span> (Object)</span>
+      <span class="pill pill-karana"><span class="skt">करणम्</span> (Instrument)</span>
+      <span class="pill pill-sampradana"><span class="skt">सम्प्रदानम्</span> (Recipient)</span>
+      <span class="pill pill-apadana"><span class="skt">अपादानम्</span> (Source)</span>
+      <span class="pill pill-adhikarana"><span class="skt">अधिकरणम्</span> (Locus)</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="section-title">
+      <h2><span class="skt">प्रथमं सोपानम्</span> — Start Here</h2>
+      <span>Recommended Foundation • 30–45 Minutes</span>
+    </div>
+
+    <div class="featured-card">
+      <div>
+        <span class="featured-tag">★ Module 0 • Active Lesson</span>
+        <h3><span class="skt">कारक-परिचयः</span> — Introduction to Kārakas</h3>
+        <p>
+          Learn what a Kāraka is (<em>यत् क्रियया अन्वेति तत् कारकम्</em>), understand the two-fold meaning of a verb root (<strong>फलम्</strong> &amp; <strong>व्यापारः</strong>), meet all six Kārakas with clear examples, and practice with interactive drills.
+        </p>
+      </div>
+      <div>
+        <a href="karaka-intro.html" class="btn-primary">
+          Open Introduction &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2><span class="skt">षट् कारकाणि</span> — Individual Kāraka Modules</h2>
+      <span>Detailed lessons uploaded progressively</span>
+    </div>
+
+    <div class="grid">
+      <article class="card c-kartr">
+        <div>
+          <div class="card-top">
+            <span class="module-num">Module 1</span>
+            <span class="status-soon">Upcoming</span>
+          </div>
+          <h3><span class="skt">कर्तृ-कारकम्</span> (Kartṛ)</h3>
+          <div class="def-skt">व्यापाराश्रयः कर्ता।</div>
+          <p>The independent agent who initiates and carries out the activity (<em>स्वतन्त्रः कर्ता</em>) and Prathamā Vibhakti.</p>
+        </div>
+        <div class="card-footer">
+          <span class="q-tag">Ask: <span class="skt">कः / का?</span></span>
+          <span class="btn-disabled">Coming Soon</span>
+        </div>
+      </article>
+
+      <article class="card c-karma">
+        <div>
+          <div class="card-top">
+            <span class="module-num">Module 2</span>
+            <span class="status-soon">Upcoming</span>
+          </div>
+          <h3><span class="skt">कर्म-कारकम्</span> (Karma)</h3>
+          <div class="def-skt">फलाश्रयः कर्म।</div>
+          <p>The locus of the result of an action, key Pāṇinian sūtras (<em>कर्तुरीप्सिततमं कर्म</em>), and special Dvitīyā usages.</p>
+        </div>
+        <div class="card-footer">
+          <span class="q-tag">Ask: <span class="skt">किम् / कम्?</span></span>
+          <span class="btn-disabled">Coming Soon</span>
+        </div>
+      </article>
+
+      <article class="card c-karana">
+        <div>
+          <div class="card-top">
+            <span class="module-num">Module 3</span>
+            <span class="status-soon">Upcoming</span>
+          </div>
+          <h3><span class="skt">करण-कारकम्</span> (Karaṇa)</h3>
+          <div class="def-skt">यस्य व्यापारस्य समनन्तरं फलं सिध्यति तत् करणम्।</div>
+          <p>The most effective instrument (<em>साधकतमं करणम्</em>) and Tṛtīyā Vibhakti rules including <em>सहयुक्तेऽप्रधाने</em>.</p>
+        </div>
+        <div class="card-footer">
+          <span class="q-tag">Ask: <span class="skt">केन / कया?</span></span>
+          <span class="btn-disabled">Coming Soon</span>
+        </div>
+      </article>
+
+      <article class="card c-sampradana">
+        <div>
+          <div class="card-top">
+            <span class="module-num">Module 4</span>
+            <span class="status-soon">Upcoming</span>
+          </div>
+          <h3><span class="skt">सम्प्रदान-कारकम्</span> (Sampradāna)</h3>
+          <div class="def-skt">देयद्रव्योद्देश्यं सम्प्रदानम्।</div>
+          <p>The intended recipient of giving, along with special Caturthī usages (<em>रुच्यर्थानाम्, क्रुधद्रुह...</em>).</p>
+        </div>
+        <div class="card-footer">
+          <span class="q-tag">Ask: <span class="skt">कस्मै / कस्यै?</span></span>
+          <span class="btn-disabled">Coming Soon</span>
+        </div>
+      </article>
+
+      <article class="card c-apadana">
+        <div>
+          <div class="card-top">
+            <span class="module-num">Module 5</span>
+            <span class="status-soon">Upcoming</span>
+          </div>
+          <h3><span class="skt">अपादान-कारकम्</span> (Apādāna)</h3>
+          <div class="def-skt">विभागाश्रयः अपादानम्।</div>
+          <p>The fixed point of separation (<em>ध्रुवमपायेऽपादानम्</em>), fear, learning, and origin with Pañcamī Vibhakti.</p>
+        </div>
+        <div class="card-footer">
+          <span class="q-tag">Ask: <span class="skt">कस्मात्?</span></span>
+          <span class="btn-disabled">Coming Soon</span>
+        </div>
+      </article>
+
+      <article class="card c-adhikarana">
+        <div>
+          <div class="card-top">
+            <span class="module-num">Module 6</span>
+            <span class="status-soon">Upcoming</span>
+          </div>
+          <h3><span class="skt">अधिकरण-कारकम्</span> (Adhikaraṇa)</h3>
+          <div class="def-skt">कर्तुः कर्मणः वा आधारः अधिकरणम्।</div>
+          <p>The spatial or temporal locus (<em>आधारोऽधिकरणम्</em>) — its three types and Saptamī Vibhakti usages.</p>
+        </div>
+        <div class="card-footer">
+          <span class="q-tag">Ask: <span class="skt">कुत्र / कस्मिन्?</span></span>
+          <span class="btn-disabled">Coming Soon</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="skt-quote">यत् क्रियया अन्वेति तत् कारकम्।</div>
+    <div>Kāraka-Setuḥ • Interactive Sanskrit Grammar Companion</div>
+  </footer>
+
+</body>
+</html>
