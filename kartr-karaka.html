@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कर्तृ-कारकम् | Kartṛ-Kārakam — Kāraka-Setuḥ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@500;700&family=Laila:wght@400;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --surface: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5a0000;
+      --gold: #d4af37;
+      --gold-soft: #faf3dc;
+      --text-main: #2c1e18;
+      --text-muted: #5c4d45;
+      --border: #e8dcc8;
+
+      /* Karaka & Vibhakti Palette */
+      --kriya: #800000;      --kriya-bg: #fceaea;
+      --kartr: #1565c0;      --kartr-bg: #e3f2fd;
+      --karma: #2e7d32;      --karma-bg: #e8f5e9;
+      --tritiya: #d84315;    --tritiya-bg: #fbe9e7;
+      --shashthi: #6a1b9a;   --shashthi-bg: #f3e5f5;
+      --sutra-bg: #fff8e7;
+
+      --ok: #1b5e20;         --ok-bg: #e8f5e9;
+      --err: #b71c1c;        --err-bg: #ffebee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+
+    .skt {
+      font-family: 'Tiro Devanagari Sanskrit', 'Laila', serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Top Nav */
+    .topbar {
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: #fde68a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .topbar-title {
+      font-family: 'Inknut Antiqua', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .btn-print {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(253, 230, 138, 0.65);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-print:hover { background: rgba(255,255,255,0.24); }
+
+    /* Sticky Legend */
+    .sticky-legend {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      box-shadow: 0 2px 10px rgba(44, 30, 24, 0.05);
+    }
+
+    .legend-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.48rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .c-kriya    { background: var(--kriya-bg); color: var(--kriya); border-color: #f5c2c2; }
+    .c-prathama { background: var(--kartr-bg); color: var(--kartr); border-color: #bbdefb; }
+    .c-tritiya  { background: var(--tritiya-bg); color: var(--tritiya); border-color: #ffccbc; }
+    .c-shashthi { background: var(--shashthi-bg); color: var(--shashthi); border-color: #e1bee7; }
+    .c-karma    { background: var(--karma-bg); color: var(--karma); border-color: #c8e6c9; }
+
+    .w {
+      display: inline-block;
+      padding: 0.06rem 0.45rem;
+      border-radius: 6px;
+      font-weight: 700;
+      margin: 0 0.06rem;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 980px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .hero-box {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-box h1 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.85rem;
+      box-shadow: 0 4px 14px rgba(44, 30, 24, 0.04);
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: #fde68a;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .sec-header h2 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: 1.24rem;
+      line-height: 1.35;
+    }
+
+    /* Definition & Sutra Banner */
+    .sutra-box {
+      background: var(--sutra-bg);
+      border-left: 5px solid var(--maroon);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.9rem 0 1.15rem;
+    }
+
+    .sutra-line {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .sutra-ref {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .simple-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.08rem;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .simple-en {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Two-column compare */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .compare-card {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+
+    .compare-card.blue-top   { border-top: 4px solid var(--kartr); }
+    .compare-card.orange-top { border-top: 4px solid var(--tritiya); }
+    .compare-card.purple-top { border-top: 4px solid var(--shashthi); }
+    .compare-card.green-top  { border-top: 4px solid var(--karma); }
+
+    .compare-card h4 {
+      font-size: 0.96rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .ex-big {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.28rem;
+      margin: 0.4rem 0;
+    }
+
+    /* Doubt / Hook Box */
+    .doubt-box {
+      background: linear-gradient(135deg, #fff9ec 0%, #fef3d6 100%);
+      border: 2px dashed var(--gold);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem;
+      margin-top: 1.25rem;
+    }
+
+    .doubt-title {
+      font-weight: 700;
+      color: var(--maroon);
+      font-size: 1.04rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-reveal {
+      margin-top: 0.75rem;
+      background: var(--maroon);
+      color: #fff;
+      border: none;
+      padding: 0.58rem 1.15rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-reveal:hover { background: var(--maroon-dark); }
+
+    .reveal-panel {
+      display: none;
+      margin-top: 0.9rem;
+      background: #fff;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.94rem;
+    }
+
+    .reveal-panel.show { display: block; }
+
+    /* Tabs */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1rem 0;
+    }
+
+    .tab-btn {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 0.52rem 1.05rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Sub-rule Blocks */
+    .sub-block {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .sub-block h3 {
+      font-size: 1.1rem;
+      color: var(--maroon);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ex-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .ex-list li {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    .ex-list .l-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.14rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .ex-list .l-en {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Exception alert */
+    .alert-box {
+      background: #fff5f5;
+      border: 1.5px solid #f5c2c2;
+      border-left: 5px solid var(--maroon);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-top: 1rem;
+    }
+
+    .alert-box h4 {
+      color: var(--maroon);
+      font-size: 0.96rem;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Toggle form chips */
+    .form-toggle-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.75rem 0;
+    }
+
+    .chip-btn {
+      background: #fff;
+      border: 1.5px solid var(--shashthi);
+      color: var(--shashthi);
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--shashthi);
+      color: #fff;
+    }
+
+    /* Cheat Sheet Table */
+    .table-wrap { overflow-x: auto; margin-top: 0.8rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--maroon);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: var(--bg-cream); }
+
+    /* Live Class Games */
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.75rem 1.1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .score-text {
+      font-weight: 700;
+      color: var(--maroon);
+      font-size: 1rem;
+    }
+
+    .btn-reset {
+      background: #fff;
+      color: var(--maroon);
+      border: 1px solid var(--maroon);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover { background: var(--maroon); color: #fff; }
+
+    .game-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .game-tab {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .game-tab.active {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+
+    .game-panel { display: none; }
+    .game-panel.active { display: block; }
+
+    .game-intro {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .q-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-prompt {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .opt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .opt-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--maroon);
+      background: var(--gold-soft);
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .fb {
+      margin-top: 0.55rem;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .fb.show { display: block; }
+    .fb.ok { color: var(--ok); }
+    .fb.err { color: var(--err); }
+
+    @media print {
+      .topbar, .sticky-legend, .btn-print, .btn-reset, .btn-reveal, .game-tabs { display: none !important; }
+      .reveal-panel, .tab-panel, .game-panel { display: block !important; }
+      body { background: #fff; }
+      .section-card { box-shadow: none; break-inside: avoid; border-color: #ccc; }
+    }
+
+    @media (max-width: 700px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .section-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-link">&larr; Back to Kāraka-Setuḥ</a>
+      <div class="topbar-title"><span class="skt">कर्तृ-कारकम्</span> • Module 1</div>
+      <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <div class="sticky-legend">
+    <div class="legend-inner">
+      <span class="pill c-kriya"><span class="skt">क्रिया</span> Verb</span>
+      <span class="pill c-prathama"><span class="skt">प्रथमा</span> (अभिहितः कर्ता)</span>
+      <span class="pill c-tritiya"><span class="skt">तृतीया</span> (अनभिहितः कर्ता)</span>
+      <span class="pill c-shashthi"><span class="skt">षष्ठी</span> (कृद्योगे)</span>
+      <span class="pill c-karma"><span class="skt">कर्म</span> Object</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero-box">
+      <span class="hero-tag">Module 1 • Classroom Teaching &amp; Self-Study Tool</span>
+      <h1><span class="skt">कर्तृ-कारकम्</span> (Kartṛ-Kārakam)</h1>
+      <p>From “Who is the Kartā?” to <em>Anabhihite</em> and all three Vibhaktis of Kartā (Prathamā, Tṛtīyā &amp; Ṣaṣṭhī)</p>
+    </div>
+
+    <!-- SECTION 1: WHAT IS KARTA + THE BIG QUESTION -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">1</span>
+        <h2><span class="skt">कः नाम कर्ता?</span> — Who is the Kartā?</h2>
+      </div>
+
+      <div class="sutra-box">
+        <div class="sutra-line">
+          <span>स्वतन्त्रः कर्ता</span>
+          <span class="sutra-ref">अष्टाध्यायी 1.4.54</span>
+        </div>
+        <div class="simple-skt">
+          <strong>सरल-संस्कृतम्:</strong> व्यापाराश्रयः कर्ता। क्रियायां यः मुख्यः स्वतन्त्रः च भवति, सः <strong>कर्ता</strong> इति उच्यते।
+        </div>
+        <div class="simple-en">
+          <strong>English:</strong> The Kartā is the locus of the activity (<em>vyāpāra</em>) — the independent, primary doer who initiates and carries out the action.
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card blue-top">
+          <h4 style="color:var(--kartr);">Example 1</h4>
+          <div class="ex-big"><span class="w c-prathama">रामः</span> <span class="w c-karma">वनं</span> <span class="w c-kriya">गच्छति</span>।</div>
+          <p class="simple-en">Rāma goes to the forest. (<strong>कः गच्छति?</strong> → रामः)</p>
+        </div>
+        <div class="compare-card blue-top">
+          <h4 style="color:var(--kartr);">Example 2</h4>
+          <div class="ex-big"><span class="w c-prathama">बालकः</span> <span class="w c-karma">पुस्तकं</span> <span class="w c-kriya">पठति</span>।</div>
+          <p class="simple-en">The boy reads a book. (<strong>कः पठति?</strong> → बालकः)</p>
+        </div>
+      </div>
+
+      <!-- THE CLASSROOM DOUBT / HOOK -->
+      <div class="doubt-box">
+        <div class="doubt-title">🤔 <span class="skt">एकः संशयः!</span> (A Classroom Puzzle — Pause &amp; Think!)</div>
+        <p style="font-size:0.94rem; margin-bottom:0.65rem;">
+          Look at these two sentences side by side. In <strong>both</strong> sentences, <strong>Rāma</strong> is the doer (Kartā):
+        </p>
+        <div class="compare-grid" style="margin:0.5rem 0;">
+          <div style="background:#fff; padding:0.75rem 1rem; border-radius:10px; border:1px solid var(--border);">
+            <div class="ex-big" style="margin:0;"><span class="w c-prathama">रामः</span> वनं <span class="w c-kriya">गच्छति</span>।</div>
+            <div class="simple-en">Here Kartā is in <strong>Prathamā (1st Case)</strong>.</div>
+          </div>
+          <div style="background:#fff; padding:0.75rem 1rem; border-radius:10px; border:1px solid var(--border);">
+            <div class="ex-big" style="margin:0;"><span class="w c-tritiya">रामेण</span> वनं <span class="w c-kriya">गम्यते</span>।</div>
+            <div class="simple-en">Here Kartā is in <strong>Tṛtīyā (3rd Case)</strong>!</div>
+          </div>
+        </div>
+        <p class="simple-skt" style="margin-top:0.5rem;">
+          <strong>प्रश्नः:</strong> उभयत्र रामः एव कर्ता। तर्हि एकदा प्रथमा, एकदा तृतीया किमर्थम्?
+        </p>
+        <p class="simple-en">
+          <em>If Rāma is the Kartā in both sentences, why does he take Prathamā in the first and Tṛtīyā in the second?</em>
+        </p>
+        <button class="btn-reveal" onclick="toggleReveal('doubt-ans', this)">उत्तरं पश्यतु (Reveal the Key)</button>
+        <div class="reveal-panel" id="doubt-ans">
+          <strong style="color:var(--maroon);">The Answer lies in one powerful Pāṇinian rule: <span class="skt" style="font-size:1.15rem;">अनभिहिते (2.3.1)</span>!</strong><br>
+          In Pāṇinian grammar, a case-ending (like Tṛtīyā for Kartā) is added <em>only if</em> that Kāraka has <strong>not already been expressed</strong> by the verb or suffix. Let us see how this works below!
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ANABHIHITE -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">2</span>
+        <h2><span class="skt">‘अनभिहिते’</span> — The Master Key (Abhihita vs Anabhihita)</h2>
+      </div>
+
+      <div class="sutra-box">
+        <div class="sutra-line">
+          <span>अनभिहिते</span>
+          <span class="sutra-ref">अधिकारसूत्रम् 2.3.1</span>
+        </div>
+        <div class="simple-skt">
+          <strong>अर्थः:</strong> अभिहितः = उक्तः (already expressed)। अनभिहितः = अनुक्तः (not expressed).<br>
+          • यदि कर्ता प्रत्ययेन <strong>उक्तः (अभिहितः)</strong>, तर्हि तत्र <span class="w c-prathama">प्रथमा</span> भवति।<br>
+          • यदि कर्ता प्रत्ययेन <strong>न उक्तः (अनभिहितः)</strong>, तर्हि तत्र <span class="w c-tritiya">तृतीया</span> (वा <span class="w c-shashthi">षष्ठी</span>) भवति।
+        </div>
+        <div class="simple-en">
+          <strong>English:</strong> Pāṇini avoids saying the same thing twice! If a suffix has already expressed the Kartā (<em>Abhihita</em>), the noun simply takes <strong>Prathamā</strong>. If the suffix has <em>not</em> expressed the Kartā (<em>Anabhihita</em>), the noun takes <strong>Tṛtīyā</strong> (or <strong>Ṣaṣṭhī</strong>).
+        </div>
+      </div>
+
+      <p style="font-size:0.93rem; color:var(--text-muted);">
+        In this lesson, we focus on the <strong>two main ways</strong> a suffix expresses (or does not express) Kartā: <strong>तिङ् (Verb endings)</strong> and <strong>कृत् (Primary suffixes)</strong>. Click the tabs to compare:
+      </p>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('ana', 'ting', this)">1. <span class="skt">तिङ्-प्रत्ययः</span> (Verb Endings)</button>
+        <button class="tab-btn" onclick="switchTab('ana', 'krt', this)">2. <span class="skt">कृत्-प्रत्ययः</span> (Primary Suffixes)</button>
+      </div>
+
+      <div class="tab-panel active" id="ana-ting">
+        <div class="compare-grid">
+          <div class="compare-card blue-top">
+            <h4 style="color:var(--kartr);">कर्ता अभिहितः (Expressed by तिङ्)</h4>
+            <div class="ex-big"><span class="w c-prathama">रामः</span> <span class="w c-karma">ग्रामं</span> <span class="w c-kriya">गच्छति</span>।</div>
+            <p class="simple-skt">अत्र <strong>तिप्</strong>-प्रत्ययः कर्तारम् उक्तवान्।</p>
+            <p class="simple-en">The active ending <strong>-ति</strong> already expresses the Kartā (<em>Abhihita</em>) → hence <strong>रामः (Prathamā)</strong>.</p>
+          </div>
+          <div class="compare-card orange-top">
+            <h4 style="color:var(--tritiya);">कर्ता अनभिहितः (Not expressed by तिङ्)</h4>
+            <div class="ex-big"><span class="w c-tritiya">रामेण</span> <span class="w c-karma">ग्रामः</span> <span class="w c-kriya">गम्यते</span>।</div>
+            <p class="simple-skt">अत्र <strong>ते</strong>-प्रत्ययः कर्म उक्तवान्, न कर्तारम्।</p>
+            <p class="simple-en">The passive ending <strong>-ते</strong> expresses the Karma, leaving Kartā unexpressed (<em>Anabhihita</em>) → hence <strong>रामेण (Tṛtīyā)</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="ana-krt">
+        <div class="compare-grid">
+          <div class="compare-card blue-top">
+            <h4 style="color:var(--kartr);">कर्ता अभिहितः (Expressed by कृत्)</h4>
+            <div class="ex-big"><span class="w c-prathama">रामः</span> पाठकः। / <span class="w c-prathama">रामः</span> पठितवान्।</div>
+            <p class="simple-skt">अत्र <strong>ण्वुल् / क्तवतु</strong> प्रत्ययः कर्तारम् उक्तवान्।</p>
+            <p class="simple-en">Suffixes like <strong>ण्वुल् (-अक)</strong> and <strong>क्तवतु (-तवत्)</strong> denote the doer → Kartā is <em>Abhihita</em> → <strong>Prathamā</strong>.</p>
+          </div>
+          <div class="compare-card orange-top">
+            <h4 style="color:var(--tritiya);">कर्ता अनभिहितः (Not expressed by कृत्)</h4>
+            <div class="ex-big"><span class="w c-tritiya">रामेण</span> ग्रन्थः पठितः। / <span class="w c-shashthi">रामस्य</span> पठनम्।</div>
+            <p class="simple-skt">अत्र <strong>क्त / ल्युट्</strong> प्रत्ययः कर्म वा भावं वा उक्तवान्।</p>
+            <p class="simple-en"><strong>क्त</strong> expresses Karma and <strong>ल्युट्</strong> expresses action (Bhāva) → Kartā is <em>Anabhihita</em> → <strong>Tṛtīyā / Ṣaṣṭhī</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THREE VIBHAKTIS OF KARTA -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">3</span>
+        <h2><span class="skt">कर्तुः तिस्रः विभक्तयः</span> — Prathamā, Tṛtīyā &amp; Ṣaṣṭhī</h2>
+      </div>
+
+      <!-- 3A. PRATHAMA -->
+      <div class="sub-block" style="border-left: 5px solid var(--kartr);">
+        <h3>A. <span class="w c-prathama skt">प्रथमा विभक्तिः</span> — When Kartā is Abhihita</h3>
+        <div class="sutra-box" style="margin:0.6rem 0;">
+          <div class="sutra-line">
+            <span>प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा</span>
+            <span class="sutra-ref">2.3.46</span>
+          </div>
+          <div class="simple-skt">
+            कर्तुः प्रथमा विभक्तिः न कर्त्रर्थे, अपितु <strong>प्रातिपदिकार्थे</strong> भवति। प्रवृत्तिनिमित्तं व्यक्तिश्च प्रातिपदिकार्थः।
+          </div>
+          <div class="simple-en">
+            Prathamā is <strong>not</strong> added to express the meaning of “Kartā”. When Kartā is already expressed (<em>abhihita</em>), Prathamā simply names the base stem meaning (<em>prātipadikārtha</em>).
+          </div>
+        </div>
+
+        <div class="alert-box" style="background:#f4f8ff; border-color:#bbdefb; border-left-color:var(--kartr);">
+          <h4 style="color:var(--kartr);">✨ Special Usage: <span class="skt">‘इति’ शब्दस्य प्रयोगे प्रथमा</span> (Prathamā with <em>iti</em>)</h4>
+          <p class="simple-skt">इति-शब्दस्य प्रयोगे प्रथमा विभक्तिः भवति। इति-शब्देन अर्थः अपि परिवर्तते।</p>
+          <p class="simple-en" style="margin-bottom:0.6rem;">When quoting a word with <strong>इति</strong>, Prathamā is used, and the meaning shifts to “uttered the word itself”:</p>
+          <div class="compare-grid" style="margin:0;">
+            <div style="background:#fff; padding:0.7rem 0.9rem; border-radius:8px; border:1px solid var(--border);">
+              <div class="ex-big" style="font-size:1.15rem; margin:0;">महेशः <span class="w c-karma">रामम्</span> उक्तवान्।</div>
+              <div class="simple-en">No <em>iti</em> → Dvitīyā: “Maheśa spoke <em>to Rāma</em>.”</div>
+            </div>
+            <div style="background:#fff; padding:0.7rem 0.9rem; border-radius:8px; border:1px solid var(--border);">
+              <div class="ex-big" style="font-size:1.15rem; margin:0;">महेशः <span class="w c-prathama">‘रामः’</span> इति उक्तवान्।</div>
+              <div class="simple-en">With <em>iti</em> → Prathamā: “Maheśa uttered the word <em>‘Rāmaḥ’</em>.”</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3B. TRITIYA -->
+      <div class="sub-block" style="border-left: 5px solid var(--tritiya);">
+        <h3>B. <span class="w c-tritiya skt">तृतीया विभक्तिः</span> — When Kartā is Anabhihita</h3>
+        <div class="sutra-box" style="margin:0.6rem 0;">
+          <div class="sutra-line">
+            <span>कर्तृकरणयोस्तृतीया</span>
+            <span class="sutra-ref">2.3.18</span>
+          </div>
+          <div class="simple-skt">अनभिहिते कर्तरि (तथा करणे च) तृतीया विभक्तिः भवति।</div>
+          <div class="simple-en">When the Kartā is <em>unexpressed</em> (Anabhihita — as in Karmaṇi or Bhāve Prayoga), it takes <strong>Tṛtīyā</strong>.</div>
+        </div>
+        <ul class="ex-list">
+          <li><span class="l-skt"><span class="w c-tritiya">रामेण</span> ग्रन्थः <span class="w c-kriya">पठ्यते</span>।</span><span class="l-en">The book is read by Rāma. (Karmaṇi)</span></li>
+          <li><span class="l-skt"><span class="w c-tritiya">बालकेन</span> <span class="w c-kriya">हस्यते</span>।</span><span class="l-en">It is laughed by the boy. (Bhāve)</span></li>
+        </ul>
+      </div>
+
+      <!-- 3C. SHASHTHI -->
+      <div class="sub-block" style="border-left: 5px solid var(--shashthi); margin-bottom:0;">
+        <h3>C. <span class="w c-shashthi skt">षष्ठी विभक्तिः</span> — कृद्योगे षष्ठी (With Kṛdantas &amp; Kṛtyas)</h3>
+
+        <!-- 3C-1 -->
+        <div class="sutra-box" style="margin:0.6rem 0;">
+          <div class="sutra-line">
+            <span>कर्तृकर्मणोः कृति</span>
+            <span class="sutra-ref">2.3.65</span>
+          </div>
+          <div class="simple-skt">
+            कृदन्तानां योगे अनभिहिते कर्तरि कर्मणि च षष्ठी विभक्तिः भवति। (मुख्यतया <strong>भावाधिकारे कृत्-प्रत्ययाः</strong> तथा <strong>कर्त्रर्थकौ ण्वुल्-तृच् प्रत्ययौ</strong>।)
+          </div>
+          <div class="simple-en">
+            In connection with Kṛdantas (specifically Bhāva suffixes like <em>घञ्, ल्युट्, क्तिन्</em> and agentive <em>ण्वुल्, तृच्</em>), an unexpressed Kartā or Karma takes <strong>Ṣaṣṭhī</strong>.
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card purple-top" style="background:#fff;">
+            <h4 style="color:var(--shashthi);">① भावे कृत्-प्रत्ययः → अनभिहिते कर्तरि षष्ठी</h4>
+            <p class="simple-en" style="margin-bottom:0.5rem;">Suffix expresses <em>Bhāva</em> (action); hence Kartā is Anabhihita → Ṣaṣṭhī:</p>
+            <div class="skt" style="font-size:1.1rem; line-height:1.85;">
+              १. <span class="w c-shashthi">कृष्णस्य</span> कृतिः। <span class="simple-en">(Kṛṣṇa’s creation)</span><br>
+              २. <span class="w c-shashthi">बालकस्य</span> पठनम्। <span class="simple-en">(The boy’s reading)</span><br>
+              ३. <span class="w c-shashthi">भक्तस्य</span> नमनम्। <span class="simple-en">(The devotee’s bowing)</span><br>
+              ४. <span class="w c-shashthi">छात्रस्य</span> जिज्ञासा। <span class="simple-en">(The student’s desire to know)</span>
+            </div>
+          </div>
+          <div class="compare-card green-top" style="background:#fff;">
+            <h4 style="color:var(--karma);">② कर्तरि ण्वुल् / तृच् → अनभिहिते कर्मणि षष्ठी</h4>
+            <p class="simple-en" style="margin-bottom:0.5rem;">Kartā is Abhihita (Prathamā); Karma is Anabhihita → Ṣaṣṭhī:</p>
+            <div class="skt" style="font-size:1.1rem; line-height:1.85;">
+              ५. <span class="w c-prathama">उपाध्यायः</span> <span class="w c-shashthi">श्लोकस्य</span> पाठकः। <span class="simple-en">(Reciter of the verse)</span><br>
+              ६. <span class="w c-prathama">हरीशः</span> <span class="w c-shashthi">गृहस्य</span> निर्माता। <span class="simple-en">(Builder of the house)</span><br>
+              ७. <span class="w c-prathama">भगवान्</span> <span class="w c-shashthi">जगतः</span> कर्ता। <span class="simple-en">(Creator of the world)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3C-2 Ubhayaprapti -->
+        <div class="sutra-box" style="margin:1.1rem 0 0.6rem;">
+          <div class="sutra-line">
+            <span>उभयप्राप्तौ कर्मणि</span>
+            <span class="sutra-ref">2.3.66</span>
+          </div>
+          <div class="simple-skt">
+            यदि एकस्मिन् एव वाक्ये <strong>कर्ता कर्म उभयमपि अनभिहितम्</strong>, तर्हि <strong>कर्मणः नित्यं षष्ठी</strong>, <strong>कर्तुः विकल्पेन तृतीया वा षष्ठी</strong> भवति।
+          </div>
+          <div class="simple-en">
+            When <em>both</em> Kartā and Karma are unexpressed in the same phrase, Karma <strong>must</strong> take Ṣaṣṭhī, while Kartā optionally takes <strong>Tṛtīyā or Ṣaṣṭhī</strong>.
+          </div>
+        </div>
+
+        <div class="form-toggle-bar">
+          <span style="font-size:0.86rem; font-weight:600; color:var(--text-muted);">View Kartā in:</span>
+          <button class="chip-btn active" onclick="toggleUbhaya('both', this)">Both Forms</button>
+          <button class="chip-btn" onclick="toggleUbhaya('tritiya', this)">तृतीया Only</button>
+          <button class="chip-btn" onclick="toggleUbhaya('shashthi', this)">षष्ठी Only</button>
+        </div>
+
+        <ul class="ex-list" id="ubhaya-list">
+          <!-- Populated by JS -->
+        </ul>
+
+        <!-- Exception: 'a' pratyaya -->
+        <div class="alert-box">
+          <h4>⚠️ <span class="skt">अपवादः (Exception) — ‘अ’ प्रत्ययस्य योगे</span> (स्त्रियां क्तिन् 3.3.94)</h4>
+          <p class="simple-skt">
+            ‘स्त्रियां क्तिन्’ अधिकारे पठितः यः <strong>‘अ’-प्रत्ययः</strong> (यथा <em>जिज्ञासा, पिपठिषा</em>), तदन्तस्य प्रयोगे <strong>कर्तुः नित्यं षष्ठी</strong> एव भवति (तृतीया न भवति)।
+          </p>
+          <p class="simple-en" style="margin-bottom:0.55rem;">
+            With feminine <em>-अ</em> nouns (desideratives like <em>जिज्ञासा, पिपठिषा</em>), Kartā takes <strong>obligatory Ṣaṣṭhī</strong> (Tṛtīyā is NOT permitted):
+          </p>
+          <ul class="ex-list" style="margin-top:0.35rem;">
+            <li><span class="l-skt"><span class="w c-shashthi">छात्रस्य</span> <span class="w c-shashthi">श्लोकस्य</span> जिज्ञासा।</span><span class="l-en">✓ छात्रस्य (✗ न छात्रेण)</span></li>
+            <li><span class="l-skt"><span class="w c-shashthi">महेशस्य</span> <span class="w c-shashthi">गीतस्य</span> पिपठिषा।</span><span class="l-en">✓ महेशस्य (✗ न महेशेन)</span></li>
+          </ul>
+        </div>
+
+        <!-- 3C-3 Krtya -->
+        <div class="sutra-box" style="margin:1.15rem 0 0.6rem;">
+          <div class="sutra-line">
+            <span>कृत्यानां कर्तरि वा</span>
+            <span class="sutra-ref">2.3.71</span>
+          </div>
+          <div class="simple-skt">
+            कृत्यप्रत्ययानां (<em>तव्यत्, अनीयर्, यत्</em> इत्यादीनां) योगे कर्तरि <strong>विकल्पेन षष्ठी वा तृतीया</strong> भवति।
+          </div>
+          <div class="simple-en">
+            With Kṛtya suffixes (<em>-तव्य, -अनीय, -य</em> meaning “ought to be done”), the Kartā optionally takes <strong>Tṛtīyā or Ṣaṣṭhī</strong>.
+          </div>
+        </div>
+
+        <ul class="ex-list">
+          <li><span class="l-skt">लोकहितं <span class="w c-tritiya">मया</span> / <span class="w c-shashthi">मम</span> करणीयम्।</span><span class="l-en">Public welfare ought to be done by me.</span></li>
+          <li><span class="l-skt"><span class="w c-tritiya">मया</span> / <span class="w c-shashthi">मम</span> पठनीयम्।</span><span class="l-en">It ought to be read by me.</span></li>
+          <li><span class="l-skt"><span class="w c-tritiya">लतया</span> / <span class="w c-shashthi">लतायाः</span> प्रश्नः प्रष्टव्यः।</span><span class="l-en">The question ought to be asked by Latā.</span></li>
+          <li><span class="l-skt"><span class="w c-tritiya">भक्तेन</span> / <span class="w c-shashthi">भक्तस्य</span> देवः सेव्यः।</span><span class="l-en">God ought to be served by the devotee.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 4: QUICK DECISION TABLE -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">4</span>
+        <h2><span class="skt">सद्यः-निर्णय-सारणी</span> — Quick Vibhakti Cheat-Sheet</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Condition (<span class="skt">स्थितिः</span>)</th>
+              <th>Kartā Vibhakti</th>
+              <th>Sūtra</th>
+              <th>Example (<span class="skt">उदाहरणम्</span>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Kartā is <strong>Abhihita</strong> (तिङ् / ण्वुल् / तृच् / क्तवतु)</td>
+              <td><span class="w c-prathama skt">प्रथमा</span></td>
+              <td class="skt">प्रातिपदिकार्थ... (2.3.46)</td>
+              <td class="skt">रामः गच्छति / भगवान् कर्ता।</td>
+            </tr>
+            <tr>
+              <td>Word quoted with <strong>‘इति’</strong></td>
+              <td><span class="w c-prathama skt">प्रथमा</span></td>
+              <td>इति-योगे प्रथमा</td>
+              <td class="skt">महेशः ‘रामः’ इति उक्तवान्।</td>
+            </tr>
+            <tr>
+              <td>Kartā is <strong>Anabhihita</strong> (कर्मणि / भावे / क्त)</td>
+              <td><span class="w c-tritiya skt">तृतीया</span></td>
+              <td class="skt">कर्तृकरणयोस्तृतीया (2.3.18)</td>
+              <td class="skt">रामेण ग्रन्थः पठ्यते।</td>
+            </tr>
+            <tr>
+              <td>Bhāva Kṛdanta (only Kartā present)</td>
+              <td><span class="w c-shashthi skt">षष्ठी</span></td>
+              <td class="skt">कर्तृकर्मणोः कृति (2.3.65)</td>
+              <td class="skt">बालकस्य पठनम्।</td>
+            </tr>
+            <tr>
+              <td>Bhāva Kṛdanta (Kartā + Karma both)</td>
+              <td><span class="w c-tritiya skt">तृतीया</span> / <span class="w c-shashthi skt">षष्ठी</span><br><small>(Karma = नित्य षष्ठी)</small></td>
+              <td class="skt">उभयप्राप्तौ कर्मणि (2.3.66)</td>
+              <td class="skt">कृष्णेन / कृष्णस्य जगतः कृतिः।</td>
+            </tr>
+            <tr>
+              <td>Feminine <strong>‘अ’</strong> suffix (जिज्ञासा / पिपठिषा)</td>
+              <td><span class="w c-shashthi skt">नित्यं षष्ठी</span></td>
+              <td class="skt">स्त्रियां क्तिन् (3.3.94) अपवादः</td>
+              <td class="skt">छात्रस्य श्लोकस्य जिज्ञासा।</td>
+            </tr>
+            <tr>
+              <td>Kṛtya suffixes (तव्यत् / अनीयर् / यत्)</td>
+              <td><span class="w c-tritiya skt">तृतीया</span> / <span class="w c-shashthi skt">षष्ठी</span></td>
+              <td class="skt">कृत्यानां कर्तरि वा (2.3.71)</td>
+              <td class="skt">मया / मम करणीयम्।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: LIVE CLASS GAMES -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">5</span>
+        <h2><span class="skt">कक्षा-क्रीडाः</span> — Live-Class &amp; Self-Study Games</h2>
+      </div>
+
+      <div class="score-bar">
+        <div class="score-text">Class / Self Score: <span id="score-val">0</span> / <span id="score-total">19</span></div>
+        <button class="btn-reset" onclick="resetAllGames()">↺ Reset All Games</button>
+      </div>
+
+      <div class="game-tabs">
+        <button class="game-tab active" onclick="switchGame('g1', this)">⚡ क्रीडा १: अभिहितः वा अनभिहितः?</button>
+        <button class="game-tab" onclick="switchGame('g2', this)">🕵️ क्रीडा २: साधु वा असाधु?</button>
+        <button class="game-tab" onclick="switchGame('g3', this)">✍️ क्रीडा ३: रूपं चिनुत</button>
+        <button class="game-tab" onclick="switchGame('g4', this)">📜 क्रीडा ४: कः नियमः?</button>
+      </div>
+
+      <div class="game-panel active" id="panel-g1">
+        <p class="game-intro"><strong>Rapid-Fire Round:</strong> Look at the Kartā in each sentence. Has the suffix already expressed it (<strong>अभिहितः</strong>) or not (<strong>अनभिहितः</strong>)?</p>
+        <div id="g1-box"></div>
+      </div>
+
+      <div class="game-panel" id="panel-g2">
+        <p class="game-intro"><strong>Grammar Detective:</strong> Decide whether each Sanskrit sentence is grammatically valid (<strong>साधु</strong>) or invalid (<strong>असाधु</strong>)!</p>
+        <div id="g2-box"></div>
+      </div>
+
+      <div class="game-panel" id="panel-g3">
+        <p class="game-intro"><strong>Fill in the Blank:</strong> Watch carefully — sometimes only one form is right, and sometimes <strong>उभयमपि साधु (Both are correct)</strong>!</p>
+        <div id="g3-box"></div>
+      </div>
+
+      <div class="game-panel" id="panel-g4">
+        <p class="game-intro"><strong>Sūtra Spotter:</strong> Match each classic example to the exact Pāṇinian sūtra that governs it.</p>
+        <div id="g4-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Reveal button
+    function toggleReveal(id, btn) {
+      const el = document.getElementById(id);
+      el.classList.toggle('show');
+      btn.textContent = el.classList.contains('show') ? 'गोपयतु (Hide Answer)' : 'उत्तरं पश्यतु (Reveal the Key)';
+    }
+
+    // Section 2 Tabs
+    function switchTab(prefix, key, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`[id^="${prefix}-"]`).forEach(p => p.classList.remove('active'));
+      document.getElementById(`${prefix}-${key}`).classList.add('active');
+    }
+
+    // Ubhayaprapti Toggle
+    const ubhayaExamples = [
+      { tr: 'कृष्णेन', sh: 'कृष्णस्य', rest: 'जगतः कृतिः।', en: 'Creation of the world by Kṛṣṇa' },
+      { tr: 'बालकेन', sh: 'बालकस्य', rest: 'पुस्तकस्य पठनम्।', en: 'Reading of the book by the boy' },
+      { tr: 'भक्तेन', sh: 'भक्तस्य', rest: 'देवस्य नमनम्।', en: 'Bowing to God by the devotee' }
+    ];
+
+    function toggleUbhaya(mode, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const ul = document.getElementById('ubhaya-list');
+      ul.innerHTML = ubhayaExamples.map((ex, i) => {
+        let kartaHtml = '';
+        if (mode === 'both') {
+          kartaHtml = `<span class="w c-tritiya">${ex.tr}</span> / <span class="w c-shashthi">${ex.sh}</span>`;
+        } else if (mode === 'tritiya') {
+          kartaHtml = `<span class="w c-tritiya">${ex.tr}</span>`;
+        } else {
+          kartaHtml = `<span class="w c-shashthi">${ex.sh}</span>`;
+        }
+        return `<li><span class="l-skt">${i+1}. ${kartaHtml} <span class="w c-shashthi">${ex.rest.split(' ')[0]}</span> ${ex.rest.split(' ')[1]}</span><span class="l-en">${ex.en}</span></li>`;
+      }).join('');
+    }
+
+    // Game Tabs
+    function switchGame(gKey, btn) {
+      document.querySelectorAll('.game-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${gKey}`).classList.add('active');
+    }
+
+    // Quiz Data
+    const g1Data = [
+      { prompt: '१. बालकः पुस्तकं पठति। (कर्ता: बालकः)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 0, exp: 'तिप्-प्रत्ययः कर्तारम् उक्तवान् → कर्ता अभिहितः → प्रथमा।' },
+      { prompt: '२. रामेण फलं खादितम्। (कर्ता: रामेण)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 1, exp: 'क्त-प्रत्ययः कर्म उक्तवान् → कर्ता अनभिहितः → तृतीया।' },
+      { prompt: '३. उपाध्यायः श्लोकस्य पाठकः। (कर्ता: उपाध्यायः)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 0, exp: 'ण्वुल्-प्रत्ययः कर्तरि विहितः → कर्ता अभिहितः → प्रथमा।' },
+      { prompt: '४. भक्तस्य नमनम्। (कर्ता: भक्तस्य)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 1, exp: 'ल्युट्-प्रत्ययः भावे विहितः → कर्ता अनभिहितः → षष्ठी।' },
+      { prompt: '५. शिष्येण गुरुः सेव्यते। (कर्ता: शिष्येण)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 1, exp: 'कर्मणि ते-प्रत्ययः कर्म उक्तवान् → कर्ता अनभिहितः → तृतीया।' }
+    ];
+
+    const g2Data = [
+      { prompt: '१. छात्रेण श्लोकस्य जिज्ञासा।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 1, exp: 'असाधु! ‘जिज्ञासा’ has the feminine ‘अ’-प्रत्यय (स्त्रियां क्तिन् 3.3.94), so Kartā MUST be Ṣaṣṭhī: छात्रस्य श्लोकस्य जिज्ञासा।' },
+      { prompt: '२. लतायाः प्रश्नः प्रष्टव्यः।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 0, exp: 'साधु! With Kṛtya suffix (-तव्य), Kartā optionally takes Ṣaṣṭhī (कृत्यानां कर्तरि वा 2.3.71).' },
+      { prompt: '३. महेशः ‘रामम्’ इति उक्तवान्। (Meaning: Maheśa uttered the word "Rāma")', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 1, exp: 'असाधु! With ‘इति’, Prathamā is used: महेशः ‘रामः’ इति उक्तवान्।' },
+      { prompt: '४. कृष्णेन जगतः कृतिः।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 0, exp: 'साधु! By उभयप्राप्तौ कर्मणि (2.3.66), Karma gets Ṣaṣṭhī (जगतः) and Kartā can take Tṛtīyā (कृष्णेन) or Ṣaṣṭhī (कृष्णस्य).' },
+      { prompt: '५. हरीशः गृहस्य निर्माता।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 0, exp: 'साधु! With agentive तृच् (निर्माता), Kartā is Abhihita (प्रथमा) and Karma takes Ṣaṣṭhī (गृहस्य).' }
+    ];
+
+    const g3Data = [
+      { prompt: '१. ________ देवः सेव्यः। (भक्त)', opts: ['भक्तेन', 'भक्तस्य', 'उभयमपि साधु (Both)'], ans: 2, exp: '‘सेव्यः’ is a Kṛtya form → by कृत्यानां कर्तरि वा (2.3.71), both भक्तेन and भक्तस्य are correct!' },
+      { prompt: '२. ________ गीतस्य पिपठिषा। (महेश)', opts: ['महेशेन', 'महेशस्य', 'उभयमपि साधु (Both)'], ans: 1, exp: '‘पिपठिषा’ ends in feminine ‘अ’-प्रत्यय → obligatory Ṣaṣṭhī: महेशस्य only!' },
+      { prompt: '३. ________ पुस्तकस्य पठनम्। (बालक)', opts: ['बालकेन', 'बालकस्य', 'उभयमपि साधु (Both)'], ans: 2, exp: 'Both Kartā and Karma are Anabhihita → by उभयप्राप्तौ कर्मणि (2.3.66), both बालकेन and बालकस्य are valid!' },
+      { prompt: '४. महेशः ________ इति उक्तवान्। (राम)', opts: ['रामः', 'रामम्', 'रामेण'], ans: 0, exp: 'इति-शब्दस्य प्रयोगे प्रथमा विभक्तिः → रामः।' },
+      { prompt: '५. ________ ग्रन्थः पठ्यते। (राम)', opts: ['रामः', 'रामेण', 'रामस्य'], ans: 1, exp: 'In Karmaṇi tiṅanta (पठ्यते), Anabhihita Kartā takes Tṛtīyā (कर्तृकरणयोस्तृतीया) → रामेण।' }
+    ];
+
+    const g4Data = [
+      { prompt: '१. लोकहितं मया / मम करणीयम्।', opts: ['कर्तृकरणयोस्तृतीया', 'कृत्यानां कर्तरि वा', 'उभयप्राप्तौ कर्मणि'], ans: 1, exp: 'कृत्यानां कर्तरि वा (2.3.71) gives optional Ṣaṣṭhī/Tṛtīyā with Kṛtya suffixes like अनीयर्.' },
+      { prompt: '२. भगवान् जगतः कर्ता।', opts: ['कर्तृकर्मणोः कृति', 'कृत्यानां कर्तरि वा', 'प्रातिपदिकार्थ...'], ans: 0, exp: 'कर्तृकर्मणोः कृति (2.3.65) gives Ṣaṣṭhī to Karma (जगतः) with agentive तृच् (कर्ता).' },
+      { prompt: '३. भक्तेन / भक्तस्य देवस्य नमनम्।', opts: ['कर्तृकरणयोस्तृतीया', 'उभयप्राप्तौ कर्मणि', 'कृत्यानां कर्तरि वा'], ans: 1, exp: 'उभयप्राप्तौ कर्मणि (2.3.66) applies when both Kartā and Karma are unexpressed with a Bhāva Kṛdanta.' },
+      { prompt: '४. रामः वनं गच्छति। (रामः इत्यत्र प्रथमा)', opts: ['कर्तृकरणयोस्तृतीया', 'प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा', 'कर्तृकर्मणोः कृति'], ans: 1, exp: 'Since Kartā is already expressed by तिप्, Prathamā is added by 2.3.46 in the sense of Prātipadikārtha.' }
+    ];
+
+    let score = 0;
+    const totalQ = g1Data.length + g2Data.length + g3Data.length + g4Data.length;
+    const answered = new Set();
+
+    function renderGame(list, boxId, prefix) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = '';
+      list.forEach((item, idx) => {
+        const qId = `${prefix}-${idx}`;
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <div class="q-prompt skt">${item.prompt}</div>
+          <div class="opt-row" id="opts-${qId}"></div>
+          <div class="fb" id="fb-${qId}"></div>
+        `;
+        const optRow = card.querySelector(`#opts-${qId}`);
+        item.opts.forEach((text, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn skt';
+          btn.textContent = text;
+          btn.onclick = () => checkAns(qId, oIdx, item.ans, item.exp, optRow, btn);
+          optRow.appendChild(btn);
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function checkAns(qId, chosen, correct, exp, optRow, clickedBtn) {
+      if (answered.has(qId)) return;
+      answered.add(qId);
+      const btns = optRow.querySelectorAll('button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+      });
+      const fb = document.getElementById(`fb-${qId}`);
+      fb.classList.add('show');
+      if (chosen === correct) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        fb.classList.add('ok');
+        fb.innerHTML = `✓ <strong>समीचीनम् (Correct)!</strong> ${exp}`;
+      } else {
+        clickedBtn.classList.add('wrong');
+        fb.classList.add('err');
+        fb.innerHTML = `✗ <strong>Not quite.</strong> ${exp}`;
+      }
+    }
+
+    function resetAllGames() {
+      score = 0;
+      answered.clear();
+      document.getElementById('score-val').textContent = '0';
+      document.getElementById('score-total').textContent = totalQ;
+      renderGame(g1Data, 'g1-box', 'g1');
+      renderGame(g2Data, 'g2-box', 'g2');
+      renderGame(g3Data, 'g3-box', 'g3');
+      renderGame(g4Data, 'g4-box', 'g4');
+    }
+
+    // Init
+    toggleUbhaya('both', null);
+    resetAllGames();
+  </script>
+</body>
+</html>
