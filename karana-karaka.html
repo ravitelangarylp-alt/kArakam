@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>करण-कारकम् | Karaṇa-Kārakam — Kāraka-Setuḥ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@500;700&family=Laila:wght@400;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --surface: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5a0000;
+      --gold: #d4af37;
+      --gold-soft: #faf3dc;
+      --text-main: #2c1e18;
+      --text-muted: #5c4d45;
+      --border: #e8dcc8;
+
+      /* Karaka Palette */
+      --kriya: #800000;      --kriya-bg: #fceaea;
+      --kartr: #1565c0;      --kartr-bg: #e3f2fd;
+      --karma: #2e7d32;      --karma-bg: #e8f5e9;
+      --karana: #d84315;     --karana-bg: #fbe9e7;
+      --sutra-bg: #fff8e7;
+
+      --ok: #1b5e20;         --ok-bg: #e8f5e9;
+      --err: #b71c1c;        --err-bg: #ffebee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+
+    .skt {
+      font-family: 'Tiro Devanagari Sanskrit', 'Laila', serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Top Nav */
+    .topbar {
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: #fde68a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .topbar-title {
+      font-family: 'Inknut Antiqua', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .btn-print {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(253, 230, 138, 0.65);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-print:hover { background: rgba(255,255,255,0.24); }
+
+    /* Sticky Legend */
+    .sticky-legend {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      box-shadow: 0 2px 10px rgba(44, 30, 24, 0.05);
+    }
+
+    .legend-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .c-kriya  { background: var(--kriya-bg); color: var(--kriya); border-color: #f5c2c2; }
+    .c-kartr  { background: var(--kartr-bg); color: var(--kartr); border-color: #bbdefb; }
+    .c-karana { background: var(--karana-bg); color: var(--karana); border-color: #ffccbc; }
+    .c-karma  { background: var(--karma-bg); color: var(--karma); border-color: #c8e6c9; }
+
+    .w {
+      display: inline-block;
+      padding: 0.06rem 0.45rem;
+      border-radius: 6px;
+      font-weight: 700;
+      margin: 0 0.06rem;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1020px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .hero-box {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-box h1 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.85rem;
+      box-shadow: 0 4px 14px rgba(44, 30, 24, 0.04);
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: #fde68a;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .sec-header h2 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: 1.24rem;
+      line-height: 1.35;
+    }
+
+    /* Sutra Banner */
+    .sutra-box {
+      background: var(--sutra-bg);
+      border-left: 5px solid var(--karana);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.85rem 0 1.1rem;
+    }
+
+    .sutra-line {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.36rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .sutra-ref {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .simple-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.08rem;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .simple-en {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Two-column highlight */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--karana);
+      border-radius: 12px;
+      padding: 1.05rem;
+    }
+
+    .mini-card.b-maroon { border-top-color: var(--maroon); }
+    .mini-card h4 { font-size: 0.96rem; margin-bottom: 0.35rem; color: var(--karana); }
+    .mini-card.b-maroon h4 { color: var(--maroon); }
+
+    /* Tabs */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.95rem 0;
+    }
+
+    .tab-btn {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 0.48rem 0.95rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* SVG Stage */
+    .svg-stage {
+      background: #fffdf9;
+      border: 1.5px solid #ede2cf;
+      border-radius: 14px;
+      padding: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .stage-sent-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-bottom: 0.7rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+
+    .stage-sent-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: clamp(1.32rem, 2.8vw, 1.7rem);
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .stage-sent-en {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .diagram-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg#karana-svg {
+      display: block;
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+      user-select: none;
+    }
+
+    .step-el { transition: opacity 0.4s ease; }
+    .step-ghost { opacity: 0.14; }
+    .step-visible { opacity: 1; }
+
+    @keyframes dashDraw {
+      from { stroke-dashoffset: 600; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    .animate-draw {
+      stroke-dasharray: 600;
+      animation: dashDraw 0.75s ease-out forwards;
+    }
+
+    .ctrl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      border-color: var(--maroon);
+      background: var(--gold-soft);
+      color: var(--maroon);
+    }
+
+    .ctrl-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .ctrl-btn.primary { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .ctrl-btn.primary:hover:not(:disabled) { background: var(--maroon-dark); color: #fff; }
+    .ctrl-btn.gold-btn { background: var(--gold-soft); border-color: var(--gold); color: var(--maroon-dark); }
+
+    .ex-caption {
+      margin-top: 0.8rem;
+      background: #fff8e7;
+      border-left: 4px solid var(--karana);
+      border-radius: 9px;
+      padding: 0.85rem 1.05rem;
+    }
+
+    /* Shabdabodha Bridge Callout */
+    .bodha-bridge {
+      margin-top: 1.3rem;
+      background: linear-gradient(135deg, #fff9ec 0%, #faf0d4 100%);
+      border: 2px solid var(--gold);
+      border-left: 6px solid var(--maroon);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(128, 0, 0, 0.06);
+    }
+
+    .bodha-bridge-text { flex: 1; min-width: 240px; }
+
+    .bodha-bridge-title {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 0.22rem;
+    }
+
+    .bodha-bridge-desc { font-size: 0.89rem; color: var(--text-muted); }
+
+    .btn-bodha-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--maroon);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 10px;
+      border: 2px solid var(--maroon);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(128, 0, 0, 0.18);
+    }
+
+    .btn-bodha-link:hover {
+      background: var(--maroon-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Practice Section */
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.75rem 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .score-text { font-weight: 700; color: var(--maroon); font-size: 0.98rem; }
+
+    .btn-reset {
+      background: #fff;
+      color: var(--maroon);
+      border: 1px solid var(--maroon);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: var(--maroon); color: #fff; }
+
+    .q-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .q-prompt { font-size: 1.06rem; font-weight: 600; margin-bottom: 0.55rem; }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .opt-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.38rem 0.88rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-soft); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+    .fb { margin-top: 0.45rem; font-size: 0.86rem; display: none; }
+    .fb.show { display: block; }
+    .fb.ok { color: var(--ok); }
+    .fb.err { color: var(--err); }
+
+    /* Homework Section */
+    .hw-card {
+      background: #fffcf5;
+      border: 2px dashed var(--maroon);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .hw-group {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+
+    .hw-group h3 {
+      font-size: 1.04rem;
+      color: var(--maroon);
+      margin-bottom: 0.55rem;
+    }
+
+    .hw-list {
+      padding-left: 1.35rem;
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.1rem;
+      line-height: 1.95;
+    }
+
+    .hw-hint {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    @media print {
+      .topbar, .sticky-legend, .btn-print, .btn-reset, .ctrl-bar, .tab-row { display: none !important; }
+      .tab-panel { display: block !important; }
+      body { background: #fff; }
+      .section-card, .hw-card { box-shadow: none; break-inside: avoid; border-color: #ccc; }
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .section-card, .hw-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-link">&larr; Back to Kāraka-Setuḥ</a>
+      <div class="topbar-title"><span class="skt">करण-कारकम्</span> • Module 3</div>
+      <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <div class="sticky-legend">
+    <div class="legend-inner">
+      <span class="pill c-kriya"><span class="skt">क्रिया</span> Verb</span>
+      <span class="pill c-kartr"><span class="skt">कर्ता</span> (व्यापाराश्रयः)</span>
+      <span class="pill c-karana"><span class="skt">करणम् (तृतीया)</span> साधकतमम् ⚡</span>
+      <span class="pill c-karma"><span class="skt">कर्म</span> (फलाश्रयः)</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero-box">
+      <span class="hero-tag">Module 3 • Classroom Teaching &amp; Self-Study Tool</span>
+      <h1><span class="skt">करण-कारकम्</span> (Karaṇa-Kārakam)</h1>
+      <p>Understanding <em>Sādhakatamaṁ Karaṇam</em> — The Immediate Instrument that Accomplishes the Result</p>
+    </div>
+
+    <!-- SECTION 1: CORE DEFINITION & SUTRAS -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">1</span>
+        <h2><span class="skt">किं नाम करणम्?</span> — Core Sūtras &amp; Concept</h2>
+      </div>
+
+      <div class="sutra-box">
+        <div class="sutra-line">
+          <span>साधकतमं करणम्</span>
+          <span class="sutra-ref">संज्ञासूत्रम् 1.4.42</span>
+        </div>
+        <div class="simple-skt">
+          <strong>लक्षणम्:</strong> <strong>यस्य व्यापारस्य समनन्तरं फलं सिध्यति तत् करणम्।</strong><br>
+          क्रियायाः सिद्धौ यत् अत्यन्तम् उपकारकं (प्रकृष्टतमं) साधनं भवति, तत् <strong>करणम्</strong> इति उच्यते।
+        </div>
+        <div class="simple-en">
+          <strong>English:</strong> That instrument immediately after whose operation (<em>vyāpāra</em>) the final result (<em>phala</em>) is accomplished is called <strong>Karaṇam</strong> (the most effective instrument).
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>विभक्ति-सूत्रम् — कर्तृकरणयोस्तृतीया (2.3.18)</h4>
+          <p class="simple-skt">अनभिहिते करणे <strong>तृतीया विभक्तिः</strong> भवति।</p>
+          <p class="simple-en">An unexpressed Karaṇa takes the <strong>Tṛtīyā (3rd Case)</strong> ending. Ask the verb: <strong class="skt">केन? / कया? / कैः?</strong> (By what means?)</p>
+        </div>
+        <div class="mini-card b-maroon">
+          <h4>💡 ‘तमप्’ (साधक + तम) किमर्थम्? (Why “Most” Effective?)</h4>
+          <p class="simple-skt">क्रियायां बहूनि साधनानि भवन्ति (यथा <em>हस्तः, धनुः, बाणः</em>), किन्तु यस्य व्यापारात् <strong>तत्क्षणमेव</strong> फलं भवति, सः एव <strong>साधकतमः (करणम्)</strong>।</p>
+          <p class="simple-en">Many things assist an action (hand, bow, arrow), yet only the final trigger right before the result wins the title <strong>साधकतमम्</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: VISUAL SVG CHAIN EXPLORER (4 EXAMPLES) -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">2</span>
+        <h2><span class="skt">समनन्तर-व्यापार-चित्रम्</span> — Visual Action-to-Result Chain (4 Examples)</h2>
+      </div>
+
+      <p class="simple-en" style="margin-bottom:0.5rem;">
+        Click any of the 4 sentences below to see how the <strong>Karaṇa’s operation (⚡ समनन्तर-व्यापारः)</strong> directly triggers the final <strong>Phala</strong>. Use <strong>▶ Step-by-Step</strong> during class!
+      </p>
+
+      <div class="tab-row" id="ex-tabs">
+        <button class="tab-btn active skt" onclick="selectEx('bana', this)">१. रामः बाणेन रावणं हन्ति।</button>
+        <button class="tab-btn skt" onclick="selectEx('pada', this)">२. बालकः पादाभ्यां ग्रामं गच्छति।</button>
+        <button class="tab-btn skt" onclick="selectEx('lekhani', this)">३. रमा लेखन्या पत्रं लिखति।</button>
+        <button class="tab-btn skt" onclick="selectEx('parashu', this)">४. पुरुषः परशुना वृक्षं छिनत्ति।</button>
+      </div>
+
+      <div class="svg-stage">
+        <div class="stage-sent-bar">
+          <span class="stage-sent-skt" id="st-skt"></span>
+          <span class="stage-sent-en" id="st-en"></span>
+        </div>
+
+        <div class="diagram-scroll">
+          <svg id="karana-svg" viewBox="0 0 980 340" xmlns="http://www.w3.org/2000/svg">
+            <!-- Populated dynamically by JS -->
+          </svg>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-group">
+            <button class="ctrl-btn gold-btn" onclick="startSteps()">▶ Step-by-Step (Step 1)</button>
+            <button class="ctrl-btn" id="btn-prev" onclick="moveStep(-1)">&larr; Prev</button>
+            <button class="ctrl-btn primary" id="btn-next" onclick="moveStep(1)">Next Step &rarr;</button>
+            <button class="ctrl-btn" onclick="setStep(3)">◉ Full Diagram</button>
+          </div>
+          <span style="font-size:0.84rem; font-weight:700; color:var(--maroon);" id="step-counter">Step 3 / 3</span>
+        </div>
+
+        <div class="ex-caption" id="ex-caption">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- SHABDABODHA CHART DIRECT JUMP CALLOUT -->
+      <div class="bodha-bridge">
+        <div class="bodha-bridge-text">
+          <div class="bodha-bridge-title">📊 शाब्दबोध-क्रमं पुनरावर्तयितुम् इच्छन्ति वा? <span style="font-family:'Inter',sans-serif; font-size:0.88rem; font-weight:600; color:var(--text-muted);">(Śābdabodha Chart)</span></div>
+          <p class="simple-skt" style="font-size:1.02rem; margin-bottom:0.15rem;">
+            धातोः <strong>फल-व्यापारयोः</strong> तथा तिङ्-प्रत्ययस्य अन्वयं पुनः द्रष्टुम् अत्र नुदन्तु।
+          </p>
+          <p class="bodha-bridge-desc">
+            Jump directly to the interactive PPT-style Śābdabodha flowchart to review how <em>Phala, Vyāpāra, Kartā</em>, and <em>Karma</em> connect.
+          </p>
+        </div>
+        <a href="kartr-karaka.html#shabdabodha-chart" class="btn-bodha-link">
+          <span class="skt" style="font-size:1.04rem;">शाब्दबोध-चित्रं पश्यतु</span> &rarr;
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LIVE-CLASS DRILLS -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">3</span>
+        <h2><span class="skt">कक्षा-अभ्यासाः</span> — Live-Class Interactive Practice</h2>
+      </div>
+
+      <div class="score-bar">
+        <div class="score-text">Class / Self Score: <span id="score-val">0</span> / <span id="score-total">10</span></div>
+        <button class="btn-reset" onclick="resetDrills()">↺ Reset Practice</button>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('dr', '1', this)">✍️ अभ्यासः १: तृतीयान्तरूपम् (Q 1–5)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '2', this)">⚡ अभ्यासः २: साधकतमं चिनुत! (5 Qs)</button>
+      </div>
+
+      <div class="tab-panel active" id="dr-1">
+        <p class="simple-en" style="margin-bottom:0.8rem;"><strong>अभ्यासः १२.७ (Questions 1–5):</strong> Select the correct Tṛtīyā (3rd Case) form for the instrument in parentheses:</p>
+        <div id="dr1-box"></div>
+      </div>
+
+      <div class="tab-panel" id="dr-2">
+        <p class="simple-en" style="margin-bottom:0.8rem;"><strong>Live-Class Mini-Game:</strong> Spot the true <strong>करणम् (साधकतमम्)</strong> in each sentence — don’t get tricked by Kartā, Karma, or Adhikaraṇa!</p>
+        <div id="dr2-box"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HOMEWORK FOR NEXT CLASS -->
+    <section class="hw-card">
+      <div class="sec-header" style="border-bottom-color: var(--gold);">
+        <span class="sec-num" style="background:var(--gold); color:var(--maroon-dark);">📝</span>
+        <h2><span class="skt">अग्रिमकक्षायाः गृहकार्यम्</span> — Assignment for Next Class</h2>
+      </div>
+      <p class="simple-en" style="margin-bottom:1rem;">
+        Complete Questions 6–10 of <strong>अभ्यासः १२.७</strong> in your notebook before our next class. Use <strong>Print / Save PDF</strong> above for offline study.
+      </p>
+
+      <div class="hw-group">
+        <h3>एतेषां तृतीयान्तानि रूपाणि लिखत (Fill in Tṛtīyā — Q 6–10)</h3>
+        <ol class="hw-list" start="6">
+          <li>आपणिकः ______________________ (दूरभाषा) सम्भाषते।</li>
+          <li>छात्रः ______________________ (दण्डः) घटं ताडयति।</li>
+          <li>लता ______________________ (पादौ) गच्छति।</li>
+          <li>धनिकः ______________________ (धनम्) वस्तु क्रीणाति।</li>
+          <li>उमा ______________________ (त्रिचक्रिका) गृहं गच्छति।</li>
+        </ol>
+        <div class="hw-hint">
+          <strong>💡 Quick Hint:</strong> Pay close attention to <strong>gender</strong> (<em>आ</em>-ending feminine stems like <em>दूरभाषा, त्रिचक्रिका</em> take <strong>-अया</strong>) and <strong>number</strong> (in Q. 8, <em>पादौ</em> is <strong>Dual / द्विवचनम्</strong>!).
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================
+    // 1. FOUR KARANA EXAMPLES + SVG GENERATOR
+    // =========================================
+    const EX_DATA = {
+      bana: {
+        sentHtml: '<span class="w c-kartr">रामः</span> <span class="w c-karana">बाणेन</span> <span class="w c-karma">रावणं</span> <span class="w c-kriya">हन्ति</span>।',
+        en: '(Rāma slays Rāvaṇa with an arrow.)',
+        kartaWord: 'रामः', kartaAct: 'धनुषः ग्रहणम्, बाणयोजनम्', kartaActEn: 'Holding bow & aiming arrow',
+        otherHelpers: 'अन्य-साधकाः: हस्तः, धनुः (न तु साधकतमम्)',
+        karanaStem: 'बाणः → बाणेन', karanaAct: 'बाणस्य शरीर-प्रवेशनम्', karanaActEn: 'Arrow piercing the body',
+        karmaWord: 'रावणम्', phalaSkt: 'प्राणवियोगः (मरणम्)', phalaEn: 'Departure of life (Result)',
+        verb: 'हन्ति (हन्-धातुः)',
+        stepText: [
+          { skt: 'सोपानम् १ (कर्ता): धनुषः ग्रहणम्, बाणयोजनम् इत्यादि मुख्य-व्यापारः रामे अस्ति। अतः रामः कर्ता।', en: 'Step 1 (Kartā): The preparatory efforts (taking the bow, stringing the arrow) belong to Rāma → Kartā.' },
+          { skt: 'सोपानम् २ (करणम् ⚡): बाणस्य शरीरप्रवेशनरूप-व्यापारस्य समनन्तरमेव फलं सिध्यति! अतः बाणः करणम् → बाणेन (तृतीया)।', en: 'Step 2 (Karaṇam ⚡): Immediately after the arrow’s penetration, the result happens — making बाण the साधकतमम् (बाणेन)!' },
+          { skt: 'सोपानम् ३ (फलम् / कर्म): हन्-धातोः फलं प्राणवियोगः रावणे अस्ति। अतः रावणः कर्म (रावणम्)।', en: 'Step 3 (Phala / Karma): The final result (loss of life) occurs in Rāvaṇa → Karma (रावणम्).' }
+        ]
+      },
+      pada: {
+        sentHtml: '<span class="w c-kartr">बालकः</span> <span class="w c-karana">पादाभ्यां</span> <span class="w c-karma">ग्रामं</span> <span class="w c-kriya">गच्छति</span>।',
+        en: '(The boy goes to the village on foot / with two feet.)',
+        kartaWord: 'बालकः', kartaAct: 'गमन-प्रयत्नः (चेष्टा)', kartaActEn: 'Will & effort to walk',
+        otherHelpers: 'अन्य-साधकाः: मार्गः, शरीरम् (न तु साधकतमम्)',
+        karanaStem: 'पादौ → पादाभ्याम्', karanaAct: 'पादयोः उद्धरण-निक्षेपणम्', karanaActEn: 'Repeated lifting & stepping of feet',
+        karmaWord: 'ग्रामम्', phalaSkt: 'उत्तरदेश-संयोगः (ग्रामप्राप्तिः)', phalaEn: 'Reaching the village (Result)',
+        verb: 'गच्छति (गम्-धातुः)',
+        stepText: [
+          { skt: 'सोपानम् १ (कर्ता): गमनानुकूलः मुख्य-व्यापारः बालके अस्ति। अतः बालकः कर्ता।', en: 'Step 1 (Kartā): The effort of walking resides in the boy → Kartā.' },
+          { skt: 'सोपानम् २ (करणम् ⚡): पादयोः अनेकशः उद्धरण-निक्षेपणरूप-व्यापारस्य समनन्तरं ग्रामप्राप्तिः सिध्यति! अतः पादौ करणम् → पादाभ्याम् (द्विवचनम्)।', en: 'Step 2 (Karaṇam ⚡): Immediately upon the lifting and placing of the two feet, arrival happens → पादाभ्याम् (Tṛtīyā Dual)!' },
+          { skt: 'सोपानम् ३ (फलम् / कर्म): गम्-धातोः फलम् उत्तरदेशसंयोगः ग्रामे अस्ति। अतः ग्रामः कर्म (ग्रामम्)।', en: 'Step 3 (Phala / Karma): Contact with the destination resides in the village → Karma (ग्रामम्).' }
+        ]
+      },
+      lekhani: {
+        sentHtml: '<span class="w c-kartr">रमा</span> <span class="w c-karana">लेखन्या</span> <span class="w c-karma">पत्रं</span> <span class="w c-kriya">लिखति</span>।',
+        en: '(Ramā writes a letter with a pen.)',
+        kartaWord: 'रमा', kartaAct: 'लेखनी-ग्रहणम्, चिन्तनम्', kartaActEn: 'Holding pen & composing',
+        otherHelpers: 'अन्य-साधकाः: हस्तः, उत्पीठिका (न तु साधकतमम्)',
+        karanaStem: 'लेखनी → लेखन्या', karanaAct: 'पत्रे मसी-न्यासः (अक्षर-रचना)', karanaActEn: 'Pen tip laying ink on paper',
+        karmaWord: 'पत्रम्', phalaSkt: 'अक्षर-अभिव्यक्तिः', phalaEn: 'Written letters appearing (Result)',
+        verb: 'लिखति (लिख्-धातुः)',
+        stepText: [
+          { skt: 'सोपानम् १ (कर्ता): लेखनी-ग्रहणादिः मुख्यः व्यापारः रमायाम् अस्ति। अतः रमा कर्त्री।', en: 'Step 1 (Kartā): Picking up the pen and deciding what to write belong to Ramā → Kartā.' },
+          { skt: 'सोपानम् २ (करणम् ⚡): लेखन्याः पत्रस्पर्शरूप-व्यापारस्य समनन्तरम् अक्षररचना सिध्यति! अतः लेखनी करणम् → लेखन्या (स्त्री. तृतीया)।', en: 'Step 2 (Karaṇam ⚡): Writing appears the exact instant the pen glides on paper → लेखन्या (Karaṇam)!' },
+          { skt: 'सोपानम् ३ (फलम् / कर्म): अक्षर-अभिव्यक्तिरूपं फलं पत्रे अस्ति। अतः पत्रं कर्म।', en: 'Step 3 (Phala / Karma): The written words reside on the letter → Karma (पत्रम्).' }
+        ]
+      },
+      parashu: {
+        sentHtml: '<span class="w c-kartr">पुरुषः</span> <span class="w c-karana">परशुना</span> <span class="w c-karma">वृक्षं</span> <span class="w c-kriya">छिनत्ति</span>।',
+        en: '(The man cuts the tree with an axe.)',
+        kartaWord: 'पुरुषः', kartaAct: 'परशु-उद्यमनम्, निपातनम्', kartaActEn: 'Raising & swinging the axe',
+        otherHelpers: 'अन्य-साधकाः: बाहुः, बलम् (न तु साधकतमम्)',
+        karanaStem: 'परशुः → परशुना', karanaAct: 'वृक्षे धार-प्रहारः (संयोगः)', karanaActEn: 'Axe blade striking the trunk',
+        karmaWord: 'वृक्षम्', phalaSkt: 'द्वैधीभावः (विभागः)', phalaEn: 'Splitting into two parts (Result)',
+        verb: 'छिनत्ति (छिद्-धातुः)',
+        stepText: [
+          { skt: 'सोपानम् १ (कर्ता): परशोः उद्यमन-निपातनरूपः व्यापारः पुरुषे अस्ति। अतः पुरुषः कर्ता।', en: 'Step 1 (Kartā): Raising and swinging the axe belong to the man → Kartā.' },
+          { skt: 'सोपानम् २ (करणम् ⚡): परशोः धार-प्रहारस्य समनन्तरमेव वृक्षस्य विभागः सिध्यति! अतः परशुः करणम् → परशुना (उकारान्त-तृतीया)।', en: 'Step 2 (Karaṇam ⚡): Immediately upon the axe blade’s impact, splitting occurs → परशुना (Karaṇam)!' },
+          { skt: 'सोपानम् ३ (फलम् / कर्म): द्वैधीभावरूपं फलं वृक्षे अस्ति। अतः वृक्षः कर्म (वृक्षम्)।', en: 'Step 3 (Phala / Karma): The splitting happens in the tree → Karma (वृक्षम्).' }
+        ]
+      }
+    };
+
+    let currentEx = 'bana';
+    let currentStep = 3;
+
+    function selectEx(key, btn) {
+      currentEx = key;
+      document.querySelectorAll('#ex-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderDiagram(3, false);
+    }
+
+    function startSteps() { renderDiagram(1, true); }
+    function setStep(n) { renderDiagram(n, n > currentStep); }
+    function moveStep(delta) {
+      const next = Math.max(1, Math.min(3, currentStep + delta));
+      renderDiagram(next, delta > 0);
+    }
+
+    function renderDiagram(step, animateNow) {
+      currentStep = step;
+      const d = EX_DATA[currentEx];
+
+      document.getElementById('st-skt').innerHTML = d.sentHtml;
+      document.getElementById('st-en').textContent = d.en;
+      document.getElementById('step-counter').textContent = `Step ${step} / 3`;
+      document.getElementById('btn-prev').disabled = (step === 1);
+      document.getElementById('btn-next').disabled = (step === 3);
+
+      const cap = d.stepText[step - 1];
+      document.getElementById('ex-caption').innerHTML = `
+        <div class="simple-skt" style="font-weight:600; margin-bottom:0.2rem;">${cap.skt}</div>
+        <div class="simple-en">${cap.en}</div>
+      `;
+
+      const vis = (req) => currentStep >= req ? 'step-el step-visible' : 'step-el step-ghost';
+      const draw = (req) => (currentStep === req && animateNow) ? ' animate-draw' : '';
+
+      const svg = document.getElementById('karana-svg');
+      svg.innerHTML = `
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1565c0" />
+          </marker>
+          <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d84315" />
+          </marker>
+          <linearGradient id="karanaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff4ec" />
+            <stop offset="100%" stop-color="#ffe1cc" />
+          </linearGradient>
+        </defs>
+
+        <!-- Verb Pill at Top Center -->
+        <rect x="375" y="10" width="230" height="36" rx="18" fill="#fceaea" stroke="#800000" stroke-width="1.8" />
+        <text x="490" y="34" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="16" font-weight="700" fill="#800000">क्रिया : ${d.verb}</text>
+
+        <!-- STEP 1: KARTA BOX -->
+        <g class="${vis(1)}">
+          <rect x="24" y="82" width="248" height="156" rx="14" fill="#e3f2fd" stroke="#1565c0" stroke-width="2.2" />
+          <rect x="24" y="82" width="248" height="34" rx="12" fill="#1565c0" />
+          <text x="148" y="104" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="#ffffff">① कर्ता (प्रारम्भिकः व्यापारः)</text>
+          <text x="148" y="148" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="24" font-weight="700" fill="#0d47a1">${d.kartaWord}</text>
+          <line x1="50" y1="162" x2="246" y2="162" stroke="#bbdefb" stroke-width="1.5" />
+          <text x="148" y="186" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="#1e3a5f">${d.kartaAct}</text>
+          <text x="148" y="210" text-anchor="middle" font-size="12" fill="#4a607a">${d.kartaActEn}</text>
+
+          <!-- Muted Other Helpers Note below Karta -->
+          <rect x="24" y="258" width="295" height="34" rx="9" fill="#f5f3ef" stroke="#c8bcab" stroke-width="1.4" stroke-dasharray="5,4" />
+          <text x="171" y="280" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" fill="#6b5d53">${d.otherHelpers}</text>
+        </g>
+
+        <!-- STEP 2: ARROW 1->2 + KARANA SPOTLIGHT BOX -->
+        <g class="${vis(2)}">
+          <path class="${draw(2)}" d="M 274 160 L 338 160" fill="none" stroke="#1565c0" stroke-width="2.8" marker-end="url(#arr-blue)" />
+          <text x="306" y="148" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" font-weight="700" fill="#1565c0">प्रयोगः</text>
+
+          <!-- Spotlight Glow Frame -->
+          <rect x="344" y="68" width="292" height="184" rx="16" fill="url(#karanaGrad)" stroke="#d84315" stroke-width="3" />
+          <rect x="344" y="68" width="292" height="38" rx="14" fill="#d84315" />
+          <text x="490" y="92" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="#ffffff">② करणम् — साधकतमम् ⚡</text>
+          <text x="490" y="140" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="24" font-weight="700" fill="#8e2408">${d.karanaStem}</text>
+          <rect x="372" y="156" width="236" height="54" rx="10" fill="#ffffff" stroke="#f5b89a" stroke-width="1.5" />
+          <text x="490" y="179" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" font-weight="700" fill="#bf360c">${d.karanaAct}</text>
+          <text x="490" y="199" text-anchor="middle" font-size="11.8" fill="#5c4d45">${d.karanaActEn}</text>
+          <text x="490" y="236" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" font-weight="700" fill="#800000">अन्तिमः व्यापारः → तृतीया विभक्तिः</text>
+        </g>
+
+        <!-- STEP 3: IMMEDIATE ARROW 2->3 + PHALA / KARMA BOX -->
+        <g class="${vis(3)}">
+          <path class="${draw(3)}" d="M 638 160 L 714 160" fill="none" stroke="#d84315" stroke-width="3.6" marker-end="url(#arr-orange)" />
+          <rect x="642" y="124" width="68" height="24" rx="12" fill="#fff8e7" stroke="#d84315" stroke-width="1.4" />
+          <text x="676" y="140" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" font-weight="700" fill="#d84315">समनन्तरम्!</text>
+          <text x="676" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#bf360c">⚡ Instant!</text>
+
+          <rect x="720" y="82" width="236" height="156" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.2" />
+          <rect x="720" y="82" width="236" height="34" rx="12" fill="#2e7d32" />
+          <text x="838" y="104" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="#ffffff">③ फलम् (कर्मणि सिध्यति)</text>
+          <text x="838" y="146" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="22" font-weight="700" fill="#1b5e20">${d.phalaSkt}</text>
+          <line x1="744" y1="162" x2="932" y2="162" stroke="#c8e6c9" stroke-width="1.5" />
+          <text x="838" y="188" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="16" font-weight="700" fill="#2e7d32">फलाश्रयः : ${d.karmaWord}</text>
+          <text x="838" y="212" text-anchor="middle" font-size="12" fill="#3e5c40">${d.phalaEn}</text>
+
+          <!-- Summary Rule Footer inside SVG -->
+          <rect x="344" y="274" width="612" height="44" rx="10" fill="#fff8e7" stroke="#d4af37" stroke-width="1.6" />
+          <text x="650" y="302" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="#5a0000">यस्य व्यापारस्य समनन्तरं फलं सिध्यति तत् करणम् (साधकतमं करणम् १/४/४२)</text>
+        </g>
+      `;
+    }
+
+    // =========================================
+    // 2. LIVE-CLASS PRACTICE DRILLS
+    // =========================================
+    function switchTab(prefix, key, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`[id^="${prefix}-"]`).forEach(p => p.classList.remove('active'));
+      document.getElementById(`${prefix}-${key}`).classList.add('active');
+    }
+
+    const drills = {
+      dr1: [
+        { p: '१. रमा ________ (लेखनी) लिखति।', opts: ['लेखनीम्', 'लेखन्या', 'लेखनीया'], ans: 1, exp: 'लेखनी (ईकारान्त-स्त्री.) → तृतीया एकवचनम्: लेखन्या।' },
+        { p: '२. चालकः ________ (यानम्) गच्छति।', opts: ['यानेन', 'यानात्', 'यानस्य'], ans: 0, exp: 'यानम् (अकारान्त-नपुं.) → तृतीया एकवचनम्: यानेन।' },
+        { p: '३. बालः ________ (हस्तः) कन्दुकं क्षिपति।', opts: ['हस्तम्', 'हस्ताय', 'हस्तेन'], ans: 2, exp: 'हस्तः (अकारान्त-पुं.) → तृतीया एकवचनम्: हस्तेन।' },
+        { p: '४. कृषिकः ________ (खनित्रम्) भूमिं खनति।', opts: ['खनित्रेन', 'खनित्रेण', 'खनित्रम्'], ans: 1, exp: 'खनित्रम् (नपुं.) → ‘र्’ कारणेन णत्वम् → खनित्रेण!' },
+        { p: '५. गणेशः ________ (द्विचक्रिका) शालां गच्छति।', opts: ['द्विचक्रिकया', 'द्विचक्रिकेन', 'द्विचक्रिकायाम्'], ans: 0, exp: 'द्विचक्रिका (आकारान्त-स्त्री.) → तृतीया एकवचनम्: द्विचक्रिकया।' }
+      ],
+      dr2: [
+        { p: '१. “बालः नेत्राभ्यां चन्द्रं पश्यति।” — अत्र करणं किम्?', opts: ['बालः', 'नेत्राभ्याम्', 'चन्द्रम्'], ans: 1, exp: 'दर्शने साधकतमं साधनं नेत्रे → नेत्राभ्याम् (करणम्, तृतीया द्विवचनम्)।' },
+        { p: '२. “माता छुरिकया फलं कर्तयति।” — अत्र साधकतमं किम्?', opts: ['माता (कर्ता)', 'फलम् (कर्म)', 'छुरिकया (करणम्)'], ans: 2, exp: 'छुरिकायाः स्पर्शस्य समनन्तरं विभागः सिध्यति → छुरिकया (करणम्)।' },
+        { p: '३. “छात्रः आसन्दे उपविश्य लेखन्या पुस्तकं लिखति।” — अत्र करणं किम्?', opts: ['आसन्दे', 'लेखन्या', 'पुस्तकम्'], ans: 1, exp: 'आसन्दे अधिकरणम् अस्ति, पुस्तकं कर्म अस्ति — लेखनी एव साधकतमं करणम्!' },
+        { p: '४. “कृषिकः हलेन क्षेत्रं कर्षति।” — अत्र ‘हलेन’ इत्यत्र तृतीया किमर्थम्?', opts: ['अनभिहिते कर्तरि', 'साधकतमं करणम् (कर्तृकरणयोस्तृतीया)', 'फलाश्रयः कर्म'], ans: 1, exp: 'हलस्य व्यापारस्य समनन्तरं कर्षणं सिध्यति → साधकतमं करणम् (तृतीया)।' },
+        { p: '५. “पाचकः चुल्ल्यां काष्ठैः स्थाल्याम् ओदनं पचति।” — अत्र पचने साधकतमं करणं किम्?', opts: ['काष्ठैः (अग्निना)', 'स्थाल्याम्', 'ओदनम्'], ans: 0, exp: 'स्थाल्याम् / चुल्ल्याम् आधारः (अधिकरणम्); काष्ठैः (अग्निना) पाकः सिध्यति → करणम्!' }
+      ]
+    };
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderDrill(key, boxId) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = '';
+      drills[key].forEach((item, idx) => {
+        const qId = `${key}-${idx}`;
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <div class="q-prompt skt">${item.p}</div>
+          <div class="opt-row" id="opts-${qId}"></div>
+          <div class="fb" id="fb-${qId}"></div>
+        `;
+        const optRow = card.querySelector(`#opts-${qId}`);
+        item.opts.forEach((txt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn skt';
+          btn.textContent = txt;
+          btn.onclick = () => checkAns(qId, oIdx, item.ans, item.exp, optRow, btn);
+          optRow.appendChild(btn);
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function checkAns(qId, chosen, correct, exp, optRow, clickedBtn) {
+      if (answered.has(qId)) return;
+      answered.add(qId);
+      const btns = optRow.querySelectorAll('button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+      });
+      const fb = document.getElementById(`fb-${qId}`);
+      fb.classList.add('show');
+      if (chosen === correct) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        fb.classList.add('ok');
+        fb.innerHTML = `✓ <strong>समीचीनम्!</strong> ${exp}`;
+      } else {
+        clickedBtn.classList.add('wrong');
+        fb.classList.add('err');
+        fb.innerHTML = `✗ <strong>पुनः चिन्तयतु।</strong> ${exp}`;
+      }
+    }
+
+    function resetDrills() {
+      score = 0;
+      answered.clear();
+      document.getElementById('score-val').textContent = '0';
+      renderDrill('dr1', 'dr1-box');
+      renderDrill('dr2', 'dr2-box');
+    }
+
+    // Init
+    renderDiagram(3, false);
+    resetDrills();
+  </script>
+</body>
+</html>
