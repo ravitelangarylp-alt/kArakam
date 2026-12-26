@@ -396,6 +396,63 @@
     th { background: var(--maroon); color: #fff; font-weight: 600; }
     tr:nth-child(even) td { background: var(--bg-cream); }
 
+    /* Shabdabodha Bridge Callout */
+    .bodha-bridge {
+      margin-top: 1.25rem;
+      background: linear-gradient(135deg, #fff9ec 0%, #faf0d4 100%);
+      border: 2px solid var(--gold);
+      border-left: 6px solid var(--maroon);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(128, 0, 0, 0.06);
+    }
+
+    .bodha-bridge-text {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .bodha-bridge-title {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 0.25rem;
+    }
+
+    .bodha-bridge-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .btn-bodha-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--maroon);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 10px;
+      border: 2px solid var(--maroon);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(128, 0, 0, 0.18);
+    }
+
+    .btn-bodha-link:hover {
+      background: var(--maroon-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(128, 0, 0, 0.25);
+    }
+
     /* Alert / Karika Box */
     .alert-box {
       background: #fff5f5;
@@ -659,6 +716,22 @@
           <div class="ex-big">बालकः <span class="w c-karma">ग्रामं</span> / <span class="w c-chaturthi">ग्रामाय</span> गच्छति।</div>
           <p class="simple-en">With verbs of motion (also <em>सिंहः अरण्यं/अरण्याय याति</em>).</p>
         </div>
+      </div>
+
+      <!-- SHABDABODHA CHART DIRECT JUMP CALLOUT -->
+      <div class="bodha-bridge">
+        <div class="bodha-bridge-text">
+          <div class="bodha-bridge-title">📊 शाब्दबोध-क्रमं द्रष्टुमिच्छन्ति वा? <span style="font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:600; color:var(--text-muted);">(Interactive Śābdabodha Chart)</span></div>
+          <p class="simple-skt" style="font-size:1.02rem; margin-bottom:0.15rem;">
+            <strong>रामः वनं गच्छति / ओदनं पचति</strong> तथा <strong>रामेण वनं गम्यते / ओदनः पच्यते</strong> — एतेषु फल-व्यापार-सङ्ख्या-कालानाम् अन्वयं चित्रद्वारा (PPT-क्रमेण) पश्यन्तु।
+          </p>
+          <p class="bodha-bridge-desc">
+            Click here to jump directly to the step-by-step interactive flowchart showing how <em>Phala, Vyāpāra, Saṅkhyā</em>, and <em>Kāla</em> connect in Kartari, Karmaṇi, and Bhāve Prayoga.
+          </p>
+        </div>
+        <a href="kartr-karaka.html#shabdabodha-chart" class="btn-bodha-link">
+          <span class="skt" style="font-size:1.04rem;">शाब्दबोध-चित्रं पश्यतु</span> &rarr;
+        </a>
       </div>
     </section>
 
