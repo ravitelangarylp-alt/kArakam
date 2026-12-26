@@ -27,11 +27,19 @@
       --shashthi: #6a1b9a;   --shashthi-bg: #f3e5f5;
       --sutra-bg: #fff8e7;
 
+      /* Shabdabodha Chart Palette */
+      --dhatu: #800000;      --dhatu-bg: #fceaea;
+      --ting: #6a1b9a;       --ting-bg: #f3e5f5;
+      --sankhya: #d84315;    --sankhya-bg: #fbe9e7;
+      --kala: #00695c;       --kala-bg: #e0f2f1;
+
       --ok: #1b5e20;         --ok-bg: #e8f5e9;
       --err: #b71c1c;        --err-bg: #ffebee;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-cream);
@@ -54,7 +62,7 @@
     }
 
     .topbar-inner {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -104,7 +112,7 @@
     }
 
     .legend-inner {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -140,7 +148,7 @@
 
     /* Main Layout */
     main {
-      max-width: 980px;
+      max-width: 1080px;
       margin: 2rem auto 4rem;
       padding: 0 1.25rem;
     }
@@ -184,6 +192,7 @@
       padding: 1.75rem;
       margin-bottom: 1.85rem;
       box-shadow: 0 4px 14px rgba(44, 30, 24, 0.04);
+      scroll-margin-top: 72px;
     }
 
     .sec-header {
@@ -365,6 +374,328 @@
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
+
+    /* =========================================
+       SECTION 3: SHABDABODHA FLOWCHART STYLES
+       ========================================= */
+    .selector-bar {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .prayoga-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .group-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 0.2rem;
+    }
+
+    .p-tab {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 0.4rem 0.85rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .p-tab.active, .p-tab:hover {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+
+    .ex-tab {
+      background: #fff;
+      border: 1.5px solid var(--gold);
+      color: var(--maroon-dark);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .ex-tab.active {
+      background: var(--gold-soft);
+      border-color: var(--maroon);
+      color: var(--maroon);
+      box-shadow: 0 2px 6px rgba(128, 0, 0, 0.12);
+    }
+
+    .stage-inner {
+      border: 1.5px solid #ede2cf;
+      border-radius: 14px;
+      padding: 1.1rem;
+      background: #fff;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+
+    .sent-title {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .sent-title .skt-main {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: clamp(1.38rem, 2.8vw, 1.8rem);
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .sent-title .sent-en {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .prayoga-badge {
+      background: var(--gold-soft);
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .diagram-scroll {
+      width: 100%;
+      overflow-x: auto;
+      background: #fffdf9;
+      border: 1px solid #ede2cf;
+      border-radius: 12px;
+      padding: 0.45rem;
+    }
+
+    svg#chart-svg {
+      display: block;
+      width: 100%;
+      min-width: 820px;
+      height: auto;
+      user-select: none;
+    }
+
+    .step-el {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .step-hidden { opacity: 0; pointer-events: none; }
+    .step-ghost  { opacity: 0.14; pointer-events: none; }
+    .step-visible { opacity: 1; }
+    .step-current rect.box-main,
+    .step-current path.arrow-line {
+      filter: drop-shadow(0 3px 8px rgba(128, 0, 0, 0.2));
+    }
+
+    @keyframes dashDraw {
+      from { stroke-dashoffset: 1400; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    .animate-draw {
+      stroke-dasharray: 1400;
+      animation: dashDraw 0.85s ease-out forwards;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .ctrl-left, .ctrl-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.44rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      border-color: var(--maroon);
+      background: var(--gold-soft);
+      color: var(--maroon);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+
+    .ctrl-btn.primary:hover:not(:disabled) {
+      background: var(--maroon-dark);
+      color: #fff;
+    }
+
+    .ctrl-btn.gold-btn {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--maroon-dark);
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.32rem;
+    }
+
+    .dot-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #d7c7b2;
+      background: #fff;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .dot-btn.done {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--maroon);
+    }
+
+    .dot-btn.active {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    .caption-box {
+      margin-top: 0.85rem;
+      background: #fff8e7;
+      border-left: 5px solid var(--maroon);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+    }
+
+    .caption-head {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--maroon);
+      margin-bottom: 0.2rem;
+    }
+
+    .caption-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-bottom: 0.18rem;
+    }
+
+    .caption-en {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    .bodha-box {
+      margin-top: 0.85rem;
+      background: linear-gradient(135deg, #fffdf7 0%, #faf3dc 100%);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.95rem 1.2rem;
+      display: none;
+    }
+
+    .bodha-box.show { display: block; }
+
+    .bodha-tag {
+      display: inline-block;
+      background: var(--maroon);
+      color: #fde68a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.16rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+    }
+
+    .bodha-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      margin-bottom: 0.22rem;
+    }
+
+    .bodha-en {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .kb-hint {
+      text-align: right;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.55rem;
+    }
 
     /* Sub-rule Blocks */
     .sub-block {
@@ -600,8 +931,9 @@
     .fb.err { color: var(--err); }
 
     @media print {
-      .topbar, .sticky-legend, .btn-print, .btn-reset, .btn-reveal, .game-tabs { display: none !important; }
-      .reveal-panel, .tab-panel, .game-panel { display: block !important; }
+      .topbar, .sticky-legend, .btn-print, .btn-reset, .btn-reveal, .game-tabs,
+      .selector-bar, .controls-bar, .kb-hint { display: none !important; }
+      .reveal-panel, .tab-panel, .game-panel, .bodha-box { display: block !important; }
       body { background: #fff; }
       .section-card { box-shadow: none; break-inside: avoid; border-color: #ccc; }
     }
@@ -636,7 +968,7 @@
     <div class="hero-box">
       <span class="hero-tag">Module 1 • Classroom Teaching &amp; Self-Study Tool</span>
       <h1><span class="skt">कर्तृ-कारकम्</span> (Kartṛ-Kārakam)</h1>
-      <p>From “Who is the Kartā?” to <em>Anabhihite</em> and all three Vibhaktis of Kartā (Prathamā, Tṛtīyā &amp; Ṣaṣṭhī)</p>
+      <p>From “Who is the Kartā?” to <em>Anabhihite</em>, Interactive Śābdabodha Chart, and all three Vibhaktis of Kartā (Prathamā, Tṛtīyā &amp; Ṣaṣṭhī)</p>
     </div>
 
     <!-- SECTION 1: WHAT IS KARTA + THE BIG QUESTION -->
@@ -768,14 +1100,86 @@
       </div>
     </section>
 
-    <!-- SECTION 3: THREE VIBHAKTIS OF KARTA -->
-    <section class="section-card">
+    <!-- SECTION 3: INTERACTIVE SHABDABODHA CHART -->
+    <section class="section-card" id="shabdabodha-chart">
       <div class="sec-header">
         <span class="sec-num">3</span>
+        <h2><span class="skt">वैयाकरण-शाब्दबोध-चित्रम्</span> — How <em>Anabhihite</em> Works Visually (PPT Chart)</h2>
+      </div>
+
+      <p class="simple-en" style="margin-bottom:0.9rem;">
+        Switch between <strong>कर्तरि (Active)</strong>, <strong>कर्मणि (Passive)</strong>, and <strong>भावे (Impersonal)</strong> below to watch how <strong>फलम्, व्यापारः, अभेदः, सङ्ख्या</strong>, and <strong>कालः</strong> connect through arrows. Click <strong>▶ PPT Mode (Step 1)</strong> to walk through one step at a time!
+      </p>
+
+      <!-- Prayoga & Sentence Picker -->
+      <div class="selector-bar">
+        <div class="prayoga-group">
+          <span class="group-label">प्रयोगः:</span>
+          <button class="p-tab active" onclick="selectPrayoga('kartari', this)"><span class="skt">कर्तरि प्रयोगः</span> (Active)</button>
+          <button class="p-tab" onclick="selectPrayoga('karmani', this)"><span class="skt">कर्मणि प्रयोगः</span> (Passive)</button>
+          <button class="p-tab" onclick="selectPrayoga('bhave', this)"><span class="skt">भावे प्रयोगः</span> (Impersonal)</button>
+        </div>
+        <div class="prayoga-group" id="example-buttons">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- Main Flowchart Stage -->
+      <div class="stage-inner">
+        <div class="stage-header">
+          <div class="sent-title">
+            <span class="skt-main" id="sent-skt"></span>
+            <span class="sent-en" id="sent-en"></span>
+          </div>
+          <span class="prayoga-badge skt" id="prayoga-badge"></span>
+        </div>
+
+        <div class="diagram-scroll">
+          <svg id="chart-svg" viewBox="0 0 1120 530" xmlns="http://www.w3.org/2000/svg">
+            <!-- Rendered dynamically by JS -->
+          </svg>
+        </div>
+
+        <!-- PPT Controls -->
+        <div class="controls-bar">
+          <div class="ctrl-left">
+            <button class="ctrl-btn gold-btn" onclick="startPPT()">▶ PPT Mode (Step 1)</button>
+            <button class="ctrl-btn" id="btn-prev" onclick="changeStep(-1)">&larr; Prev</button>
+            <button class="ctrl-btn primary" id="btn-next" onclick="changeStep(1)">Next Step &rarr;</button>
+            <button class="ctrl-btn" onclick="goStep(6)">◉ Full Chart</button>
+          </div>
+          <div class="ctrl-right">
+            <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">Steps:</span>
+            <div class="step-dots" id="step-dots"></div>
+          </div>
+        </div>
+
+        <!-- Step Narration -->
+        <div class="caption-box">
+          <div class="caption-head" id="cap-head"></div>
+          <div class="caption-skt" id="cap-skt"></div>
+          <div class="caption-en" id="cap-en"></div>
+        </div>
+
+        <!-- Final Shabdabodha -->
+        <div class="bodha-box" id="bodha-box">
+          <span class="bodha-tag skt">सम्पूर्णः वैयाकरण-शाब्दबोधः (Final Syntactic Meaning)</span>
+          <div class="bodha-skt" id="bodha-skt"></div>
+          <div class="bodha-en" id="bodha-en"></div>
+        </div>
+
+        <div class="kb-hint">Tip: Use keyboard <strong>&larr;</strong> and <strong>&rarr;</strong> arrow keys during class presentation like PowerPoint!</div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THREE VIBHAKTIS OF KARTA -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">4</span>
         <h2><span class="skt">कर्तुः तिस्रः विभक्तयः</span> — Prathamā, Tṛtīyā &amp; Ṣaṣṭhī</h2>
       </div>
 
-      <!-- 3A. PRATHAMA -->
+      <!-- 4A. PRATHAMA -->
       <div class="sub-block" style="border-left: 5px solid var(--kartr);">
         <h3>A. <span class="w c-prathama skt">प्रथमा विभक्तिः</span> — When Kartā is Abhihita</h3>
         <div class="sutra-box" style="margin:0.6rem 0;">
@@ -808,7 +1212,7 @@
         </div>
       </div>
 
-      <!-- 3B. TRITIYA -->
+      <!-- 4B. TRITIYA -->
       <div class="sub-block" style="border-left: 5px solid var(--tritiya);">
         <h3>B. <span class="w c-tritiya skt">तृतीया विभक्तिः</span> — When Kartā is Anabhihita</h3>
         <div class="sutra-box" style="margin:0.6rem 0;">
@@ -825,11 +1229,11 @@
         </ul>
       </div>
 
-      <!-- 3C. SHASHTHI -->
+      <!-- 4C. SHASHTHI -->
       <div class="sub-block" style="border-left: 5px solid var(--shashthi); margin-bottom:0;">
         <h3>C. <span class="w c-shashthi skt">षष्ठी विभक्तिः</span> — कृद्योगे षष्ठी (With Kṛdantas &amp; Kṛtyas)</h3>
 
-        <!-- 3C-1 -->
+        <!-- 4C-1 -->
         <div class="sutra-box" style="margin:0.6rem 0;">
           <div class="sutra-line">
             <span>कर्तृकर्मणोः कृति</span>
@@ -865,7 +1269,7 @@
           </div>
         </div>
 
-        <!-- 3C-2 Ubhayaprapti -->
+        <!-- 4C-2 Ubhayaprapti -->
         <div class="sutra-box" style="margin:1.1rem 0 0.6rem;">
           <div class="sutra-line">
             <span>उभयप्राप्तौ कर्मणि</span>
@@ -905,7 +1309,7 @@
           </ul>
         </div>
 
-        <!-- 3C-3 Krtya -->
+        <!-- 4C-3 Krtya -->
         <div class="sutra-box" style="margin:1.15rem 0 0.6rem;">
           <div class="sutra-line">
             <span>कृत्यानां कर्तरि वा</span>
@@ -928,10 +1332,10 @@
       </div>
     </section>
 
-    <!-- SECTION 4: QUICK DECISION TABLE -->
+    <!-- SECTION 5: QUICK DECISION TABLE -->
     <section class="section-card">
       <div class="sec-header">
-        <span class="sec-num">4</span>
+        <span class="sec-num">5</span>
         <h2><span class="skt">सद्यः-निर्णय-सारणी</span> — Quick Vibhakti Cheat-Sheet</h2>
       </div>
       <div class="table-wrap">
@@ -992,10 +1396,10 @@
       </div>
     </section>
 
-    <!-- SECTION 5: LIVE CLASS GAMES -->
+    <!-- SECTION 6: LIVE CLASS GAMES -->
     <section class="section-card">
       <div class="sec-header">
-        <span class="sec-num">5</span>
+        <span class="sec-num">6</span>
         <h2><span class="skt">कक्षा-क्रीडाः</span> — Live-Class &amp; Self-Study Games</h2>
       </div>
 
@@ -1034,14 +1438,15 @@
   </main>
 
   <script>
-    // Reveal button
+    // =========================================
+    // 1. KARTR-KARAKA INTERACTIONS
+    // =========================================
     function toggleReveal(id, btn) {
       const el = document.getElementById(id);
       el.classList.toggle('show');
       btn.textContent = el.classList.contains('show') ? 'गोपयतु (Hide Answer)' : 'उत्तरं पश्यतु (Reveal the Key)';
     }
 
-    // Section 2 Tabs
     function switchTab(prefix, key, btn) {
       btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1049,7 +1454,6 @@
       document.getElementById(`${prefix}-${key}`).classList.add('active');
     }
 
-    // Ubhayaprapti Toggle
     const ubhayaExamples = [
       { tr: 'कृष्णेन', sh: 'कृष्णस्य', rest: 'जगतः कृतिः।', en: 'Creation of the world by Kṛṣṇa' },
       { tr: 'बालकेन', sh: 'बालकस्य', rest: 'पुस्तकस्य पठनम्।', en: 'Reading of the book by the boy' },
@@ -1075,7 +1479,466 @@
       }).join('');
     }
 
-    // Game Tabs
+    // =========================================
+    // 2. SHABDABODHA PPT FLOWCHART (SECTION 3)
+    // =========================================
+    const DATA = {
+      kartari: [
+        {
+          id: 'k1',
+          sentence: 'रामः वनं गच्छति।',
+          en: '(Rāma goes to the forest.)',
+          badge: 'कर्तरि प्रयोगः — तिङ्-प्रत्ययः कर्तारम् आह',
+          kartaStem: 'राम', kartaSuf: 'सु (प्रथमा)', kartaSub: 'प्रातिपदिकार्थः (रामः)',
+          karmaStem: 'वन', karmaSuf: 'अम् (द्वितीया)', karmaSub: 'अम् = फलाश्रयः (वननिष्ठम्)',
+          dhatu: 'गम् (धातुः)', ting: 'तिप् (तिङ्)',
+          phala: 'उत्तरदेश-संयोगः', phalaEn: '(Reaching destination)',
+          vyapara: 'चलन-क्रिया', vyaparaEn: '(Walking effort)',
+          activeMode: 'कर्ता', activeModeSub: 'व्यापाराश्रयः (अभिहितः)',
+          sankhya: 'एकत्वम्', kala: 'वर्तमानः',
+          bodhaSkt: 'वननिष्ठ-उत्तरदेशसंयोगानुकूलः, वर्तमानकालिकः, रामाभिन्न-एककर्तृकः चलन-व्यापारः।',
+          bodhaEn: 'A present-time walking activity (व्यापारः) residing in one Rāma (कर्ता), leading to contact (फलम्) residing in the forest (वनम्).',
+          steps: [
+            { skt: '१. पद-विभागः — वाक्ये त्रीणि पदानि: (राम + सु), (वन + अम्), (गम् + तिप्)।', en: 'Step 1 (Morpheme Split): Break the sentence into stems, case endings, verb root (गम्), and verb ending (तिप्).' },
+            { skt: '२. धातोः अर्थद्वयम् — गम्-धातोः फलम् (उत्तरदेशसंयोगः) तथा व्यापारः (चलनक्रिया)। व्यापारः फलानुकूलः।', en: 'Step 2 (Two Meanings of Root): Every verb root expresses both Result (फलम्) and Process (व्यापारः).' },
+            { skt: '३. तिप्-प्रत्ययार्थः — कर्तरि प्रयोगे तिप् ‘कर्ता’ (व्यापाराश्रयः), ‘सङ्ख्या’ (एकत्वम्), ‘कालः’ (वर्तमानः) च आह।', en: 'Step 3 (Meaning of तिप्): Out of कर्ता/कर्म/भावः, तिप् selects कर्ता (Agent), plus Number (एकत्वम्) and Tense (वर्तमानः).' },
+            { skt: '४. द्वितीया-अन्वयः (फलाश्रयः) — अम्-प्रत्ययः फलाश्रयम् आह। अतः ‘फलम्’ वन-पदे आश्रय-सम्बन्धेन तिष्ठति।', en: 'Step 4 (Karma Arrow): Because Karma is unexpressed by तिप्, द्वितीया (अम्) denotes the locus of फलम् → arrow connects फलम् to वन.' },
+            { skt: '५. व्यापार-अभेद-सङ्ख्या-काल-अन्वयः — व्यापारः रामे आश्रितः, तिप्-कर्ता रामे अभेदेन अन्वेति, सङ्ख्या कर्तरि (रामे), कालश्च व्यापारे।', en: 'Step 5 (Kartā, Number & Tense Arrows): व्यापारः rests in राम; तिप्’s कर्ता equates with राम (अभेदः); सङ्ख्या rests in कर्ता (राम); कालः qualifies व्यापारः!' },
+            { skt: '६. सम्पूर्णः शाब्दबोधः — सर्वैः सम्बन्धैः युक्तं सम्पूर्णं वाक्यार्थ-चित्रम्।', en: 'Step 6 (Complete Śābdabodha): All semantic roles and arrows unite into the complete Vaiyākaraṇa sentence meaning below.' }
+          ]
+        },
+        {
+          id: 'k2',
+          sentence: 'रामः ओदनं पचति।',
+          en: '(Rāma cooks rice.)',
+          badge: 'कर्तरि प्रयोगः — तिङ्-प्रत्ययः कर्तारम् आह',
+          kartaStem: 'राम', kartaSuf: 'सु (प्रथमा)', kartaSub: 'प्रातिपदिकार्थः (रामः)',
+          karmaStem: 'ओदन', karmaSuf: 'अम् (द्वितीया)', karmaSub: 'अम् = फलाश्रयः (ओदननिष्ठम्)',
+          dhatu: 'पच् (धातुः)', ting: 'तिप् (तिङ्)',
+          phala: 'विक्लित्तिः (मृदुत्वम्)', phalaEn: '(Softening of grains)',
+          vyapara: 'अधिश्रयणादिः', vyaparaEn: '(Cooking effort)',
+          activeMode: 'कर्ता', activeModeSub: 'व्यापाराश्रयः (अभिहितः)',
+          sankhya: 'एकत्वम्', kala: 'वर्तमानः',
+          bodhaSkt: 'ओदननिष्ठ-विक्लित्त्यनुकूलः, वर्तमानकालिकः, रामाभिन्न-एककर्तृकः अधिश्रयणादि-व्यापारः।',
+          bodhaEn: 'A present-time cooking effort (व्यापारः) residing in one Rāma (कर्ता), producing softening (फलम्) residing in the rice (ओदनम्).',
+          steps: [
+            { skt: '१. पद-विभागः — (राम + सु), (ओदन + अम्), (पच् + तिप्)।', en: 'Step 1 (Morpheme Split): Separate stems, case suffixes, root पच्, and ending तिप्.' },
+            { skt: '२. धातोः अर्थद्वयम् — पच्-धातोः फलं विक्लित्तिः (मृदुत्वम्), व्यापारः अधिश्रयण-अग्निप्रज्वालनादिः।', en: 'Step 2 (Root Meanings): पच् expresses the result (softening) and the process (placing pot, heating, stirring).' },
+            { skt: '३. तिप्-प्रत्ययार्थः — कर्तरि तिप्-प्रत्ययः कर्ता (व्यापाराश्रयः), सङ्ख्या (एकत्वम्), कालः (वर्तमानः) च द्योतयति।', en: 'Step 3 (Meaning of तिप्): तिप् activates कर्ता (Agent) along with singular number and present tense.' },
+            { skt: '४. द्वितीया-अन्वयः (फलाश्रयः) — अम्-प्रत्ययेन विक्लित्तिरूपं फलम् ओदने आश्रय-सम्बन्धेन अन्वेति।', en: 'Step 4 (Karma Arrow): द्वितीया (अम्) links the result (विक्लित्तिः) directly into ओदन.' },
+            { skt: '५. व्यापार-अभेद-सङ्ख्या-काल-अन्वयः — व्यापारः रामे आश्रितः; तिप्-कर्ता तथा सङ्ख्या कर्तरि (रामे) अन्विता; कालः व्यापारे।', en: 'Step 5 (Kartā, Number & Tense Arrows): Process, agent identity (अभेदः), and number all converge on राम; tense links to व्यापारः.' },
+            { skt: '६. सम्पूर्णः शाब्दबोधः — सर्वसम्बन्धसहितं सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Review the full syntactic graph and final meaning below.' }
+          ]
+        }
+      ],
+      karmani: [
+        {
+          id: 'm1',
+          sentence: 'रामेण वनं गम्यते।',
+          en: '(The forest is gone to by Rāma.)',
+          badge: 'कर्मणि प्रयोगः — तिङ्-प्रत्ययः कर्म आह',
+          kartaStem: 'राम', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (रामनिष्ठः)',
+          karmaStem: 'वन', karmaSuf: 'सु (प्रथमा)', karmaSub: 'प्रातिपदिकार्थः (वनम् — अभेदः)',
+          dhatu: 'गम् (धातुः)', ting: 'यक् + ते (तिङ्)',
+          phala: 'उत्तरदेश-संयोगः', phalaEn: '(Reaching destination)',
+          vyapara: 'चलन-क्रिया', vyaparaEn: '(Walking effort)',
+          activeMode: 'कर्म', activeModeSub: 'फलाश्रयः (अभिहितम्)',
+          sankhya: 'एकत्वम्', kala: 'वर्तमानः',
+          bodhaSkt: 'रामनिष्ठ-चलनव्यापारजन्य-उत्तरदेशसंयोगस्य आश्रयः (वनाभिन्नम् एकं) कर्म (वर्तमानकाले)।',
+          bodhaEn: 'Notice the flip! In Karmaṇi, ते expresses कर्म (वनम्) and सङ्ख्या moves to कर्म (वनम्), while तृतीया (टा) carries the व्यापाराश्रय to राम!',
+          steps: [
+            { skt: '१. पद-विभागः — कर्मणि वाक्ये (राम + टा), (वन + सु), (गम् + यक् + ते)।', en: 'Step 1 (Morpheme Split): Notice the case shift — राम takes तृतीया (टा), वन takes प्रथमा (सु), verb takes यक् + ते.' },
+            { skt: '२. धातोः अर्थद्वयम् — गम्-धातोः अर्थद्वयं समानमेव: फलम् (उत्तरदेशसंयोगः), व्यापारः (चलनक्रिया)।', en: 'Step 2 (Root Meanings): The root गम् still has the exact same two components — फलम् and व्यापारः.' },
+            { skt: '३. ते-प्रत्ययार्थः — कर्मणि प्रयोगे ‘ते’ प्रत्ययः ‘कर्म’ (फलाश्रयः), ‘सङ्ख्या’ (एकत्वम्), ‘कालः’ (वर्तमानः) च आह।', en: 'Step 3 (Meaning of ते): Now the highlight shifts! ते expresses कर्म (Object), plus Number and Tense.' },
+            { skt: '४. प्रथमा-फलाश्रय-अन्वयः — ‘ते’-प्रत्ययोक्तं कर्म (फलाश्रयः) वनेन सह अभेद-सम्बन्धेन अन्वेति; फलम् वने तिष्ठति।', en: 'Step 4 (Karma Focus): Because कर्म is already expressed by ते, वन takes प्रथमा, and फलम् + ते(कर्म) connect directly to वन!' },
+            { skt: '५. तृतीया-व्यापार-सङ्ख्या-काल-अन्वयः — अनभिहिते कर्तरि तृतीया (टा) व्यापाराश्रयम् आह (राम); सङ्ख्या कर्मणि (वने) अन्वेति!', en: 'Step 5 (The Key Shift!): व्यापारः connects via तृतीया to राम, while सङ्ख्या (एकत्वम्) swings over to कर्म (वनम्)!' },
+            { skt: '६. सम्पूर्णः शाब्दबोधः — कर्मणि प्रयोगे सङ्ख्या-अभेदयोः कर्मणि अन्वयः स्पष्टं दृश्यते।', en: 'Step 6 (Complete Śābdabodha): Compare with Kartari — watch how the Number & Abheda arrows point to कर्म (वन) instead of कर्ता!' }
+          ]
+        },
+        {
+          id: 'm2',
+          sentence: 'रामेण ओदनः पच्यते।',
+          en: '(The rice is cooked by Rāma.)',
+          badge: 'कर्मणि प्रयोगः — तिङ्-प्रत्ययः कर्म आह',
+          kartaStem: 'राम', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (रामनिष्ठः)',
+          karmaStem: 'ओदन', karmaSuf: 'सु (प्रथमा)', karmaSub: 'प्रातिपदिकार्थः (ओदनः — अभेदः)',
+          dhatu: 'पच् (धातुः)', ting: 'यक् + ते (तिङ्)',
+          phala: 'विक्लित्तिः (मृदुत्वम्)', phalaEn: '(Softening of grains)',
+          vyapara: 'अधिश्रयणादिः', vyaparaEn: '(Cooking effort)',
+          activeMode: 'कर्म', activeModeSub: 'फलाश्रयः (अभिहितम्)',
+          sankhya: 'एकत्वम्', kala: 'वर्तमानः',
+          bodhaSkt: 'रामनिष्ठ-अधिश्रयणादिव्यापारजन्य-विक्लित्तेः आश्रयः ओदनाभिन्नम् एकं कर्म (वर्तमानकाले)।',
+          bodhaEn: 'The softening (फलम्) produced by Rāma’s cooking effort resides in one rice (ओदनः), which is expressed by ते.',
+          steps: [
+            { skt: '१. पद-विभागः — (राम + टा), (ओदन + सु), (पच् + यक् + ते)।', en: 'Step 1 (Morpheme Split): राम takes तृतीया (टा), ओदन takes प्रथमा (सु), verb takes यक् + ते.' },
+            { skt: '२. धातोः अर्थद्वयम् — पच्-धातोः फलम् (विक्लित्तिः) तथा व्यापारः (अधिश्रयणादिः)।', en: 'Step 2 (Root Meanings): Root पच् splits into फलम् (softening) and व्यापारः (cooking effort).' },
+            { skt: '३. ते-प्रत्ययार्थः — कर्मणि ‘ते’ प्रत्ययः कर्म (फलाश्रयः), सङ्ख्या, कालः च आह।', en: 'Step 3 (Meaning of ते): ते selects कर्म (Object), plus Number and Tense.' },
+            { skt: '४. कर्म-अन्वयः — फलम् (विक्लित्तिः) ओदने आश्रितम्; ते-प्रत्ययोक्तं कर्म ओदनेन सह अभेद-सम्बन्धेन युज्यते।', en: 'Step 4 (Karma Arrow): Both फलम् and the कर्म slot of ते link cleanly to ओदन (प्रथमा).' },
+            { skt: '५. व्यापार-सङ्ख्या-काल-अन्वयः — तृतीया (टा) व्यापारं रामे योजयति; सङ्ख्या कर्मणि (ओदने) अन्वेति; कालः व्यापारे।', en: 'Step 5 (Kartā, Number & Tense Arrows): व्यापारः links via तृतीया to राम; सङ्ख्या links to कर्म (ओदन); कालः links to व्यापारः.' },
+            { skt: '६. सम्पूर्णः शाब्दबोधः — कर्मणि प्रयोगस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Full Karmaṇi syntactic chart completed.' }
+          ]
+        }
+      ],
+      bhave: [
+        {
+          id: 'b1',
+          sentence: 'रामेण सुप्यते।',
+          en: '(Sleeping is done by Rāma.)',
+          badge: 'भावे प्रयोगः — अकर्मकधातौ तिङ् भावम् आह',
+          kartaStem: 'राम', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (रामनिष्ठः)',
+          dhatu: 'स्वप् (अकर्मकः)', ting: 'यक् + ते (तिङ्)',
+          vyapara: 'स्वाप-क्रिया (भावः)', vyaparaEn: '(Action of sleeping)',
+          activeMode: 'भावः', activeModeSub: 'क्रियामात्रम् (अभिहितः)',
+          sankhya: 'नित्यम् एकत्वम्', kala: 'वर्तमानः',
+          bodhaSkt: 'रामनिष्ठः वर्तमानकालिकः स्वाप-व्यापारः (भावः एव प्रधानः, कर्म नास्ति)।',
+          bodhaEn: 'In Bhāve Prayoga (intransitive root), there is NO Karma! ते expresses pure action (भावः), always 3rd person singular, and तृतीया links the action to राम.',
+          steps: [
+            { skt: '१. पद-विभागः — अकर्मके भावे प्रयोगे केवलं द्वे पदे: (राम + टा), (स्वप् + यक् + ते)। अत्र कर्म नास्ति!', en: 'Step 1 (Morpheme Split): Only two words (राम + टा, स्वप् + यक् + ते). Because स्वप् is intransitive, there is NO Karma!' },
+            { skt: '२. धात्वर्थः (भावः/व्यापारः) — अकर्मकधातौ फलव्यापारयोः आश्रयः एकः एव (स्वापक्रिया मात्रम्)।', en: 'Step 2 (Root Meaning): In an intransitive root, the action/state (स्वाप-व्यापारः) is unified without a separate object.' },
+            { skt: '३. ते-प्रत्ययार्थः — भावे प्रयोगे ‘ते’ प्रत्ययः ‘भावः’ (क्रियामात्रम्), नित्यम् एकवचनम्, कालः च आह।', en: 'Step 3 (Meaning of ते): ते selects भावः (pure action), fixed singular number (एकत्वम्), and present tense.' },
+            { skt: '४. भाव-अभेद-अन्वयः — ते-प्रत्ययोक्तः ‘भावः’ धात्वर्थ-व्यापारेण सह अभेदेन अन्वेति।', en: 'Step 4 (Bhāva Link): The भावः slot of ते merges directly into the verb’s action (व्यापारः).' },
+            { skt: '५. तृतीया-सङ्ख्या-काल-अन्वयः — अनभिहिते कर्तरि तृतीया (टा) व्यापारं रामे योजयति; सङ्ख्या (नित्यम् एकत्वम्) कालश्च व्यापारे।', en: 'Step 5 (Kartā, Number & Tense): तृतीया connects व्यापारः to राम; both fixed singular number and tense remain on the action itself!' },
+            { skt: '६. सम्पूर्णः शाब्दबोधः — भावे प्रयोगस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Complete Bhāve Prayoga diagram.' }
+          ]
+        },
+        {
+          id: 'b2',
+          sentence: 'बालकेन हस्यते।',
+          en: '(Laughing is done by the boy.)',
+          badge: 'भावे प्रयोगः — अकर्मकधातौ तिङ् भावम् आह',
+          kartaStem: 'बालक', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (बालकनिष्ठः)',
+          dhatu: 'हस् (अकर्मकः)', ting: 'यक् + ते (तिङ्)',
+          vyapara: 'हसन-क्रिया (भावः)', vyaparaEn: '(Action of laughing)',
+          activeMode: 'भावः', activeModeSub: 'क्रियामात्रम् (अभिहितः)',
+          sankhya: 'नित्यम् एकत्वम्', kala: 'वर्तमानः',
+          bodhaSkt: 'बालकनिष्ठः वर्तमानकालिकः हसन-व्यापारः (भावः प्रधानः, कर्म नास्ति)।',
+          bodhaEn: 'Present-time laughing action (भावः) residing in the boy (via तृतीया). The verb stays permanently singular even if Kartā becomes plural (बालकैः हस्यते)!',
+          steps: [
+            { skt: '१. पद-विभागः — (बालक + टा), (हस् + यक् + ते)। हस् अकर्मकधातुः, अतः कर्म नास्ति।', en: 'Step 1 (Morpheme Split): बालक takes तृतीया (टा); हस् (laugh) is intransitive, so the Karma column is empty.' },
+            { skt: '२. धात्वर्थः — हस्-धातोः अर्थः हसनक्रिया (भावः)।', en: 'Step 2 (Root Meaning): Root हस् denotes the action/state of laughing.' },
+            { skt: '३. ते-प्रत्ययार्थः — भावे ‘ते’ प्रत्ययः भावम् (क्रियामात्रम्), नित्यम् एकत्वम्, वर्तमानकालं च आह।', en: 'Step 3 (Meaning of ते): ते activates भावः with obligatory singular number and present tense.' },
+            { skt: '४. भाव-अन्वयः — ते-प्रत्ययोक्तः भावः हसनक्रियायाम् अभेदेन अन्वेति।', en: 'Step 4 (Bhāva Link): भावः equates with the laughing action itself.' },
+            { skt: '५. तृतीया-सङ्ख्या-काल-अन्वयः — तृतीया (टा) हसनव्यापारं बालके योजयति; सङ्ख्या (एकत्वम्) कालश्च व्यापारे।', en: 'Step 5 (Kartā, Number & Tense): तृतीया links laughing to बालक; singular number and tense stay anchored to the action.' },
+            { skt: '६. सम्पूर्णः शाब्दबोधः — भावे प्रयोगस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Complete Bhāve diagram.' }
+          ]
+        }
+      ]
+    };
+
+    let currentPrayoga = 'kartari';
+    let currentIdx = 0;
+    let currentStep = 6;
+
+    function selectPrayoga(prayoga, btn) {
+      currentPrayoga = prayoga;
+      currentIdx = 0;
+      document.querySelectorAll('.p-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderExampleButtons();
+      renderChart(6);
+    }
+
+    function renderExampleButtons() {
+      const box = document.getElementById('example-buttons');
+      const list = DATA[currentPrayoga];
+      box.innerHTML = '<span class="group-label">उदाहरणम्:</span>' + list.map((item, idx) => `
+        <button class="ex-tab skt ${idx === currentIdx ? 'active' : ''}" onclick="selectExample(${idx})">${item.sentence}</button>
+      `).join('');
+    }
+
+    function selectExample(idx) {
+      currentIdx = idx;
+      renderExampleButtons();
+      renderChart(currentStep);
+    }
+
+    function startPPT() {
+      renderChart(1, true);
+    }
+
+    function changeStep(delta) {
+      const next = Math.max(1, Math.min(6, currentStep + delta));
+      renderChart(next, delta > 0);
+    }
+
+    function goStep(n) {
+      renderChart(n, n > currentStep);
+    }
+
+    function clsFor(stepNeeded, animateIfExact = false) {
+      if (currentStep >= stepNeeded) {
+        const cur = (currentStep === stepNeeded && animateIfExact) ? ' step-current' : '';
+        return 'step-el step-visible' + cur;
+      }
+      return 'step-el step-ghost';
+    }
+
+    function arrowDrawCls(stepNeeded, animateNow) {
+      return (currentStep === stepNeeded && animateNow) ? ' animate-draw' : '';
+    }
+
+    function renderArrow(d, color, label, lx, ly, lw, stepNeeded, animateNow, markerId) {
+      const vis = clsFor(stepNeeded, animateNow);
+      const draw = arrowDrawCls(stepNeeded, animateNow);
+      return `
+        <g class="${vis}">
+          <path d="${d}" fill="none" stroke="#fffdf9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="arrow-line${draw}" d="${d}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#${markerId})" />
+          <rect x="${lx - lw/2}" y="${ly - 13}" width="${lw}" height="24" rx="12" fill="#ffffff" stroke="${color}" stroke-width="1.5" />
+          <text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13.5" font-weight="700" fill="${color}">${label}</text>
+        </g>
+      `;
+    }
+
+    function renderChart(step, animateNow = false) {
+      currentStep = step;
+      const item = DATA[currentPrayoga][currentIdx];
+
+      document.getElementById('sent-skt').textContent = item.sentence;
+      document.getElementById('sent-en').textContent = item.en;
+      document.getElementById('prayoga-badge').textContent = item.badge;
+
+      const st = item.steps[step - 1];
+      document.getElementById('cap-head').textContent = `Step ${step} of 6`;
+      document.getElementById('cap-skt').textContent = st.skt;
+      document.getElementById('cap-en').textContent = st.en;
+
+      const bodhaBox = document.getElementById('bodha-box');
+      if (step === 6) {
+        bodhaBox.classList.add('show');
+        document.getElementById('bodha-skt').textContent = item.bodhaSkt;
+        document.getElementById('bodha-en').textContent = item.bodhaEn;
+      } else {
+        bodhaBox.classList.remove('show');
+      }
+
+      document.getElementById('btn-prev').disabled = (step === 1);
+      document.getElementById('btn-next').disabled = (step === 6);
+      const dots = document.getElementById('step-dots');
+      dots.innerHTML = [1,2,3,4,5,6].map(n => `
+        <button class="dot-btn ${n === step ? 'active' : (n < step ? 'done' : '')}" onclick="goStep(${n})">${n}</button>
+      `).join('');
+
+      const svg = document.getElementById('chart-svg');
+      const isKartari = currentPrayoga === 'kartari';
+      const isKarmani = currentPrayoga === 'karmani';
+      const isBhave   = currentPrayoga === 'bhave';
+
+      const C_KARTR   = isKartari ? '#1565c0' : '#c65102';
+      const C_KARTR_B = isKartari ? '#e3f2fd' : '#fff0e5';
+      const C_KARMA   = '#2e7d32';
+      const C_KARMA_B = '#e8f5e9';
+      const C_DHATU   = '#800000';
+      const C_DHATU_B = '#fceaea';
+      const C_TING    = '#6a1b9a';
+      const C_TING_B  = '#f3e5f5';
+      const C_SANKHYA = '#d84315';
+      const C_KALA    = '#00695c';
+
+      const defs = `
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${C_KARTR}" />
+          </marker>
+          <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${C_KARMA}" />
+          </marker>
+          <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${C_TING}" />
+          </marker>
+          <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${C_SANKHYA}" />
+          </marker>
+          <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${C_KALA}" />
+          </marker>
+          <marker id="arr-maroon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${C_DHATU}" />
+          </marker>
+        </defs>
+      `;
+
+      const colLabels = `
+        <text x="140" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c6c62">① कर्तृ-पदम् (Agent)</text>
+        <text x="415" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c6c62">② कर्म-पदम् (Object)</text>
+        <text x="850" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c6c62">③ क्रिया-पदम् (धातुः + तिङ्-प्रत्ययः)</text>
+      `;
+
+      let col2Top = '';
+      if (!isBhave) {
+        col2Top = `
+          <rect class="box-main" x="300" y="26" width="230" height="68" rx="12" fill="${C_KARMA_B}" stroke="${C_KARMA}" stroke-width="2.2" />
+          <text x="362" y="57" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="21" font-weight="700" fill="${C_KARMA}">${item.karmaStem}</text>
+          <text x="415" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="#5c4d45">+</text>
+          <text x="472" y="55" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARMA}">${item.karmaSuf.split(' ')[0]}</text>
+          <text x="472" y="75" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" fill="#2e5932">${item.karmaSuf.split(' ')[1] || ''}</text>
+          <text x="362" y="78" text-anchor="middle" font-size="11" fill="#5c4d45">प्रातिपदिकम्</text>
+        `;
+      } else {
+        col2Top = `
+          <rect x="305" y="38" width="220" height="156" rx="14" fill="#f7f4ee" stroke="#c8bcab" stroke-width="1.8" stroke-dasharray="6,5" />
+          <text x="415" y="106" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="18" font-weight="700" fill="#8b7d72">अकर्मकः धातुः</text>
+          <text x="415" y="132" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" fill="#8b7d72">अत्र कर्म नास्ति</text>
+          <text x="415" y="154" text-anchor="middle" font-size="12" fill="#9c8f85">(No Karma / Object)</text>
+        `;
+      }
+
+      const step1SVG = `
+        <g class="${clsFor(1, animateNow)}">
+          <rect class="box-main" x="25" y="26" width="230" height="68" rx="12" fill="${C_KARTR_B}" stroke="${C_KARTR}" stroke-width="2.2" />
+          <text x="88" y="57" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="21" font-weight="700" fill="${C_KARTR}">${item.kartaStem}</text>
+          <text x="140" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="#5c4d45">+</text>
+          <text x="197" y="55" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARTR}">${item.kartaSuf.split(' ')[0]}</text>
+          <text x="197" y="75" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" fill="#4a3a30">${item.kartaSuf.split(' ')[1] || ''}</text>
+          <text x="88" y="78" text-anchor="middle" font-size="11" fill="#5c4d45">प्रातिपदिकम्</text>
+          ${col2Top}
+          <rect class="box-main" x="615" y="26" width="185" height="68" rx="12" fill="${C_DHATU_B}" stroke="${C_DHATU}" stroke-width="2.2" />
+          <text x="707" y="58" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="21" font-weight="700" fill="${C_DHATU}">${item.dhatu.split(' ')[0]}</text>
+          <text x="707" y="79" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" fill="#5a2626">${item.dhatu.split(' ')[1] || '(धातुः)'}</text>
+          <text x="830" y="66" text-anchor="middle" font-size="22" font-weight="700" fill="#5c4d45">+</text>
+          <rect class="box-main" x="860" y="26" width="225" height="68" rx="12" fill="${C_TING_B}" stroke="${C_TING}" stroke-width="2.2" />
+          <text x="972" y="58" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="20" font-weight="700" fill="${C_TING}">${item.ting}</text>
+          <text x="972" y="79" text-anchor="middle" font-size="12" fill="#582c6e">तिङ्-प्रत्ययः (Verb Ending)</text>
+        </g>
+      `;
+
+      let step2SVG = '';
+      if (!isBhave) {
+        step2SVG = `
+          <g class="${clsFor(2, animateNow)}">
+            <line x1="707" y1="94" x2="707" y2="132" stroke="${C_DHATU}" stroke-width="2.2" marker-end="url(#arr-maroon)" />
+            <rect class="box-main" x="615" y="136" width="185" height="66" rx="11" fill="#f1faf2" stroke="${C_KARMA}" stroke-width="2" />
+            <text x="707" y="158" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARMA}">फलम् : ${item.phala}</text>
+            <text x="707" y="184" text-anchor="middle" font-size="11.5" fill="#476349">${item.phalaEn}</text>
+            <line x1="707" y1="234" x2="707" y2="206" stroke="${C_DHATU}" stroke-width="2" marker-end="url(#arr-maroon)" />
+            <rect x="665" y="209" width="84" height="19" rx="9" fill="#fffdf9" stroke="#e2c9c9" stroke-width="1" />
+            <text x="707" y="222" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="11.5" font-weight="700" fill="${C_DHATU}">फलानुकूलः</text>
+            <rect class="box-main" x="615" y="236" width="185" height="66" rx="11" fill="#fff5f5" stroke="${C_DHATU}" stroke-width="2" />
+            <text x="707" y="260" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_DHATU}">व्यापारः : ${item.vyapara}</text>
+            <text x="707" y="284" text-anchor="middle" font-size="11.5" fill="#6b3e3e">${item.vyaparaEn}</text>
+          </g>
+        `;
+      } else {
+        step2SVG = `
+          <g class="${clsFor(2, animateNow)}">
+            <line x1="707" y1="94" x2="707" y2="162" stroke="${C_DHATU}" stroke-width="2.2" marker-end="url(#arr-maroon)" />
+            <rect class="box-main" x="615" y="166" width="185" height="82" rx="11" fill="#fff5f5" stroke="${C_DHATU}" stroke-width="2.2" />
+            <text x="707" y="196" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="16.5" font-weight="700" fill="${C_DHATU}">व्यापारः (भावः)</text>
+            <text x="707" y="218" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" fill="#5a2626">${item.vyapara}</text>
+            <text x="707" y="237" text-anchor="middle" font-size="11.5" fill="#6b3e3e">${item.vyaparaEn}</text>
+          </g>
+        `;
+      }
+
+      const modes = ['कर्ता', 'कर्म', 'भावः'];
+      const modePills = modes.map((m, i) => {
+        const mx = 870 + i * 70;
+        const active = (m === item.activeMode);
+        const fill = active ? C_TING : '#f5f0f7';
+        const txt  = active ? '#ffffff' : '#9c86a6';
+        const strk = active ? C_TING : '#d9c8e0';
+        return `
+          <rect x="${mx}" y="162" width="64" height="28" rx="8" fill="${fill}" stroke="${strk}" stroke-width="1.5" />
+          <text x="${mx + 32}" y="181" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14" font-weight="700" fill="${txt}">${m}${active ? ' ✓' : ''}</text>
+        `;
+      }).join('');
+
+      const step3SVG = `
+        <g class="${clsFor(3, animateNow)}">
+          <line x1="972" y1="94" x2="972" y2="132" stroke="${C_TING}" stroke-width="2.2" marker-end="url(#arr-purple)" />
+          <rect class="box-main" x="860" y="136" width="225" height="94" rx="11" fill="#ffffff" stroke="${C_TING}" stroke-width="2" />
+          <text x="972" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="${C_TING}">तिङ्-अर्थः (त्रयः विकल्पाः)</text>
+          ${modePills}
+          <text x="972" y="216" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="${C_TING}">${item.activeModeSub}</text>
+          <line x1="914" y1="230" x2="914" y2="250" stroke="${C_KALA}" stroke-width="1.8" />
+          <rect class="box-main" x="860" y="252" width="108" height="56" rx="10" fill="#e0f2f1" stroke="${C_KALA}" stroke-width="1.8" />
+          <text x="914" y="274" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="${C_KALA}">कालः</text>
+          <text x="914" y="296" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13.5" fill="#184d47">${item.kala}</text>
+          <line x1="1031" y1="230" x2="1031" y2="250" stroke="${C_SANKHYA}" stroke-width="1.8" />
+          <rect class="box-main" x="977" y="252" width="108" height="56" rx="10" fill="#fbe9e7" stroke="${C_SANKHYA}" stroke-width="1.8" />
+          <text x="1031" y="274" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="${C_SANKHYA}">सङ्ख्या</text>
+          <text x="1031" y="296" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" fill="#7a2c14">${item.sankhya}</text>
+        </g>
+      `;
+
+      let step4SVG = '';
+      let step5SVG = '';
+
+      if (isKartari) {
+        step4SVG = `
+          <g class="${clsFor(4, animateNow)}">
+            <line x1="415" y1="94" x2="415" y2="132" stroke="${C_KARMA}" stroke-width="2" marker-end="url(#arr-green)" />
+            <rect class="box-main" x="300" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARMA}" stroke-width="2" />
+            <text x="415" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARMA}">${item.karmaSub}</text>
+            <text x="415" y="191" text-anchor="middle" font-size="12" fill="#476349">द्वितीया = फलाश्रयः (कर्मत्वम्)</text>
+          </g>
+          ${renderArrow('M 615 169 L 535 169', C_KARMA, 'आश्रयः', 575, 150, 66, 4, animateNow, 'arr-green')}
+        `;
+
+        step5SVG = `
+          <g class="${clsFor(5, animateNow)}">
+            <line x1="140" y1="94" x2="140" y2="132" stroke="${C_KARTR}" stroke-width="2" marker-end="url(#arr-blue)" />
+            <rect class="box-main" x="25" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARTR}" stroke-width="2" />
+            <text x="140" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="16" font-weight="700" fill="${C_KARTR}">${item.kartaSub}</text>
+            <text x="140" y="191" text-anchor="middle" font-size="12" fill="#2c4e78">प्रथमा (अभिहितः कर्ता)</text>
+          </g>
+          ${renderArrow('M 860 280 L 804 280', C_KALA, 'कालः', 831, 260, 48, 5, animateNow, 'arr-teal')}
+          ${renderArrow('M 707 302 L 707 356 Q 707 368 695 368 L 218 368 Q 206 368 206 356 L 206 212', C_KARTR, 'व्यापाराश्रय-सम्बन्धः (रामे व्यापारः)', 460, 368, 224, 5, animateNow, 'arr-blue')}
+          ${renderArrow('M 1031 308 L 1031 412 Q 1031 424 1019 424 L 152 424 Q 140 424 140 412 L 140 212', C_SANKHYA, 'सङ्ख्या-अन्वयः (कर्तरि एकत्वम्)', 540, 424, 210, 5, animateNow, 'arr-orange')}
+          ${renderArrow('M 1085 184 L 1094 184 Q 1106 184 1106 196 L 1106 468 Q 1106 480 1094 480 L 86 480 Q 74 480 74 468 L 74 212', C_TING, 'तिप् (कर्ता) → रामे अभेद-सम्बन्धः', 540, 480, 224, 5, animateNow, 'arr-purple')}
+        `;
+      } else if (isKarmani) {
+        step4SVG = `
+          <g class="${clsFor(4, animateNow)}">
+            <line x1="415" y1="94" x2="415" y2="132" stroke="${C_KARMA}" stroke-width="2" marker-end="url(#arr-green)" />
+            <rect class="box-main" x="300" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARMA}" stroke-width="2" />
+            <text x="415" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARMA}">${item.karmaSub}</text>
+            <text x="415" y="191" text-anchor="middle" font-size="12" fill="#476349">प्रथमा (अभिहितं कर्म)</text>
+          </g>
+          ${renderArrow('M 615 169 L 535 169', C_KARMA, 'आश्रयः', 575, 150, 66, 4, animateNow, 'arr-green')}
+          ${renderArrow('M 1085 184 L 1094 184 Q 1106 184 1106 196 L 1106 468 Q 1106 480 1094 480 L 387 480 Q 375 480 375 468 L 375 212', C_TING, 'ते (कर्म) → कर्मणि अभेद-सम्बन्धः', 750, 480, 224, 4, animateNow, 'arr-purple')}
+        `;
+
+        step5SVG = `
+          <g class="${clsFor(5, animateNow)}">
+            <line x1="140" y1="94" x2="140" y2="132" stroke="${C_KARTR}" stroke-width="2" marker-end="url(#arr-blue)" />
+            <rect class="box-main" x="25" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARTR}" stroke-width="2" />
+            <text x="140" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARTR}">${item.kartaSub}</text>
+            <text x="140" y="191" text-anchor="middle" font-size="12" fill="#7a3508">तृतीया (अनभिहितः कर्ता)</text>
+          </g>
+          ${renderArrow('M 860 280 L 804 280', C_KALA, 'कालः', 831, 260, 48, 5, animateNow, 'arr-teal')}
+          ${renderArrow('M 707 302 L 707 356 Q 707 368 695 368 L 152 368 Q 140 368 140 356 L 140 212', C_KARTR, 'व्यापाराश्रय-सम्बन्धः (तृतीया-द्वारा)', 325, 368, 224, 5, animateNow, 'arr-blue')}
+          ${renderArrow('M 1031 308 L 1031 412 Q 1031 424 1019 424 L 467 424 Q 455 424 455 412 L 455 212', C_SANKHYA, 'सङ्ख्या-अन्वयः (कर्मणि एकत्वम्!)', 750, 424, 214, 5, animateNow, 'arr-orange')}
+        `;
+      } else {
+        step4SVG = `
+          ${renderArrow('M 860 198 L 804 198', C_TING, 'भावः', 831, 178, 48, 4, animateNow, 'arr-purple')}
+        `;
+
+        step5SVG = `
+          <g class="${clsFor(5, animateNow)}">
+            <line x1="140" y1="94" x2="140" y2="132" stroke="${C_KARTR}" stroke-width="2" marker-end="url(#arr-blue)" />
+            <rect class="box-main" x="25" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARTR}" stroke-width="2" />
+            <text x="140" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARTR}">${item.kartaSub}</text>
+            <text x="140" y="191" text-anchor="middle" font-size="12" fill="#7a3508">तृतीया (अनभिहितः कर्ता)</text>
+          </g>
+          ${renderArrow('M 914 308 L 914 340 Q 914 352 902 352 L 772 352 Q 760 352 760 340 L 760 252', C_KALA, 'काल-अन्वयः (व्यापारे)', 845, 352, 140, 5, animateNow, 'arr-teal')}
+          ${renderArrow('M 1031 308 L 1031 398 Q 1031 410 1019 410 L 719 410 Q 707 410 707 398 L 707 252', C_SANKHYA, 'सङ्ख्या — नित्यम् एकवचनम् (भावे)', 875, 410, 224, 5, animateNow, 'arr-orange')}
+          ${renderArrow('M 655 248 L 655 456 Q 655 468 643 468 L 152 468 Q 140 468 140 456 L 140 212', C_KARTR, 'व्यापाराश्रय-सम्बन्धः (तृतीया-द्वारा)', 400, 468, 224, 5, animateNow, 'arr-blue')}
+        `;
+      }
+
+      svg.innerHTML = defs + colLabels + step1SVG + step2SVG + step3SVG + step4SVG + step5SVG;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeStep(1);
+      if (e.key === 'ArrowLeft') changeStep(-1);
+    });
+
+    // =========================================
+    // 3. LIVE-CLASS GAMES (SECTION 6)
+    // =========================================
     function switchGame(gKey, btn) {
       document.querySelectorAll('.game-tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1083,7 +1946,6 @@
       document.getElementById(`panel-${gKey}`).classList.add('active');
     }
 
-    // Quiz Data
     const g1Data = [
       { prompt: '१. बालकः पुस्तकं पठति। (कर्ता: बालकः)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 0, exp: 'तिप्-प्रत्ययः कर्तारम् उक्तवान् → कर्ता अभिहितः → प्रथमा।' },
       { prompt: '२. रामेण फलं खादितम्। (कर्ता: रामेण)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 1, exp: 'क्त-प्रत्ययः कर्म उक्तवान् → कर्ता अनभिहितः → तृतीया।' },
@@ -1176,8 +2038,10 @@
       renderGame(g4Data, 'g4-box', 'g4');
     }
 
-    // Init
+    // Initialize all widgets
     toggleUbhaya('both', null);
+    renderExampleButtons();
+    renderChart(6);
     resetAllGames();
   </script>
 </body>
