@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>महा-अभ्यासः | Grand Revision Quiz — Kāraka-Setuḥ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@500;700&family=Laila:wght@400;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --surface: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5a0000;
+      --gold: #d4af37;
+      --gold-soft: #faf3dc;
+      --text-main: #2c1e18;
+      --text-muted: #5c4d45;
+      --border: #e8dcc8;
+
+      /* Karaka Palette */
+      --kartr: #1565c0;      --kartr-bg: #e3f2fd;
+      --karma: #2e7d32;      --karma-bg: #e8f5e9;
+      --karana: #d84315;     --karana-bg: #fbe9e7;
+      --sampradana: #6a1b9a; --sampradana-bg: #f3e5f5;
+      --apadana: #6d4c41;    --apadana-bg: #efebe9;
+      --adhikarana: #00695c; --adhikarana-bg: #e0f2f1;
+      --upapada: #800000;    --upapada-bg: #fceaea;
+
+      --ok: #1b5e20;         --ok-bg: #e8f5e9;
+      --err: #b71c1c;        --err-bg: #ffebee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .skt {
+      font-family: 'Tiro Devanagari Sanskrit', 'Laila', serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Top Nav */
+    .topbar {
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: #fde68a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .topbar-title {
+      font-family: 'Inknut Antiqua', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .btn-print {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(253, 230, 138, 0.65);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: rgba(255,255,255,0.24); }
+
+    /* Sticky Score & Progress HUD */
+    .sticky-hud {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      box-shadow: 0 2px 10px rgba(44, 30, 24, 0.06);
+    }
+
+    .hud-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .stat-chip {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--maroon-dark);
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    .stat-chip.ok-chip {
+      background: var(--ok-bg);
+      border-color: #a5d6a7;
+      color: var(--ok);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-hud {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 0.34rem 0.78rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-hud:hover { border-color: var(--maroon); color: var(--maroon); background: var(--gold-soft); }
+    .btn-hud.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+
+    /* Main Container */
+    main {
+      max-width: 1020px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .hero-box {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.78rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-box h1 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-box p { color: var(--text-muted); font-size: 0.96rem; max-width: 720px; margin: 0 auto; }
+
+    /* Control Deck Card */
+    .deck-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem 1.45rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 14px rgba(44, 30, 24, 0.04);
+    }
+
+    .deck-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 0.9rem;
+    }
+    .deck-row:last-child { margin-bottom: 0; }
+
+    .deck-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .f-btn {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 0.38rem 0.78rem;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .f-btn:hover { border-color: var(--maroon); background: var(--gold-soft); }
+    .f-btn.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.2rem;
+      gap: 0.2rem;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.38rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--maroon);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(128, 0, 0, 0.18);
+    }
+
+    .action-btn {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--maroon-dark);
+      padding: 0.42rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .action-btn:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+
+    /* Topic Tag Colors */
+    .t-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.16rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .t-kartr      { background: var(--kartr-bg); color: var(--kartr); border-color: #bbdefb; }
+    .t-karma      { background: var(--karma-bg); color: var(--karma); border-color: #c8e6c9; }
+    .t-karana     { background: var(--karana-bg); color: var(--karana); border-color: #ffccbc; }
+    .t-sampradana { background: var(--sampradana-bg); color: var(--sampradana); border-color: #e1bee7; }
+    .t-apadana    { background: var(--apadana-bg); color: var(--apadana); border-color: #d7ccc8; }
+    .t-adhikarana { background: var(--adhikarana-bg); color: var(--adhikarana); border-color: #b2dfdb; }
+    .t-upapada    { background: var(--upapada-bg); color: var(--upapada); border-color: #f5c2c2; }
+
+    /* Question Cards (List View) */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--maroon);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.05rem;
+      box-shadow: 0 3px 10px rgba(44, 30, 24, 0.04);
+      transition: border-color 0.2s;
+    }
+    .q-card.solved-ok  { border-left-color: var(--ok); }
+    .q-card.solved-err { border-left-color: var(--err); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--maroon);
+      background: var(--gold-soft);
+      padding: 0.14rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .q-type {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .bm-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bm-btn.saved {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--maroon);
+    }
+
+    .q-prompt {
+      font-family: 'Tiro Devanagari Sanskrit', 'Laila', serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+      line-height: 1.55;
+    }
+
+    .q-hint-en {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .opt-btn {
+      background: var(--bg-cream);
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.58rem 0.95rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .opt-btn .opt-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid #d7c7b2;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--maroon);
+      background: var(--gold-soft);
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .opt-btn.correct .opt-key { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+    .opt-btn.wrong .opt-key { background: var(--err); color: #fff; border-color: var(--err); }
+
+    .fb-box {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-size: 0.91rem;
+      border-left: 4px solid transparent;
+    }
+    .fb-box.show { display: block; }
+    .fb-box.ok { background: var(--ok-bg); border-left-color: var(--ok); color: #16481a; }
+    .fb-box.err { background: var(--err-bg); border-left-color: var(--err); color: #7f1d1d; }
+
+    .sutra-pill {
+      display: inline-block;
+      margin-top: 0.35rem;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--gold);
+      color: var(--maroon-dark);
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.1rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Slide / Live-Class Mode */
+    .slide-stage {
+      display: none;
+    }
+    .slide-stage.active {
+      display: block;
+    }
+    .slide-stage .q-card {
+      padding: 1.85rem 2rem;
+      border-width: 2px;
+      border-left-width: 7px;
+      box-shadow: 0 10px 28px rgba(44, 30, 24, 0.08);
+    }
+    .slide-stage .q-prompt {
+      font-size: clamp(1.42rem, 3vw, 1.8rem);
+      margin-bottom: 0.4rem;
+    }
+    .slide-stage .opt-btn {
+      font-size: 1.12rem;
+      padding: 0.8rem 1.15rem;
+    }
+
+    .slide-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1.15rem;
+    }
+
+    .nav-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.5rem 1.1rem;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-soft); color: var(--maroon); }
+    .nav-btn.primary { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .nav-btn.primary:hover:not(:disabled) { background: var(--maroon-dark); color: #fff; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Mastery Dashboard */
+    .dashboard-card {
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.6rem 1.75rem;
+      margin-top: 2rem;
+      box-shadow: 0 6px 20px rgba(128, 0, 0, 0.05);
+    }
+
+    .dash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+
+    .dash-head h2 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: 1.24rem;
+    }
+
+    .mastery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .m-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .m-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+    }
+
+    .m-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #e9dfd0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.45rem;
+    }
+
+    .m-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .m-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .m-foot a {
+      color: var(--maroon);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .m-foot a:hover { text-decoration: underline; }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      .topbar, .sticky-hud, .deck-card, .slide-nav, .bm-btn { display: none !important; }
+      body { background: #fff; }
+      .q-card { box-shadow: none; break-inside: avoid; border-color: #ccc; }
+      .fb-box { display: block !important; background: #f9f9f9 !important; color: #222 !important; border-left-color: #888 !important; }
+    }
+
+    @media (max-width: 680px) {
+      .slide-stage .q-card { padding: 1.25rem; }
+      .opt-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-link">&larr; Back to Kāraka-Setuḥ</a>
+      <div class="topbar-title"><span class="skt">महा-अभ्यासः</span> • Grand Revision Quiz</div>
+      <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <div class="sticky-hud">
+    <div class="hud-inner">
+      <div class="hud-stats">
+        <span class="stat-chip ok-chip">✓ Score: <span id="hud-score">0</span> / <span id="hud-answered">0</span></span>
+        <span class="stat-chip">📊 Progress: <span id="hud-progress">0</span> / <span id="hud-total">20</span></span>
+        <span class="stat-chip">🎯 Accuracy: <span id="hud-acc">0%</span></span>
+      </div>
+      <div class="hud-actions">
+        <button class="btn-hud" id="btn-bm-filter" onclick="toggleBookmarkFilter()">🔖 Saved (<span id="bm-count">0</span>)</button>
+        <button class="btn-hud" onclick="resetCurrentSet()">↺ Reset Answers</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero-box">
+      <span class="hero-tag">Capstone Exam &amp; Live-Class Arena • 40-Question Bank</span>
+      <h1><span class="skt">कारक-उपपद-महा-अभ्यासः</span> (Grand Revision Quiz)</h1>
+      <p>Master all 6 Kārakas, <em>Anabhihite</em>, Upapada-Vibhaktis, and the 3 Golden Kāraka Principles with instant Pāṇinian sūtra feedback and live mastery tracking.</p>
+    </div>
+
+    <!-- CONTROL DECK -->
+    <section class="deck-card">
+      <div class="deck-row">
+        <div>
+          <span class="deck-label">1. Select Quiz Mode &amp; View</span>
+          <div class="mode-switch">
+            <button class="mode-btn active" id="view-list-btn" onclick="setView('list')">📋 List View (Self-Study)</button>
+            <button class="mode-btn" id="view-slide-btn" onclick="setView('slide')">🖥️ Live-Class Slide View</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:flex-end;">
+          <button class="action-btn" onclick="startGrand20()">🎲 New 20-Q Grand Mix</button>
+          <button class="action-btn" onclick="showAll40()">📚 Full 40-Q Bank</button>
+        </div>
+      </div>
+
+      <div class="deck-row">
+        <div style="width:100%;">
+          <span class="deck-label">2. Filter by Topic (<span class="skt">विषय-चयनम्</span>)</span>
+          <div class="filter-row" id="topic-filters">
+            <button class="f-btn active" onclick="filterTopic('all', this)">All Topics</button>
+            <button class="f-btn skt" onclick="filterTopic('kartr', this)">१. कर्तृ</button>
+            <button class="f-btn skt" onclick="filterTopic('karma', this)">२. कर्म</button>
+            <button class="f-btn skt" onclick="filterTopic('karana', this)">३. करणम्</button>
+            <button class="f-btn skt" onclick="filterTopic('sampradana', this)">४. सम्प्रदानम्</button>
+            <button class="f-btn skt" onclick="filterTopic('apadana', this)">५. अपादानम्</button>
+            <button class="f-btn skt" onclick="filterTopic('adhikarana', this)">६. अधिकरणम्</button>
+            <button class="f-btn skt" onclick="filterTopic('upapada', this)">७. उपपद &amp; विचाराः</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIST VIEW CONTAINER -->
+    <section id="list-stage"></section>
+
+    <!-- LIVE-CLASS SLIDE VIEW CONTAINER -->
+    <section id="slide-stage" class="slide-stage">
+      <div id="slide-card-slot"></div>
+      <div class="slide-nav">
+        <button class="nav-btn" id="slide-prev" onclick="moveSlide(-1)">&larr; Previous</button>
+        <div style="font-weight:700; color:var(--maroon); font-size:0.95rem;">
+          Question <span id="slide-idx">1</span> of <span id="slide-len">20</span>
+          <span style="font-size:0.78rem; color:var(--text-muted); font-weight:500; margin-left:0.5rem;">(Keys: &larr; / &rarr;)</span>
+        </div>
+        <button class="nav-btn primary" id="slide-next" onclick="moveSlide(1)">Next Question &rarr;</button>
+      </div>
+    </section>
+
+    <!-- TOPIC MASTERY DASHBOARD -->
+    <section class="dashboard-card">
+      <div class="dash-head">
+        <h2>📊 <span class="skt">विषयवार-प्रावीण्यम्</span> — Topic Mastery Tracker</h2>
+        <span style="font-size:0.86rem; color:var(--text-muted);">Weak topics link straight back to their lesson module</span>
+      </div>
+      <div class="mastery-grid" id="mastery-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      kartr:      { name: '१. कर्तृ-कारकम्',    en: 'Kartṛ & Anabhihite',    cls: 't-kartr',      color: '#1565c0', href: 'kartr-karaka.html' },
+      karma:      { name: '२. कर्म-कारकम्',     en: 'Karma & Dvikarmaka',    cls: 't-karma',      color: '#2e7d32', href: 'karma-karaka.html' },
+      karana:     { name: '३. करण-कारकम्',     en: 'Karaṇa (Sādhakatama)',  cls: 't-karana',     color: '#d84315', href: 'karana-karaka.html' },
+      sampradana: { name: '४. सम्प्रदान-कारकम्', en: 'Sampradāna & Ruc',     cls: 't-sampradana', color: '#6a1b9a', href: 'sampradana-karaka.html' },
+      apadana:    { name: '५. अपादान-कारकम्',   en: 'Apādāna & Puzzles',     cls: 't-apadana',    color: '#6d4c41', href: 'apadana-karaka.html' },
+      adhikarana: { name: '६. अधिकरण-कारकम्',  en: 'Adhikaraṇa & Saptamī',  cls: 't-adhikarana', color: '#00695c', href: 'adhikarana-karaka.html' },
+      upapada:    { name: '७. उपपद & विचाराः',  en: 'Upapada & Maxims',      cls: 't-upapada',    color: '#800000', href: 'upapada-vibhakti.html' }
+    };
+
+    const QUESTION_BANK = [
+      // === MODULE 1: KARTR (6) ===
+      {
+        id: 'q1', topic: 'kartr', type: 'Concept Check',
+        q: '“रामः वनं गच्छति।” — अत्र ‘रामः’ इत्यत्र प्रथमा विभक्तिः कस्मिन् अर्थे विहिता?',
+        en: 'In “Rāma goes to the forest,” why is Prathamā added to रामः?',
+        opts: ['कर्त्रर्थे (To denote Kartā)', 'प्रातिपदिकार्थे (To express base stem meaning)', 'कर्मार्थे (To denote Karma)', 'हेत्वर्थे (To denote cause)'],
+        ans: 1,
+        sutra: 'प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा (2.3.46)',
+        exp: 'Since Kartā is already expressed (अभिहितः) by तिप्, Prathamā is NOT added for Kartā—it is added solely in the sense of प्रातिपदिकार्थ!'
+      },
+      {
+        id: 'q2', topic: 'kartr', type: 'Usage Contrast',
+        q: '“Maheśa uttered the word ‘Rāmaḥ’.” — अस्य अर्थस्य कृते कः प्रयोगः साधुः?',
+        en: 'Which sentence expresses quoting/uttering the word itself using ‘इति’?',
+        opts: ['महेशः रामम् इति उक्तवान्।', 'महेशः रामः इति उक्तवान्।', 'महेशः रामेण इति उक्तवान्।', 'महेशः रामाय इति उक्तवान्।'],
+        ans: 1,
+        sutra: 'इति-शब्दस्य प्रयोगे प्रथमा',
+        exp: 'Without ‘इति’, “महेशः रामम् उक्तवान्” means “spoke to Rāma”. With ‘इति’, Prathamā is used: “महेशः ‘रामः’ इति उक्तवान्”!'
+      },
+      {
+        id: 'q3', topic: 'kartr', type: 'Grammar Detective',
+        q: '“________ श्लोकस्य जिज्ञासा।” (छात्र) — अत्र साधु रूपं चिनुत।',
+        en: 'Choose the valid Kartā form with the feminine -अ desiderative noun जिज्ञासा:',
+        opts: ['छात्रेण (केवलम्)', 'छात्रस्य (केवलम्)', 'छात्रेण वा छात्रस्य (उभयमपि साधु)', 'छात्राय'],
+        ans: 1,
+        sutra: 'उभयप्राप्तौ कर्मणि (2.3.66) — ‘अ’-प्रत्ययस्य अपवादः (3.3.94)',
+        exp: 'With feminine ‘अ’-ending nouns like जिज्ञासा and पिपठिषा, Kartā takes obligatory Ṣaṣṭhī (छात्रस्य) — Tṛtīyā is NOT allowed!'
+      },
+      {
+        id: 'q4', topic: 'kartr', type: 'Optional Form',
+        q: '“लोकहितं ________ करणीयम्।” (अस्मद्) — अत्र किं रूपं साधु?',
+        en: 'Which Kartā form(s) are valid with the Kṛtya participle करणीयम्?',
+        opts: ['केवलं मया', 'केवलं मम', 'मया / मम — उभयमपि साधु', 'केवलं मह्यम्'],
+        ans: 2,
+        sutra: 'कृत्यानां कर्तरि वा (2.3.71)',
+        exp: 'With Kṛtya suffixes (तव्यत्, अनीयर्, यत्), an unexpressed Kartā optionally takes Ṣaṣṭhī or Tṛtīyā — both मया and मम are correct!'
+      },
+      {
+        id: 'q5', topic: 'kartr', type: 'Anabhihite Logic',
+        q: '“भगवान् जगतः कर्ता।” — अत्र ‘जगतः’ इत्यत्र षष्ठी किमर्थम्?',
+        en: 'Why does जगत् take Ṣaṣṭhī (जगतः) here?',
+        opts: ['तृच्-प्रत्ययेन कर्ता अभिहितः, अतः अनभिहिते कर्मणि षष्ठी', 'अत्र कर्ता अनभिहितः अस्ति', 'अत्र सम्बन्धमात्रे षष्ठी', 'हेत्वर्थे षष्ठी'],
+        ans: 0,
+        sutra: 'कर्तृकर्मणोः कृति (2.3.65)',
+        exp: 'Agentive तृच् (कर्ता) expresses Kartā (भगवान् → प्रथमा), leaving Karma (जगत्) unexpressed → Ṣaṣṭhī (जगतः)!'
+      },
+      {
+        id: 'q6', topic: 'kartr', type: 'Śābdabodha',
+        q: '“रामेण ओदनः पच्यते।” — कर्मणि प्रयोगे तिङ्-प्रत्ययस्य ‘सङ्ख्या’ कस्मिन् अन्वेति?',
+        en: 'In Karmaṇi Prayoga, which word does the verb’s Number (सङ्ख्या) connect to?',
+        opts: ['कर्तरि (रामे)', 'कर्मणि (ओदने)', 'करणे', 'केवलं व्यापारे'],
+        ans: 1,
+        sutra: 'कर्मणि तिङ् — कर्म अभिहितम्',
+        exp: 'In Kartari, सङ्ख्या connects to कर्ता; in Karmaṇi, ‘ते’ expresses कर्म, so सङ्ख्या swings over to कर्म (ओदनः)!'
+      },
+
+      // === MODULE 2: KARMA (6) ===
+      {
+        id: 'q7', topic: 'karma', type: 'Sakarmaka vs Akarmaka',
+        q: '“वृक्षः वर्धते।” — अत्र ‘वृध्’ धातुः अकर्मकः किमर्थम्?',
+        en: 'Why is the root वृध् (“to grow”) classified as Akarmaka (intransitive)?',
+        opts: ['अत्र फलमेव नास्ति', 'फलव्यापारयोः आश्रयः समानः (वृक्षः एव)', 'अत्र व्यापारः नास्ति', 'इयं कर्मणि क्रिया'],
+        ans: 1,
+        sutra: 'फलव्यापारयोः समानाश्रयत्वे अकर्मकत्वम्',
+        exp: 'Both the result (वृद्धिः) and the supporting activity reside in the same locus (वृक्षः) → hence it gets only Kartṛ-saṁjñā, making वृध् Akarmaka!'
+      },
+      {
+        id: 'q8', topic: 'karma', type: 'Dvikarmaka',
+        q: '“आचार्यः शिष्याय व्याकरणं ब्रूते।” — द्विकर्मकप्रयोगे अस्य वैकल्पिकं रूपं किम्?',
+        en: 'Convert this sentence using the Dvikarmaka rule for ब्रू:',
+        opts: ['आचार्यः शिष्येण व्याकरणं ब्रूते।', 'आचार्यः शिष्यं व्याकरणं ब्रूते।', 'आचार्यः शिष्यात् व्याकरणं ब्रूते।', 'आचार्यः शिष्यस्य व्याकरणं ब्रूते।'],
+        ans: 1,
+        sutra: 'अकथितं च (1.4.51)',
+        exp: 'With the 16 Dvikarmaka roots (like ब्रू, प्रच्छ्, याच्, चि, नी), Sampradāna/Apādāna/Adhikaraṇa optionally becomes a second Karma → शिष्यम्!'
+      },
+      {
+        id: 'q9', topic: 'karma', type: 'Error Correction',
+        q: 'अशुद्धं वाक्यं शोधयत: “माता बालाम् अन्नं खादयति।”',
+        en: 'Fix the causative (णिजन्त) error in this sentence:',
+        opts: ['माता बालायै अन्नं खादयति।', 'माता बालया अन्नं खादयति।', 'माता बालायाः अन्नं खादयति।', 'वाक्यं शुद्धम् एव अस्ति'],
+        ans: 1,
+        sutra: 'आदिखाद्योर्न (वार्तिकम् on 1.4.52)',
+        exp: 'खाद् (along with अद्, भक्ष्, नी, वह्, स्मृ) is an exception to 1.4.52 — its Prayojya-kartā MUST take Tṛtīyā: बालया!'
+      },
+      {
+        id: 'q10', topic: 'karma', type: 'Error Correction',
+        q: 'अशुद्धं वाक्यं शोधयत: “गुरुः छात्राय वेदं पाठयति।”',
+        en: 'Why is छात्राय wrong here, and what is the correct form?',
+        opts: ['छात्रं (शब्दकर्मकस्य णिजन्ते द्वितीया)', 'छात्रेण (तृतीया)', 'छात्रात् (पञ्चमी)', 'छात्राय एव साधु'],
+        ans: 0,
+        sutra: 'गतिबुद्धिप्रत्यवसानार्थशब्दकर्माकर्मकाणामणि कर्ता स णौ (1.4.52)',
+        exp: 'पठ् with वेदम् is शब्दकर्मक, so the original student (प्रयोज्यकर्ता) becomes Karma (द्वितीया): “गुरुः छात्रं वेदं पाठयति”!'
+      },
+      {
+        id: 'q11', topic: 'karma', type: 'Special Rule',
+        q: '“प्रधानमन्त्री ________ अधिवसति।” (राजधानी) — रिक्तस्थानं पूरयत।',
+        en: 'Fill in the blank with अधि + वस्:',
+        opts: ['राजधान्याम्', 'राजधानीम्', 'राजधान्याः', 'राजधान्यै'],
+        ans: 1,
+        sutra: 'उपान्वध्याङ्वसः (1.4.48)',
+        exp: 'With अधि + वस् (and अधि + स्था/शी/आस्), the locus (आधारः) becomes Karma and takes Dvitīyā → राजधानीम्!'
+      },
+      {
+        id: 'q12', topic: 'karma', type: 'Akarmaka + Time',
+        q: '“रमा ________ गृहे तिष्ठति।” (मासः — duration) — उचितं रूपं किम्?',
+        en: 'With an intransitive verb, what case does a time-duration word take?',
+        opts: ['मासेन', 'मासात्', 'मासम्', 'मासाय'],
+        ans: 2,
+        sutra: 'अकर्मकधातुभिर्योगे कालवाचकानां कर्मसंज्ञा',
+        exp: 'With intransitive roots like स्था or वस्, time-duration nouns receive Karma-saṁjñā → Dvitīyā (मासम्)!'
+      },
+
+      // === MODULE 3: KARANA (5) ===
+      {
+        id: 'q13', topic: 'karana', type: 'Core Definition',
+        q: '“रामः बाणेन रावणं हन्ति।” — हस्त-धनुषोः सत्त्वेऽपि बाणः एव करणं किमर्थम्?',
+        en: 'Even though the hand and bow also help, why is only the arrow (बाणः) called Karaṇam?',
+        opts: ['बाणः अचेतनः अस्ति', 'बाणस्य व्यापारस्य (शरीरप्रवेशनस्य) समनन्तरमेव फलं सिध्यति', 'बाणः रामस्य समीपे अस्ति', 'बाणः पुल्लिङ्गः अस्ति'],
+        ans: 1,
+        sutra: 'साधकतमं करणम् (1.4.42)',
+        exp: 'यस्य व्यापारस्य समनन्तरं फलं सिध्यति तत् करणम् — immediately after the arrow enters the body, the result occurs, making it साधकतमम्!'
+      },
+      {
+        id: 'q14', topic: 'karana', type: 'Form Practice',
+        q: '“कृषिकः ________ (खनित्रम्) भूमिं खनति।” — शुद्धं तृतीयान्तरूपं चिनुत।',
+        en: 'Watch out for णत्वम् (न → ण) after र्!',
+        opts: ['खनित्रेन', 'खनित्रेण', 'खनित्रया', 'खनित्रात्'],
+        ans: 1,
+        sutra: 'कर्तृकरणयोस्तृतीया (2.3.18)',
+        exp: 'Because of the ‘र्’ inside खनित्र, the instrumental ending -एन changes to -एण → खनित्रेण!'
+      },
+      {
+        id: 'q15', topic: 'karana', type: 'Dual Form',
+        q: '“लता ________ (पादौ) गच्छति।” — उचितं रूपं किम्?',
+        en: 'Select the correct Tṛtīyā Dual form for पादौ:',
+        opts: ['पादेन', 'पादैः', 'पादाभ्याम्', 'पादयोः'],
+        ans: 2,
+        sutra: 'साधकतमं करणम् (1.4.42) + तृतीया द्विवचनम्',
+        exp: 'पादौ is Dual (द्विवचनम्); its Tṛtīyā dual form is पादाभ्याम्!'
+      },
+      {
+        id: 'q16', topic: 'karana', type: 'Spot the Karaṇa',
+        q: '“पाचकः चुल्ल्यां काष्ठैः स्थाल्याम् ओदनं पचति।” — अत्र करणपदं किम्?',
+        en: 'Identify the true Karaṇam (Instrument) among all the nouns here:',
+        opts: ['चुल्ल्याम्', 'स्थाल्याम्', 'काष्ठैः', 'ओदनम्'],
+        ans: 2,
+        sutra: 'साधकतमं करणम् (1.4.42)',
+        exp: 'चुल्ल्याम् and स्थाल्याम् are Adhikaraṇa (place/pot), ओदनम् is Karma — only काष्ठैः (firewood/heat) is the Karaṇam!'
+      },
+      {
+        id: 'q17', topic: 'karana', type: 'Form Practice',
+        q: '“रमा ________ (लेखनी) पत्रं लिखति।” — साधु तृतीयान्तरूपं किम्?',
+        en: 'Choose the correct feminine ई-ending Tṛtīyā singular form:',
+        opts: ['लेखनीना', 'लेखन्या', 'लेखनीया', 'लेखन्यै'],
+        ans: 1,
+        sutra: 'कर्तृकरणयोस्तृतीया (2.3.18)',
+        exp: 'ईकारान्त-स्त्रीलिङ्ग (like नदी → नद्या): लेखनी → लेखन्या!'
+      },
+
+      // === MODULE 4: SAMPRADANA (5) ===
+      {
+        id: 'q18', topic: 'sampradana', type: 'Ruc Rule',
+        q: '“The baby likes milk.” — अस्य शुद्धः संस्कृतानुवादः कः?',
+        en: 'Remember the English-to-Sanskrit flip with रुच्!',
+        opts: ['शिशुः क्षीरं रोचते।', 'शिशवे क्षीरं रोचते।', 'शिशुना क्षीरं रोचते।', 'शिशोः क्षीरं रोचते।'],
+        ans: 1,
+        sutra: 'रुच्यर्थानां प्रीयमाणः (1.4.33)',
+        exp: 'With रुच्, the person pleased (प्रीत्याश्रयः / प्रीयमाणः) takes Caturthī (शिशवे), and the thing liked is the subject (क्षीरम्)!'
+      },
+      {
+        id: 'q19', topic: 'sampradana', type: 'Kriyoddeśya',
+        q: '“परोपकाराय फलन्ति वृक्षाः।” — अत्र ‘परोपकाराय’ इत्यत्र चतुर्थी किमर्थम्?',
+        en: 'Why does परोपकार take Caturthī with the intransitive verb फलन्ति?',
+        opts: ['रुच्यर्थानां प्रीयमाणः', 'अकर्मकधातौ क्रियोद्देश्यस्य सम्प्रदानसंज्ञा', 'क्रुधद्रुह... यं प्रति कोपः', 'उपपदविभक्तिः'],
+        ans: 1,
+        sutra: 'क्रियया यमभिप्रैति सोऽपि सम्प्रदानम् (वार्तिकम्)',
+        exp: 'Trees bear fruit aiming at the benefit of others (परोपकारम् उद्दिश्य) → the intended goal of an intransitive action becomes Sampradāna!'
+      },
+      {
+        id: 'q20', topic: 'sampradana', type: 'Nuance of Meaning',
+        q: '“दुर्योधनः पाण्डवेभ्यः असूयति।” — अत्र ‘असूया’ इत्यस्य विशिष्टः अर्थः कः?',
+        en: 'What is the exact Sanskrit distinction of असूया among क्रोध/द्रोह/ईर्ष्या/असूया?',
+        opts: ['अपकारः (Plotting harm)', 'असहनम् (Jealousy)', 'गुणेषु दोषाविष्करणम् (Finding faults in virtues)', 'भयम् (Fear)'],
+        ans: 2,
+        sutra: 'क्रुधद्रुहेर्ष्यासूयार्थानां यं प्रति कोपः (1.4.37)',
+        exp: 'असूया specifically means finding faults even in another’s good qualities (गुणेषु दोषाविष्करणम्); the target takes Caturthī (पाण्डवेभ्यः)!'
+      },
+      {
+        id: 'q21', topic: 'sampradana', type: 'Stem Declension',
+        q: '“महेशः ________ (गन्तृ — पुं.) मार्गं वदति।” — चतुर्थी एकवचनं किम्?',
+        en: 'Select the Caturthī singular of the ऋ-ending masculine stem गन्तृ:',
+        opts: ['गन्ताय', 'गन्त्रे', 'गन्तुः', 'गन्त्रा'],
+        ans: 1,
+        sutra: 'चतुर्थी सम्प्रदाने (2.3.13)',
+        exp: 'Like दातृ → दात्रे and कर्तृ → कर्त्रे, the Caturthī singular of गन्तृ is गन्त्रे!'
+      },
+      {
+        id: 'q22', topic: 'sampradana', type: 'Stem Declension',
+        q: '“माता ________ (पुत्री) मधुरं ददाति।” — शुद्धं रूपं चिनुत।',
+        en: 'Choose the Caturthī singular of पुत्री (ई-ending feminine):',
+        opts: ['पुत्र्या', 'पुत्र्याः', 'पुत्र्यै', 'पुत्रीम्'],
+        ans: 2,
+        sutra: 'कर्मणा यमभिप्रैति स सम्प्रदानम् (1.4.32)',
+        exp: 'Like नदी → नद्यै, the Caturthī singular of पुत्री is पुत्र्यै!'
+      },
+
+      // === MODULE 5: APADANA (6) ===
+      {
+        id: 'q23', topic: 'apadana', type: 'Mahābhāṣya Puzzle',
+        q: '“धावतः अश्वात् योद्धा पतति।” — धावन् (चलः) अपि अश्वः कथं ‘ध्रुवः’ भवति?',
+        en: 'How can a galloping horse qualify as ध्रुवम् (“fixed”) in 1.4.24?',
+        opts: ['अश्वः शनैः धावति', 'ध्रुवम् = अवधिभूतम्; पतनक्रियापेक्षया अश्वः अवधिः अस्ति', 'अश्वः कर्ता अस्ति', 'अत्र उपपदपञ्चमी अस्ति'],
+        ans: 1,
+        sutra: 'ध्रुवमपायेऽपादानम् (1.4.24)',
+        exp: 'In Pāṇini, ध्रुवम् does NOT mean physically motionless—it means “the point of reference (अवधिः)” relative to the falling action!'
+      },
+      {
+        id: 'q24', topic: 'apadana', type: 'Pāṇinian Tie-Breaker',
+        q: '“पर्णं वृक्षात् पतति।” — विभागः पर्णेऽपि अस्ति; तर्हि पर्णस्य अपादानसंज्ञा किमर्थं न?',
+        en: 'Separation happens to both tree and leaf. Why does the leaf NOT get Apādāna-saṁjñā?',
+        opts: ['पर्णं लघु अस्ति', 'विप्रतिषेधे परं कार्यम् (1.4.2) इति नियमेन परत्वात् कर्तृसंज्ञा (1.4.54) बलवती', 'पर्णं कर्म अस्ति', 'पर्णे विभागः नास्ति'],
+        ans: 1,
+        sutra: 'विप्रतिषेधे परं कार्यम् (1.4.2) — 1.4.54 beats 1.4.24',
+        exp: 'Both 1.4.24 (Apādāna) and 1.4.54 (Kartā) apply to the leaf; by 1.4.2, the later sūtra (1.4.54) wins, making पर्णम् the Kartā!'
+      },
+      {
+        id: 'q25', topic: 'apadana', type: 'Mental Separation',
+        q: '“रमेशः व्याघ्रात् बिभेति।” — अत्र भौतिकविभागस्य अभावेऽपि पञ्चमी किमर्थम्?',
+        en: 'Why does व्याघ्र take Pañcamī when there is no physical contact or separation?',
+        opts: ['बुद्धिकल्पितः विभागः (भयहेतुः)', 'साधकतमं करणम्', 'आधारोऽधिकरणम्', 'तादर्थ्ये पञ्चमी'],
+        ans: 0,
+        sutra: 'भीत्रार्थानां भयहेतुः (1.4.25) / बुद्धिकल्पितः विभागः',
+        exp: 'In fear and protection, the mind imagines pulling away from the source of danger (बुद्धिकल्पितः विभागः) → Pañcamī (व्याघ्रात्)!'
+      },
+      {
+        id: 'q26', topic: 'apadana', type: 'Protection Rule',
+        q: '“आरक्षकः ________ (चोरः) वृद्धां त्रायते।” — रिक्तस्थानं पूरयत।',
+        en: 'With त्रै (“to protect from”), what case does the source of danger take?',
+        opts: ['चोराय', 'चोरेण', 'चोरात्', 'चोरम्'],
+        ans: 2,
+        sutra: 'भीत्रार्थानां भयहेतुः (1.4.25)',
+        exp: 'Verbs of fear (भी) and protection (त्रा) both take Pañcamī for the source of danger → चोरात्!'
+      },
+      {
+        id: 'q27', topic: 'apadana', type: 'Consonant Stem',
+        q: '“________ (ब्रह्मन्) प्रजाः प्रजायन्ते।” — साधु पञ्चम्यन्तरूपं किम्?',
+        en: 'Choose the Pañcamī singular of the न-ending stem ब्रह्मन्:',
+        opts: ['ब्रह्मात्', 'ब्रह्मणः', 'ब्रह्मणा', 'ब्रह्मणे'],
+        ans: 1,
+        sutra: 'जनिकर्तुः प्रकृतिः (1.4.30)',
+        exp: 'Like आत्मन् → आत्मनः, the Pañcamī singular of ब्रह्मन् (with णत्वम् after र्) is ब्रह्मणः!'
+      },
+      {
+        id: 'q28', topic: 'apadana', type: 'Gītā Verse Analysis',
+        q: '“क्रोधात् भवति सम्मोहः सम्मोहात् स्मृतिविभ्रमः।” — अत्र ‘सम्मोहात्’ इत्यस्य सम्बद्धं कर्तृपदं किम्?',
+        en: 'In this Bhagavadgītā line, what arises FROM सम्मोहः?',
+        opts: ['क्रोधः', 'सम्मोहः', 'स्मृतिविभ्रमः', 'बुद्धिनाशः'],
+        ans: 2,
+        sutra: 'अपादाने पञ्चमी (2.3.28)',
+        exp: 'क्रोधात् सम्मोहः भवति; सम्मोहात् स्मृतिविभ्रमः भवति — here स्मृतिविभ्रमः is the Kartā arising from सम्मोहात्!'
+      },
+
+      // === MODULE 6: ADHIKARANA (5) ===
+      {
+        id: 'q29', topic: 'adhikarana', type: 'Types of Ādhāra',
+        q: '“छात्रस्य पठने इच्छा अस्ति।” — अत्र ‘पठने’ इत्यत्र कीदृशी सप्तमी?',
+        en: 'What type of Saptamī is used for the topic/subject of desire or knowledge?',
+        opts: ['औपश्लेषिकसप्तमी', 'वैषयिकसप्तमी', 'अभिव्यापकसप्तमी', 'सतिसप्तमी'],
+        ans: 1,
+        sutra: 'आधारोऽधिकरणम् (1.4.45) — वैषयिकः आधारः',
+        exp: 'ज्ञानेच्छादीनाम् आधारः विषयः एव भवति — when the locus is a topic/subject-matter, it is called वैषयिकसप्तमी!'
+      },
+      {
+        id: 'q30', topic: 'adhikarana', type: 'Whose Locus?',
+        q: '“पाचकः पात्रे ओदनं पचति।” — अत्र ‘पात्रम्’ कस्य आधारः अस्ति?',
+        en: 'In this sentence, what is physically supported by the pot (पात्रम्)?',
+        opts: ['कर्तुः (पाचकस्य)', 'कर्मणः (ओदनस्य)', 'करणस्य', 'अपादानस्य'],
+        ans: 1,
+        sutra: 'कर्तुः कर्मणः वा आधारः अधिकरणम्',
+        exp: 'The cook is not sitting in the pot—the rice (Karma) rests in the pot, making पात्रम् the locus of Karma (ओदनः)!'
+      },
+      {
+        id: 'q31', topic: 'adhikarana', type: 'Pronoun Saptamī',
+        q: '“देवः ________ (सर्वम् — सर्वनाम) अस्ति।” — शुद्धं सप्तम्यन्तरूपं चिनुत।',
+        en: 'Choose the pronoun Saptamī singular (also an example of अभिव्यापक आधार):',
+        opts: ['सर्वे', 'सर्वयाम्', 'सर्वस्मिन्', 'सर्वात्'],
+        ans: 2,
+        sutra: 'सप्तम्यधिकरणे च (2.3.36) — अभिव्यापकः आधारः',
+        exp: 'Pronouns like सर्व take -स्मिन् in masculine/neuter Saptamī singular → देवः सर्वस्मिन् अस्ति!'
+      },
+      {
+        id: 'q32', topic: 'adhikarana', type: 'Feminine Saptamī',
+        q: '“रमा ________ (शाला) पठति।” — साधु सप्तम्यन्तरूपं किम्?',
+        en: 'Select the Saptamī singular of आकारान्त-स्त्रीलिङ्ग शाला:',
+        opts: ['शाले', 'शालायाः', 'शालायाम्', 'शालया'],
+        ans: 2,
+        sutra: 'सप्तम्यधिकरणे च (2.3.36)',
+        exp: 'Like लता → लतायाम्, feminine आ-ending stems take -आयाम् in Saptamī singular → शालायाम्!'
+      },
+      {
+        id: 'q33', topic: 'adhikarana', type: 'Verse Sandhi & Analysis',
+        q: '“अग्नौ क्रियावतां देवो... प्रतिमास्वल्पबुद्धीनां योगिनां हृदये हरिः।” — अत्र ‘प्रतिमास्वल्पबुद्धीनाम्’ इत्यत्र अधिकरणपदं किम्?',
+        en: 'Split the sandhi to spot the Saptamī plural Adhikaraṇa word:',
+        opts: ['प्रतिमाः', 'प्रतिमासु', 'अल्पबुद्धीनाम्', 'योगिनाम्'],
+        ans: 1,
+        sutra: 'प्रतिमासु + अल्पबुद्धीनाम् (यण्-सन्धिः)',
+        exp: 'उ + अ → व् (यण्-सन्धिः): प्रतिमासु (Saptamī plural: “in idols”) + अल्पबुद्धीनाम्!'
+      },
+
+      // === MODULE 7: UPAPADA & KARAKA VICARA (7) ===
+      {
+        id: 'q34', topic: 'upapada', type: 'Multi-Case Upapada',
+        q: '‘विना’ शब्दस्य योगे काः विभक्तयः भवन्ति?',
+        en: 'Which exact set of Vibhaktis can be triggered by विना (“without”)?',
+        opts: ['केवलं द्वितीया', 'द्वितीया, तृतीया, पञ्चमी च', 'तृतीया, चतुर्थी, सप्तमी च', 'प्रथमा, षष्ठी च'],
+        ans: 1,
+        sutra: 'पृथग्विनानानाभिस्तृतीयान्यतरस्याम् (2.3.32)',
+        exp: 'आम्लजनकं / आम्लजनकेन / आम्लजनकात् विना — all three (2nd, 3rd, and 5th) are completely valid with विना!'
+      },
+      {
+        id: 'q35', topic: 'upapada', type: 'Meaning Flip',
+        q: '“अलं कोलाहलेन” vs “रामः रावणाय अलम्” — ‘अलम्’ योगे विभक्तिभेदः किमर्थम्?',
+        en: 'Why does अलम् take Tṛtīyā in one sentence and Caturthī in the other?',
+        opts: ['निषेधार्थे (Stop!) तृतीया, पर्याप्त्यर्थे (Match/Sufficient for) चतुर्थी', 'निषेधार्थे चतुर्थी, पर्याप्त्यर्थे तृतीया', 'कश्चन अपि भेदः नास्ति', 'वचनभेदात्'],
+        ans: 0,
+        sutra: 'नमःस्वस्तिस्वाहास्वधालंवषड्योगाच्च (2.3.16)',
+        exp: '“अलम्” = Enough/Stop (निषेधः) → Tṛtīyā (कोलाहलेन). “अलम्” = Sufficient/Match for (पर्याप्तिः) → Caturthī (रावणाय)!'
+      },
+      {
+        id: 'q36', topic: 'upapada', type: 'Subtle Contrast',
+        q: '“सप्ताहम् अधीते” vs “सप्ताहेन अधीते” — अनयोः कः सूक्ष्मः अर्थभेदः?',
+        en: 'What is the subtle semantic difference between Dvitīyā and Tṛtīyā here?',
+        opts: ['द्वितीया = निरन्तरम् अध्ययनम् (फलप्राप्तिः अनुक्ता); तृतीया = फलप्राप्तिसहिता (अपवर्गे) समाप्तिः', 'तृतीया अशुद्धा अस्ति', 'द्वितीया भूतकाले, तृतीया भविष्यत्काले', 'कोऽपि भेदः नास्ति'],
+        ans: 0,
+        sutra: 'कालाध्वनोरत्यन्तसंयोगे (2.3.5) vs अपवर्गे तृतीया (2.3.6)',
+        exp: 'Without mentioning completion of the goal → Dvitīyā (सप्ताहम्). When the goal/mastery IS achieved within that time → Tṛtīyā (अपवर्गे — सप्ताहेन)!'
+      },
+      {
+        id: 'q37', topic: 'upapada', type: 'Sati-Saptamī',
+        q: '“________ (छात्राः अधीयानाः) अध्यापकः समायातः।” — सतिसप्तम्यां शुद्धं रूपं किम्?',
+        en: 'Form the Locative Absolute (“While the students were studying, the teacher arrived”):',
+        opts: ['छात्राणाम् अधीयानानाम्', 'छात्रैः अधीयानैः', 'छात्रेषु अधीयानेषु', 'छात्रान् अधीयानान्'],
+        ans: 2,
+        sutra: 'यस्य च भावेन भावलक्षणम् (2.3.37 — सतिसप्तमी)',
+        exp: 'When one known action marks the time of another action, both the noun and its participle take Saptamī → छात्रेषु अधीयानेषु!'
+      },
+      {
+        id: 'q38', topic: 'upapada', type: 'Nirdhāraṇam',
+        q: '“________ गङ्गा पूज्यतमा।” (नद्यः — बहु.) — निर्धारणे किं रूपं साधु?',
+        en: 'When singling out the best from a group (निर्धारणम्), which form(s) are valid?',
+        opts: ['केवलं नदीनाम् (षष्ठी)', 'केवलं नदीषु (सप्तमी)', 'नदीनाम् / नदीषु — उभयमपि साधु', 'केवलं नदीभ्यः (पञ्चमी)'],
+        ans: 2,
+        sutra: 'यतश्च निर्धारणम् (2.3.41)',
+        exp: 'For selecting one member from a group by quality/action, both Ṣaṣṭhī (नदीनाम्) and Saptamī (नदीषु) are valid!'
+      },
+      {
+        id: 'q39', topic: 'upapada', type: 'Golden Principle 2',
+        q: '“यानेन ग्रामं गच्छति” तथा “याने ग्रामं गच्छति” — किम् उभयमपि साधु?',
+        en: 'Can the exact same trip be described with both Tṛtīyā (यानेन) and Saptamī (याने)?',
+        opts: ['न, केवलं ‘यानेन’ साधु', 'न, केवलं ‘याने’ साधु', 'आम्! उभयमपि साधु — विवक्षातः कारकाणि भवन्ति', 'केवलं पद्ये साधु'],
+        ans: 2,
+        sutra: 'विवक्षातः कारकाणि भवन्ति',
+        exp: 'Speaker’s intent (विवक्षा) decides the Kāraka! Framed as an instrument → यानेन; framed as a seat/container → याने. Both are 100% grammatical!'
+      },
+      {
+        id: 'q40', topic: 'upapada', type: 'Golden Principle 3',
+        q: '“बालः देवं नमस्करोति” vs “बालः देवाय नमस्करोति” — कः प्रयोगः साधुः, किमर्थं च?',
+        en: 'Which sentence wins when both नमः (Upapada) and करोति (Verb) are present?',
+        opts: ['देवाय नमस्करोति — नमः योगे चतुर्थी बलीयसी', 'देवं नमस्करोति — उपपदविभक्तेः कारकविभक्तिः बलीयसी', 'उभयमपि साधु', 'देवेन नमस्करोति'],
+        ans: 1,
+        sutra: 'उपपदविभक्तेः कारकविभक्तिः बलीयसी',
+        exp: 'With the verb करोति present, देवः becomes the Karma (2nd case), which overrides the Upapada 4th case of नमः → बालः देवं नमस्करोति (and मुनित्रयं नमस्कृत्य)!'
+      }
+    ];
+
+    // State
+    let activePool = [];
+    let currentFilter = 'all';
+    let currentView = 'list'; // 'list' or 'slide'
+    let slideIndex = 0;
+    let onlyBookmarks = false;
+    let isGrand20 = true;
+
+    const answers = {}; // qId -> { chosen: idx, correct: bool }
+    const bookmarks = new Set();
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildBalanced20() {
+      // Pick roughly 3 from each of the 7 topics (3*6 + 2 = 20)
+      const byTopic = {};
+      Object.keys(TOPICS).forEach(t => byTopic[t] = shuffle(QUESTION_BANK.filter(q => q.topic === t)));
+      let picked = [];
+      ['kartr', 'karma', 'karana', 'sampradana', 'apadana', 'adhikarana', 'upapada'].forEach((t, i) => {
+        const take = (i === 2) ? 2 : 3; // 3+3+2+3+3+3+3 = 20
+        picked.push(...byTopic[t].slice(0, take));
+      });
+      return shuffle(picked);
+    }
+
+    function startGrand20() {
+      isGrand20 = true;
+      currentFilter = 'all';
+      onlyBookmarks = false;
+      document.getElementById('btn-bm-filter').classList.remove('active');
+      document.querySelectorAll('#topic-filters .f-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      activePool = buildBalanced20();
+      slideIndex = 0;
+      renderAll();
+    }
+
+    function showAll40() {
+      isGrand20 = false;
+      currentFilter = 'all';
+      onlyBookmarks = false;
+      document.getElementById('btn-bm-filter').classList.remove('active');
+      document.querySelectorAll('#topic-filters .f-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      activePool = [...QUESTION_BANK];
+      slideIndex = 0;
+      renderAll();
+    }
+
+    function filterTopic(topicKey, btn) {
+      currentFilter = topicKey;
+      onlyBookmarks = false;
+      document.getElementById('btn-bm-filter').classList.remove('active');
+      document.querySelectorAll('#topic-filters .f-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (topicKey === 'all') {
+        activePool = isGrand20 ? buildBalanced20() : [...QUESTION_BANK];
+      } else {
+        activePool = QUESTION_BANK.filter(q => q.topic === topicKey);
+      }
+      slideIndex = 0;
+      renderAll();
+    }
+
+    function toggleBookmarkFilter() {
+      onlyBookmarks = !onlyBookmarks;
+      document.getElementById('btn-bm-filter').classList.toggle('active', onlyBookmarks);
+      slideIndex = 0;
+      renderAll();
+    }
+
+    function getVisibleQuestions() {
+      if (onlyBookmarks) {
+        return QUESTION_BANK.filter(q => bookmarks.has(q.id));
+      }
+      return activePool;
+    }
+
+    function setView(mode) {
+      currentView = mode;
+      document.getElementById('view-list-btn').classList.toggle('active', mode === 'list');
+      document.getElementById('view-slide-btn').classList.toggle('active', mode === 'slide');
+      slideIndex = 0;
+      renderAll();
+    }
+
+    function toggleBookmark(qId) {
+      if (bookmarks.has(qId)) bookmarks.delete(qId);
+      else bookmarks.add(qId);
+      document.getElementById('bm-count').textContent = bookmarks.size;
+      renderAll();
+    }
+
+    function answerQuestion(qId, optIdx) {
+      if (answers[qId]) return;
+      const q = QUESTION_BANK.find(x => x.id === qId);
+      answers[qId] = { chosen: optIdx, correct: optIdx === q.ans };
+      renderAll();
+    }
+
+    function resetCurrentSet() {
+      const list = getVisibleQuestions();
+      list.forEach(q => delete answers[q.id]);
+      renderAll();
+    }
+
+    function buildQuestionCardHTML(q, displayNum) {
+      const t = TOPICS[q.topic];
+      const ansState = answers[q.id];
+      const isSaved = bookmarks.has(q.id);
+      const keys = ['A', 'B', 'C', 'D'];
+
+      let cardCls = 'q-card';
+      if (ansState) cardCls += ansState.correct ? ' solved-ok' : ' solved-err';
+
+      const optsHtml = q.opts.map((txt, idx) => {
+        let cls = 'opt-btn skt';
+        if (ansState) {
+          if (idx === q.ans) cls += ' correct';
+          else if (idx === ansState.chosen) cls += ' wrong';
+        }
+        const dis = ansState ? 'disabled' : '';
+        return `
+          <button class="${cls}" ${dis} onclick="answerQuestion('${q.id}', ${idx})">
+            <span class="opt-key">${keys[idx]}</span>
+            <span>${txt}</span>
+          </button>
+        `;
+      }).join('');
+
+      let fbHtml = '';
+      if (ansState) {
+        const fbCls = ansState.correct ? 'fb-box show ok' : 'fb-box show err';
+        const prefix = ansState.correct ? '✓ समीचीनम् (Correct)!' : '✗ पुनः चिन्तयतु (Not quite).';
+        fbHtml = `
+          <div class="${fbCls}">
+            <strong>${prefix}</strong> ${q.exp}<br>
+            <span class="sutra-pill">📜 ${q.sutra}</span>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="${cardCls}">
+          <div class="q-meta">
+            <div class="q-meta-left">
+              <span class="q-num">Q.${displayNum}</span>
+              <span class="t-badge ${t.cls} skt">${t.name}</span>
+              <span class="q-type">• ${q.type}</span>
+            </div>
+            <button class="bm-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark('${q.id}')">
+              ${isSaved ? '★ Saved' : '☆ Save'}
+            </button>
+          </div>
+          <div class="q-prompt">${q.q}</div>
+          <div class="q-hint-en">${q.en}</div>
+          <div class="opt-grid">${optsHtml}</div>
+          ${fbHtml}
+        </article>
+      `;
+    }
+
+    function moveSlide(delta) {
+      const list = getVisibleQuestions();
+      if (!list.length) return;
+      slideIndex = Math.max(0, Math.min(list.length - 1, slideIndex + delta));
+      renderAll();
+    }
+
+    function updateHUD(visibleList) {
+      const total = visibleList.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      visibleList.forEach(q => {
+        if (answers[q.id]) {
+          answeredCount++;
+          if (answers[q.id].correct) correctCount++;
+        }
+      });
+      const acc = answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      document.getElementById('hud-score').textContent = correctCount;
+      document.getElementById('hud-answered').textContent = answeredCount;
+      document.getElementById('hud-progress').textContent = answeredCount;
+      document.getElementById('hud-total').textContent = total;
+      document.getElementById('hud-acc').textContent = acc + '%';
+      document.getElementById('bm-count').textContent = bookmarks.size;
+    }
+
+    function renderMasteryDashboard() {
+      const grid = document.getElementById('mastery-grid');
+      grid.innerHTML = Object.entries(TOPICS).map(([key, meta]) => {
+        const qs = QUESTION_BANK.filter(q => q.topic === key);
+        let attempted = 0, right = 0;
+        qs.forEach(q => {
+          if (answers[q.id]) {
+            attempted++;
+            if (answers[q.id].correct) right++;
+          }
+        });
+        const pct = attempted ? Math.round((right / attempted) * 100) : 0;
+        const statusText = attempted === 0
+          ? 'Not started yet'
+          : `${right} / ${attempted} correct (${pct}%)`;
+        return `
+          <div class="m-card">
+            <div class="m-top">
+              <span class="t-badge ${meta.cls} skt">${meta.name}</span>
+              <span style="font-size:0.78rem; font-weight:700; color:${meta.color};">${attempted}/${qs.length}</span>
+            </div>
+            <div class="m-bar-bg">
+              <div class="m-bar-fill" style="width:${pct}%; background:${meta.color};"></div>
+            </div>
+            <div class="m-foot">
+              <span>${statusText}</span>
+              <a href="${meta.href}">Review Lesson &rarr;</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      const list = getVisibleQuestions();
+      updateHUD(list);
+      renderMasteryDashboard();
+
+      const listStage = document.getElementById('list-stage');
+      const slideStage = document.getElementById('slide-stage');
+
+      if (!list.length) {
+        listStage.style.display = 'block';
+        slideStage.classList.remove('active');
+        listStage.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:1.05rem; font-weight:600; margin-bottom:0.4rem;">No saved questions yet!</p>
+            <p>Click <strong>☆ Save</strong> on any tricky question to bookmark it for revision.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentView === 'list') {
+        listStage.style.display = 'block';
+        slideStage.classList.remove('active');
+        listStage.innerHTML = list.map((q, i) => buildQuestionCardHTML(q, i + 1)).join('');
+      } else {
+        listStage.style.display = 'none';
+        slideStage.classList.add('active');
+        if (slideIndex >= list.length) slideIndex = list.length - 1;
+        document.getElementById('slide-card-slot').innerHTML = buildQuestionCardHTML(list[slideIndex], slideIndex + 1);
+        document.getElementById('slide-idx').textContent = slideIndex + 1;
+        document.getElementById('slide-len').textContent = list.length;
+        document.getElementById('slide-prev').disabled = (slideIndex === 0);
+        document.getElementById('slide-next').disabled = (slideIndex === list.length - 1);
+      }
+    }
+
+    // Keyboard navigation in Live-Class Slide View
+    document.addEventListener('keydown', (e) => {
+      if (currentView !== 'slide') return;
+      if (e.key === 'ArrowRight') moveSlide(1);
+      if (e.key === 'ArrowLeft') moveSlide(-1);
+    });
+
+    // Init with 20-question balanced Grand Mix
+    startGrand20();
+  </script>
+</body>
+</html>
