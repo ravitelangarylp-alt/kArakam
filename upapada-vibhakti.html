@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>उपपद-विभक्तयः | Upapada-Vibhaktis &amp; Kāraka Principles — Kāraka-Setuḥ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@500;700&family=Laila:wght@400;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --surface: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5a0000;
+      --gold: #d4af37;
+      --gold-soft: #faf3dc;
+      --text-main: #2c1e18;
+      --text-muted: #5c4d45;
+      --border: #e8dcc8;
+
+      /* Case Palette */
+      --c2: #2e7d32; --c2-bg: #e8f5e9;
+      --c3: #d84315; --c3-bg: #fbe9e7;
+      --c4: #6a1b9a; --c4-bg: #f3e5f5;
+      --c5: #6d4c41; --c5-bg: #efebe9;
+      --c6: #1565c0; --c6-bg: #e3f2fd;
+      --c7: #00695c; --c7-bg: #e0f2f1;
+      --sutra-bg: #fff8e7;
+
+      --ok: #1b5e20; --ok-bg: #e8f5e9;
+      --err: #b71c1c; --err-bg: #ffebee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+
+    .skt {
+      font-family: 'Tiro Devanagari Sanskrit', 'Laila', serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Top Nav */
+    .topbar {
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: #fde68a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .topbar-title {
+      font-family: 'Inknut Antiqua', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .btn-print {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(253, 230, 138, 0.65);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: rgba(255,255,255,0.24); }
+
+    /* Sticky Legend */
+    .sticky-legend {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      box-shadow: 0 2px 10px rgba(44, 30, 24, 0.05);
+    }
+
+    .legend-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .p2 { background: var(--c2-bg); color: var(--c2); border-color: #c8e6c9; }
+    .p3 { background: var(--c3-bg); color: var(--c3); border-color: #ffccbc; }
+    .p4 { background: var(--c4-bg); color: var(--c4); border-color: #e1bee7; }
+    .p5 { background: var(--c5-bg); color: var(--c5); border-color: #d7ccc8; }
+    .p6 { background: var(--c6-bg); color: var(--c6); border-color: #bbdefb; }
+    .p7 { background: var(--c7-bg); color: var(--c7); border-color: #b2dfdb; }
+
+    .w {
+      display: inline-block;
+      padding: 0.05rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 700;
+      margin: 0 0.05rem;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1040px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .hero-box {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-box h1 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-box p { color: var(--text-muted); font-size: 0.98rem; }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.85rem;
+      box-shadow: 0 4px 14px rgba(44, 30, 24, 0.04);
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: #fde68a;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .sec-header h2 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: 1.24rem;
+      line-height: 1.35;
+    }
+
+    .sutra-box {
+      background: var(--sutra-bg);
+      border-left: 5px solid var(--maroon);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.85rem 0 1.1rem;
+    }
+
+    .sutra-line {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .simple-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.06rem;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .simple-en { font-size: 0.91rem; color: var(--text-muted); }
+
+    /* Intro Vina Hook */
+    .vina-hook {
+      background: linear-gradient(135deg, #fffaf0 0%, #fbf0d9 100%);
+      border: 2px dashed var(--gold);
+      border-radius: 14px;
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .vina-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.7rem;
+      margin: 0.7rem 0;
+    }
+
+    .vina-pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 0.95rem 0;
+    }
+
+    .mini-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--maroon);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+
+    .mini-card h4 { font-size: 0.98rem; color: var(--maroon); margin-bottom: 0.3rem; }
+
+    /* Collapsible Secondary / Details Drawer */
+    .btn-expand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--gold-soft);
+      color: var(--maroon-dark);
+      border: 1.5px solid var(--gold);
+      padding: 0.46rem 1rem;
+      border-radius: 9px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.85rem;
+      transition: all 0.18s;
+    }
+
+    .btn-expand:hover {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+
+    .extra-drawer {
+      display: none;
+      margin-top: 0.85rem;
+      background: #fcfaf6;
+      border: 1.5px dashed #cbb89d;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .extra-drawer.show { display: block; }
+
+    .drawer-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--maroon);
+      margin-bottom: 0.6rem;
+    }
+
+    /* Vibhakti Tabs */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+      margin: 0.95rem 0 1.15rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 0.5rem 0.92rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Primary Upapada Tables */
+    .table-wrap { overflow-x: auto; }
+    table.up-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    table.up-table th, table.up-table td {
+      border: 1px solid var(--border);
+      padding: 0.68rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.up-table th {
+      background: var(--maroon);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    table.up-table tr:nth-child(even) td { background: var(--bg-cream); }
+
+    .up-word {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      display: block;
+    }
+
+    .up-meaning {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .up-ex {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+    }
+
+    /* Multi-Vibhakti Spotlight Strip */
+    .multi-strip {
+      margin-top: 1.35rem;
+      background: #fffdf7;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .multi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.65rem;
+    }
+
+    .multi-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+    }
+
+    .multi-chip .mc-word {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .multi-chip .mc-cases {
+      margin-top: 0.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    /* Section 3: Karaka Vicara Visual Charts */
+    .vicara-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .vicara-chart-card {
+      background: #fffdf9;
+      border: 1.5px solid #e6d7be;
+      border-radius: 14px;
+      padding: 1.15rem 1.2rem;
+    }
+
+    .vicara-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px solid var(--gold-soft);
+    }
+
+    .vicara-head h3 {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.24rem;
+      color: var(--maroon);
+    }
+
+    .vicara-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--maroon-dark);
+      border: 1px solid var(--gold);
+      padding: 0.16rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .diagram-scroll { width: 100%; overflow-x: auto; }
+
+    svg.v-svg {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      user-select: none;
+    }
+
+    .btn-bodha-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--maroon);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      margin-top: 0.65rem;
+    }
+    .btn-bodha-sm:hover { background: var(--maroon-dark); }
+
+    /* Practice Section */
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.75rem 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .score-text { font-weight: 700; color: var(--maroon); font-size: 0.98rem; }
+
+    .btn-reset {
+      background: #fff;
+      color: var(--maroon);
+      border: 1px solid var(--maroon);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: var(--maroon); color: #fff; }
+
+    .q-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .q-prompt { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.55rem; }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .opt-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.38rem 0.88rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-soft); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+    .fb { margin-top: 0.45rem; font-size: 0.86rem; display: none; }
+    .fb.show { display: block; }
+    .fb.ok { color: var(--ok); }
+    .fb.err { color: var(--err); }
+
+    /* Homework Section */
+    .hw-card {
+      background: #fffcf5;
+      border: 2px dashed var(--maroon);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .hw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 1rem;
+    }
+
+    .hw-group {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+    }
+
+    .hw-group h3 {
+      font-size: 0.98rem;
+      color: var(--maroon);
+      margin-bottom: 0.45rem;
+    }
+
+    .hw-list {
+      padding-left: 1.3rem;
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.04rem;
+      line-height: 1.85;
+    }
+
+    @media print {
+      .topbar, .sticky-legend, .btn-print, .btn-reset, .tab-row, .btn-expand { display: none !important; }
+      .tab-panel, .extra-drawer { display: block !important; }
+      body { background: #fff; }
+      .section-card, .hw-card { box-shadow: none; break-inside: avoid; border-color: #ccc; }
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .hw-grid { grid-template-columns: 1fr; }
+      .section-card, .hw-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-link">&larr; Back to Kāraka-Setuḥ</a>
+      <div class="topbar-title"><span class="skt">उपपद-विभक्तयः</span> • Module 7</div>
+      <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <div class="sticky-legend">
+    <div class="legend-inner">
+      <span class="pill p2"><span class="skt">द्वितीया</span> (2nd)</span>
+      <span class="pill p3"><span class="skt">तृतीया</span> (3rd)</span>
+      <span class="pill p4"><span class="skt">चतुर्थी</span> (4th)</span>
+      <span class="pill p5"><span class="skt">पञ्चमी</span> (5th)</span>
+      <span class="pill p6"><span class="skt">षष्ठी</span> (6th)</span>
+      <span class="pill p7"><span class="skt">सप्तमी</span> (7th)</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero-box">
+      <span class="hero-tag">Module 7 • Consolidated Upapada Guide &amp; Kāraka Synthesis</span>
+      <h1><span class="skt">उपपद-विभक्तयः तथा कारक-विचाराः</span></h1>
+      <p>Essential Companion-Word Cases (with Expandable Deep-Study Notes) &amp; Visual Charts of the Three Golden Kāraka Principles</p>
+    </div>
+
+    <!-- SECTION 1: WHAT IS UPAPADA VIBHAKTI? -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">1</span>
+        <h2><span class="skt">का नाम उपपदविभक्तिः?</span> — What is an Upapada-Vibhakti?</h2>
+      </div>
+
+      <div class="vina-hook">
+        <p class="simple-skt" style="font-weight:700; color:var(--maroon);">🤔 एतानि त्रीणि वाक्यानि पश्यन्तु — त्रयाणाम् अपि अर्थः समानः, किन्तु विभक्तिः भिन्ना किमर्थम्?</p>
+        <div class="vina-grid">
+          <div class="vina-pill">१. <span class="w p2">आम्लजनकं</span> विना प्राणिनः न जीवन्ति।</div>
+          <div class="vina-pill">२. <span class="w p3">आम्लजनकेन</span> विना प्राणिनः न जीवन्ति।</div>
+          <div class="vina-pill">३. <span class="w p5">आम्लजनकात्</span> विना प्राणिनः न जीवन्ति।</div>
+        </div>
+        <p class="simple-en"><em>All three mean “Living beings cannot survive without oxygen.” Yet oxygen takes 2nd, 3rd, or 5th case—not because of the verb, but solely because of the companion word <strong>विना</strong>!</em></p>
+      </div>
+
+      <div class="sutra-box">
+        <div class="sutra-line">केषाञ्चित् पदानां योगमात्रेण प्रवर्तमाना विभक्तिः उपपदविभक्तिः।</div>
+        <div class="simple-en">
+          <strong>English:</strong> A case-ending triggered merely by the presence of a specific companion word (<em>upapada</em>) or a special semantic condition—rather than a Kāraka relation with a verb—is called an <strong>Upapada-Vibhakti</strong>.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>१. कारकविभक्तिः (Verb-Driven)</h4>
+          <p class="simple-skt">कारकसंज्ञाम् अवलम्ब्य प्रवर्तमाना विभक्तिः।</p>
+          <p class="simple-en">Triggered by a Kāraka role directly linked to an action (e.g., <em>रामः वनं गच्छति</em>).</p>
+        </div>
+        <div class="mini-card" style="border-top-color:var(--gold);">
+          <h4>२. उपपदविभक्तिः (Word-Driven)</h4>
+          <p class="simple-skt">विशिष्टपदस्य योगमात्रेण प्रवर्तमाना विभक्तिः।</p>
+          <p class="simple-en">Triggered by a specific accompanying word (e.g., <em>विना, सह, नमः, बहिः</em>).</p>
+        </div>
+      </div>
+
+      <button class="btn-expand" onclick="toggleDrawer('types-3', this)">➕ अधिकम् अध्ययनम् — उपपदविभक्तेः त्रयः प्रकाराः (3 Technical Sub-types)</button>
+      <div class="extra-drawer" id="types-3">
+        <div class="drawer-title">उपपदविभक्तिः त्रिधा स्यात् (For Deeper Study)</div>
+        <ol class="simple-skt" style="padding-left:1.3rem; line-height:1.85;">
+          <li><strong>पदान्तरात्:</strong> अन्यस्य पदस्य योगमात्रेण (e.g., <em>गुडं <u>परितः</u> पिपीलिकाः सन्ति</em> — triggered by <em>परितः</em>).</li>
+          <li><strong>परिगणितपदात्:</strong> निर्दिष्टे पदे एव विभक्तिः (e.g., <em>गृहस्य <u>दूरं</u> विद्यालयः</em> — case added to <em>दूर</em> itself).</li>
+          <li><strong>अर्थविशेषे:</strong> विशिष्टे अर्थे जायमाना विभक्तिः (e.g., <em><u>अध्ययनेन</u> ज्ञानं वर्धते</em> — cause/हेतु).</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PRIMARY UPAPADA CHART (6 TABS + HIDDEN SECONDARY DRAWERS) -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">2</span>
+        <h2><span class="skt">प्रधान-उपपद-सारणी</span> — Essential Upapadas by Vibhakti</h2>
+      </div>
+      <p class="simple-en">
+        Each tab shows only the <strong>most essential (प्रधान)</strong> rules for class. Click <strong>“➕ अधिकम् अध्ययनम्”</strong> inside any tab to reveal secondary/advanced items!
+      </p>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('up', '2', this)">द्वितीया (2nd)</button>
+        <button class="tab-btn" onclick="switchTab('up', '3', this)">तृतीया (3rd)</button>
+        <button class="tab-btn" onclick="switchTab('up', '4', this)">चतुर्थी (4th)</button>
+        <button class="tab-btn" onclick="switchTab('up', '5', this)">पञ्चमी (5th)</button>
+        <button class="tab-btn" onclick="switchTab('up', '6', this)">षष्ठी (6th)</button>
+        <button class="tab-btn" onclick="switchTab('up', '7', this)">सप्तमी (7th)</button>
+      </div>
+
+      <!-- DVITIYA -->
+      <div class="tab-panel active" id="up-2">
+        <div class="table-wrap">
+          <table class="up-table">
+            <thead>
+              <tr><th style="width:32%;">प्रधानम् उपपदम् / नियमः</th><th>उदाहरणम् (Examples)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="up-word">विना / अन्तरेण</span><span class="up-meaning">Without (वर्जयित्वा) • 2.3.4 / 2.3.32</span></td>
+                <td class="up-ex"><span class="w p2">जलं</span> विना / अन्तरेण मीनाः न जीवन्ति।<br><span class="w p2">आम्लजनकम्</span> अन्तरेण जीवितुं न शक्यते।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">उभयतः / अभितः</span><span class="up-meaning">On both sides (पार्श्वद्वये)</span></td>
+                <td class="up-ex"><span class="w p2">मार्गम्</span> उभयतः / अभितः वृक्षाः सन्ति।<br><span class="w p2">नदीम्</span> अभितः ग्रामाः सन्ति।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">सर्वतः / परितः</span><span class="up-meaning">All around (सर्वेषु पार्श्वेषु)</span></td>
+                <td class="up-ex"><span class="w p2">गुडं</span> सर्वतः / परितः पिपीलिकाः सन्ति।<br><span class="w p2">गृहं</span> परितः वृतिः वर्तते।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">धिक्</span><span class="up-meaning">Fie upon / Shame on (निन्दायाम्)</span></td>
+                <td class="up-ex">धिक् <span class="w p2">अनृतवादिनम्</span>। &nbsp;|&nbsp; धिक् <span class="w p2">अधर्मिणम्</span>।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">प्रति</span><span class="up-meaning">Towards / To</span></td>
+                <td class="up-ex">रमेशस्य <span class="w p2">नगरं</span> प्रति आगमनम् अस्ति।<br><span class="w p2">बुभुक्षितं</span> प्रति न किञ्चित् भाति।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">अत्यन्तसंयोगे (2.3.5)</span><span class="up-meaning">Uninterrupted duration / distance</span></td>
+                <td class="up-ex"><span class="w p2">सप्ताहम्</span> अधीते। <small style="font-family:'Inter',sans-serif;">(Studies for a full week)</small><br><span class="w p2">योजनं</span> कुटिला नदी। <small style="font-family:'Inter',sans-serif;">(River curves for a yojana)</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button class="btn-expand" onclick="toggleDrawer('ext-2', this)">➕ अधिकम् अध्ययनम् — द्वितीया (Secondary Rules: आरभ्य, पृथक्, दूर/अन्तिक)</button>
+        <div class="extra-drawer" id="ext-2">
+          <div class="drawer-title">Additional / Secondary Dvitīyā Rules</div>
+          <ul class="simple-skt" style="padding-left:1.3rem; line-height:1.85;">
+            <li><strong>आरभ्य (Starting from):</strong> <span class="w p2">सोमवासरम्</span> आरभ्य परीक्षा वर्तते। / <span class="w p2">मासम्</span> आरभ्य मेघः वर्षति। <em>(Note: Also takes 5th or 7th!)</em></li>
+            <li><strong>पृथक् (Separate from):</strong> <span class="w p2">रामं</span> कृष्णः पृथक्। / <span class="w p2">आम्रवृक्षं</span> पनसवृक्षः पृथक्। <em>(Also 3rd or 5th)</em></li>
+            <li><strong>परिगणितपदात् — दूरम् / अन्तिकम् (2.3.34):</strong> गृहस्य <span class="w p2">दूरं</span> विद्यालयः। / गृहस्य <span class="w p2">अन्तिकम् / निकटम् / समीपम्</span> आपणम् अस्ति।</li>
+            <li><strong>द्रव्येण अत्यन्तसंयोगः:</strong> <span class="w p2">मासम्</span> आम्रफलानि। / <span class="w p2">योजनं</span> पर्वतः।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TRITIYA -->
+      <div class="tab-panel" id="up-3">
+        <div class="table-wrap">
+          <table class="up-table">
+            <thead>
+              <tr><th style="width:32%;">प्रधानम् उपपदम् / नियमः</th><th>उदाहरणम् (Examples)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="up-word">सह / साकम् (2.3.19)</span><span class="up-meaning">Together with (सहयुक्तेऽप्रधाने)</span></td>
+                <td class="up-ex">रामः <span class="w p3">लक्ष्मणेन सीतया</span> च सह वनं गच्छति।<br>पिता <span class="w p3">पुत्रेण</span> सह क्रीडति।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">विना</span><span class="up-meaning">Without (2nd / 3rd / 5th)</span></td>
+                <td class="up-ex"><span class="w p3">जलेन</span> विना मीनाः न जीवन्ति।<br><span class="w p3">आम्लजनकेन</span> विना जीवितुं न शक्यते।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">अलम् (निषेधार्थे)</span><span class="up-meaning">Enough of / Stop! (Prohibition)</span></td>
+                <td class="up-ex">अलं <span class="w p3">क्रीडया</span>। अध्ययनं करोतु।<br>अलं <span class="w p3">निद्रया</span>। भोजनं करोतु।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">तुल्यार्थाः (तुल्यः, सदृशः)</span><span class="up-meaning">Equal / Similar to (2.3.72 • 3rd or 6th)</span></td>
+                <td class="up-ex"><span class="w p3">कालिदासेन</span> तुल्यः / सदृशः कविः नास्ति।<br>उमायाः मुखं <span class="w p3">चन्द्रेण</span> तुल्यं वर्तते।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">हेतौ तृतीया (2.3.32)</span><span class="up-meaning">Cause / Reason</span></td>
+                <td class="up-ex"><span class="w p3">अध्ययनेन</span> ज्ञानं वर्धते।<br>कुम्भकारः <span class="w p3">मृत्तिकया</span> घटं करोति।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">अपवर्गे तृतीया (2.3.6)</span><span class="up-meaning">Completion WITH result achieved!</span></td>
+                <td class="up-ex"><span class="w p3">सप्ताहेन</span> श्लोकान् अधीते। <small style="font-family:'Inter',sans-serif;">(Mastered within a week! Compare: 2nd = studied without claiming mastery)</small><br><span class="w p3">मासेन</span> भगवद्गीतां जानाति।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button class="btn-expand" onclick="toggleDrawer('ext-3', this)">➕ अधिकम् अध्ययनम् — तृतीया (Secondary: प्रकृत्यादिभ्यः, पृथक्, हेतु vs करणम्)</button>
+        <div class="extra-drawer" id="ext-3">
+          <div class="drawer-title">Additional / Secondary Tṛtīyā Rules</div>
+          <ul class="simple-skt" style="padding-left:1.3rem; line-height:1.85;">
+            <li><strong>प्रकृत्यादिभ्यः उपसंख्यानम् (परिगणितपदात्):</strong> <span class="w p3">प्रकृत्या</span> उत्तमः। <span class="w p3">प्रायेण</span> अध्यापकः। <span class="w p3">सुखेन</span> ग्रामं प्राप्नोति। बालः <span class="w p3">दुःखेन</span> चिकित्सालयं गच्छति। <span class="w p3">नाम्ना</span> अयं महेशः। <span class="w p3">गोत्रेण</span> अयं विश्वामित्रः।</li>
+            <li><strong>दूर / अन्तिक (परिगणितपदात्):</strong> गृहस्य <span class="w p3">दूरेण</span> विद्यालयः। / गृहस्य <span class="w p3">अन्तिकेन / निकटेन / समीपेन</span> आपणम्।</li>
+            <li><strong>पृथक्:</strong> <span class="w p3">रामेण</span> कृष्णः पृथक्। / <span class="w p3">आम्रवृक्षेण</span> पनसवृक्षः पृथक्।</li>
+            <li><strong>💡 शास्त्रीय-भेदः (हेतुः vs करणम्):</strong> क्रियाजनकं व्यापारयुक्तं <strong>करणम्</strong> (<em>बाणेन हन्ति</em>); किन्तु <strong>हेतुः</strong> व्यापाररहितः अपि भवति (<em>पुण्येन हरिं पश्यति</em>) तथा गुणमपि जनयति (<em>अध्ययनेन ज्ञानं वर्धते</em>)।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CHATURTHI -->
+      <div class="tab-panel" id="up-4">
+        <div class="table-wrap">
+          <table class="up-table">
+            <thead>
+              <tr><th style="width:32%;">प्रधानम् उपपदम् / नियमः</th><th>उदाहरणम् (Examples)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="up-word">नमः (2.3.16)</span><span class="up-meaning">Salutation / Bowing to</span></td>
+                <td class="up-ex">श्री <span class="w p4">गणेशाय</span> नमः। &nbsp;|&nbsp; <span class="w p4">सूर्याय</span> नमः।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">स्वस्ति</span><span class="up-meaning">May well-being be unto (कुशलम्)</span></td>
+                <td class="up-ex"><span class="w p4">सर्वेभ्यः</span> स्वस्ति। <small style="font-family:'Inter',sans-serif;">(May all be well!)</small></td>
+              </tr>
+              <tr>
+                <td><span class="up-word">स्वाहा</span><span class="up-meaning">Oblation / Offering unto (द्रव्यत्यागे)</span></td>
+                <td class="up-ex"><span class="w p4">अग्नये</span> स्वाहा। &nbsp;|&nbsp; <span class="w p4">इन्द्राय</span> स्वाहा।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">अलम् / समर्थः / शक्तः</span><span class="up-meaning">Sufficient / A match for (पर्याप्त्यर्थे!)</span></td>
+                <td class="up-ex">रामः <span class="w p4">रावणाय</span> अलम् / समर्थः / शक्तः।<br>हरीशः <span class="w p4">अध्ययनाय</span> समर्थः।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">हितम्</span><span class="up-meaning">Beneficial / Good for</span></td>
+                <td class="up-ex"><span class="w p4">बालाय</span> हितं क्षीरम्। &nbsp;|&nbsp; <span class="w p4">रुग्णाय</span> हितम् औषधम्।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button class="btn-expand" onclick="toggleDrawer('ext-4', this)">➕ अधिकम् अध्ययनम् — चतुर्थी (Secondary: तादर्थ्ये चतुर्थी)</button>
+        <div class="extra-drawer" id="ext-4">
+          <div class="drawer-title">Additional / Secondary Caturthī Rule</div>
+          <ul class="simple-skt" style="padding-left:1.3rem; line-height:1.85;">
+            <li><strong>तादर्थ्ये चतुर्थी (For the sake/purpose of):</strong> यदर्थं क्रियते/भवति तद्वाचकात् चतुर्थी —<br>
+              • <span class="w p4">कण्ठहाराय</span> सुवर्णं क्रीणाति। <em>(Buys gold for making a necklace)</em><br>
+              • <span class="w p4">शिशवे</span> क्षीरं रक्षति। <em>(Saves milk for the baby)</em>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PANCHAMI -->
+      <div class="tab-panel" id="up-5">
+        <div class="table-wrap">
+          <table class="up-table">
+            <thead>
+              <tr><th style="width:32%;">प्रधानम् उपपदम् / नियमः</th><th>उदाहरणम् (Examples)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="up-word">विना / ऋते</span><span class="up-meaning">Without (ऋते takes 5th only!)</span></td>
+                <td class="up-ex"><span class="w p5">जलात्</span> विना / ऋते मीनाः न जीवन्ति।<br><span class="w p5">आम्लजनकात्</span> विना / ऋते जीवितुं न शक्यते।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">बहिः</span><span class="up-meaning">Outside</span></td>
+                <td class="up-ex"><span class="w p5">गृहात्</span> बहिः कूपः वर्तते। &nbsp;|&nbsp; <span class="w p5">ग्रामात्</span> बहिः वनम् अस्ति।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">प्राक् / पूर्वम् / परम्</span><span class="up-meaning">Before / After (2.3.29)</span></td>
+                <td class="up-ex">रामः <span class="w p5">कृष्णात्</span> प्राक् / पूर्वम् आसीत्।<br><span class="w p5">कृष्णात्</span> परं रामः आसीत्।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">प्रभृति / आरभ्य</span><span class="up-meaning">Starting from / Since</span></td>
+                <td class="up-ex">कार्यक्रमः <span class="w p5">पञ्चवादनात्</span> प्रभृति / आरभ्य प्रचलति।<br><span class="w p5">बाल्यात्</span> प्रभृति प्रातः शीघ्रम् उत्तिष्ठति।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">अन्यः / इतरः / भिन्नः / पृथक्</span><span class="up-meaning">Different / Separate from (2.3.29)</span></td>
+                <td class="up-ex"><span class="w p5">रामात्</span> कृष्णः पृथक् / अन्यः / इतरः / भिन्नः।<br><span class="w p5">रमायाः</span> सीता पृथक् / अन्या / इतरा / भिन्ना।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button class="btn-expand" onclick="toggleDrawer('ext-5', this)">➕ अधिकम् अध्ययनम् — पञ्चमी (Secondary: दूर/अन्तिक, गुणेऽस्त्रियाम् हेतुः)</button>
+        <div class="extra-drawer" id="ext-5">
+          <div class="drawer-title">Additional / Secondary Pañcamī Rules</div>
+          <ul class="simple-skt" style="padding-left:1.3rem; line-height:1.85;">
+            <li><strong>दूरार्थाः / अन्तिकार्थाः (पदान्तरात् &amp; परिगणितपदात् — 2.3.34):</strong> <span class="w p5">गृहात्</span> दूरेण / <span class="w p5">दूरात्</span> विद्यालयः। / <span class="w p5">गृहात्</span> अन्तिकेन / <span class="w p5">अन्तिकात् / निकटात् / समीपात्</span> आपणम् अस्ति।</li>
+            <li><strong>हेत्वर्थे विकल्पेन पञ्चमी (विभाषा गुणेऽस्त्रियाम् 2.3.25):</strong> हेतुः गुणवाचकः अस्त्रीलिङ्गश्चेत् पञ्चमी वा तृतीया — <span class="w p5">आलस्यात्</span> / आलस्येन मन्दं गच्छति। <span class="w p5">उत्साहात्</span> / उत्साहेन शीघ्रं धावति।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SHASHTHI -->
+      <div class="tab-panel" id="up-6">
+        <div class="table-wrap">
+          <table class="up-table">
+            <thead>
+              <tr><th style="width:32%;">प्रधानम् उपपदम् / नियमः</th><th>उदाहरणम् (Examples)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="up-word">सम्बन्धे (शेषषष्ठी 2.3.50)</span><span class="up-meaning">Possession / Kinship / Part-whole</span></td>
+                <td class="up-ex"><span class="w p6">दशरथस्य</span> पुत्रः रामः। <small style="font-family:'Inter',sans-serif;">(जन्यजनकभावः)</small><br><span class="w p6">वृक्षस्य</span> पर्णम्। <small style="font-family:'Inter',sans-serif;">(अवयवावयविभावः)</small> &nbsp;|&nbsp; <span class="w p6">महेशस्य</span> पुस्तकम्। <small style="font-family:'Inter',sans-serif;">(स्वस्वामिभावः)</small></td>
+              </tr>
+              <tr>
+                <td><span class="up-word">निर्धारणे (2.3.41)</span><span class="up-meaning">Selecting one from a group (6th or 7th)</span></td>
+                <td class="up-ex"><span class="w p6">नदीनां</span> गङ्गा पूज्यतमा।<br><span class="w p6">प्राणिनां</span> मानवः श्रेष्ठः। &nbsp;|&nbsp; <span class="w p6">छात्राणां</span> महेशः बुद्धिमान्।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">तुल्यार्थाः (तुल्यः, सदृशः)</span><span class="up-meaning">Equal / Similar to (3rd or 6th)</span></td>
+                <td class="up-ex"><span class="w p6">कालिदासस्य</span> तुल्यः / सदृशः कविः नास्ति।<br>उमायाः मुखं <span class="w p6">चन्द्रस्य</span> तुल्यं / सदृशं वर्तते।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button class="btn-expand" onclick="toggleDrawer('ext-6', this)">➕ अधिकम् अध्ययनम् — षष्ठी (Secondary: दूर/अन्तिक, गुण-क्रिया सम्बन्धः, अनादरे षष्ठी)</button>
+        <div class="extra-drawer" id="ext-6">
+          <div class="drawer-title">Additional / Secondary Ṣaṣṭhī Rules</div>
+          <ul class="simple-skt" style="padding-left:1.3rem; line-height:1.85;">
+            <li><strong>दूरम् / अन्तिकार्थाः (पदान्तरात्):</strong> <span class="w p6">गृहस्य</span> दूरेण विद्यालयः। / <span class="w p6">गृहस्य</span> अन्तिकेन / निकटेन / समीपेन आपणम्।</li>
+            <li><strong>अन्य-सम्बन्धाः:</strong> <span class="w p6">वस्त्रस्य</span> कृष्णता <em>(गुणगुणिभावः)</em>। <span class="w p6">महेशस्य</span> गमनम् <em>(क्रियाक्रियावद्भावः)</em>।</li>
+            <li><strong>अनादरे षष्ठी (षष्ठी चानादरे 2.3.38 — “In spite of / Disregarding”):</strong> आयुः नश्यति <span class="w p6">पश्यतां</span> प्रतिदिनम्। / चोरः <span class="w p6">पश्यतां</span> धनं चोरयामास। <em>(Even as people watch helplessly!)</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SAPTAMI -->
+      <div class="tab-panel" id="up-7">
+        <div class="table-wrap">
+          <table class="up-table">
+            <thead>
+              <tr><th style="width:32%;">प्रधानम् उपपदम् / नियमः</th><th>उदाहरणम् (Examples)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="up-word">कुशलार्थाः &amp; आयुक्तार्थाः</span><span class="up-meaning">Skilled in / Engaged in (2.3.40)</span></td>
+                <td class="up-ex"><span class="w p7">अध्यापने</span> निपुणः / प्रवीणः / साधुः / दक्षः।<br><span class="w p7">कार्ये</span> लग्नः / व्यापृतः / युक्तः / तत्परः।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">निर्धारणे सप्तमी (2.3.41)</span><span class="up-meaning">Selecting one from a group (6th or 7th)</span></td>
+                <td class="up-ex"><span class="w p7">छात्रेषु</span> महेशः बुद्धिमान्।<br><span class="w p7">नदीषु</span> गङ्गा पूज्यतमा। &nbsp;|&nbsp; <span class="w p7">प्राणिषु</span> मानवः श्रेष्ठः।</td>
+              </tr>
+              <tr>
+                <td><span class="up-word">सतिसप्तमी (2.3.37)</span><span class="up-meaning">Locative Absolute (“When X happens, Y happens”)</span></td>
+                <td class="up-ex"><span class="w p7">पुत्रे क्रीडति</span> माता गतवती। <small style="font-family:'Inter',sans-serif;">(While the son was playing, mother left)</small><br><span class="w p7">बालेषु अधीयानेषु</span> निर्गतः।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button class="btn-expand" onclick="toggleDrawer('ext-7', this)">➕ अधिकम् अध्ययनम् — सप्तमी (Secondary: आरभ्य, दूर/अन्तिक, अनादरे सप्तमी)</button>
+        <div class="extra-drawer" id="ext-7">
+          <div class="drawer-title">Additional / Secondary Saptamī Rules</div>
+          <ul class="simple-skt" style="padding-left:1.3rem; line-height:1.85;">
+            <li><strong>आरभ्य (आरम्भं कृत्वा):</strong> <span class="w p7">भानुवासरे</span> आरभ्य शनिवासरे परीक्षा समाप्यते। / <span class="w p7">दशवादने</span> आरभ्य एकघण्टायां कार्यक्रमः समाप्यते।</li>
+            <li><strong>दूरम् / अन्तिकार्थाः (परिगणितपदात्):</strong> गृहस्य <span class="w p7">दूरे</span> विद्यालयः। / गृहस्य <span class="w p7">अन्तिके / निकटे / समीपे</span> आपणम्।</li>
+            <li><strong>अनादरे सप्तमी (2.3.38):</strong> आयुः नश्यति <span class="w p7">पश्यत्सु</span> प्रतिदिनम्। / चोरः <span class="w p7">पश्यत्सु</span> धनं चोरयामास।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MULTI-VIBHAKTI QUICK SPOTLIGHT -->
+      <div class="multi-strip">
+        <div style="font-weight:700; color:var(--maroon); font-size:0.95rem;">🌟 <span class="skt" style="font-size:1.1rem;">बहुविभक्ति-शब्दाः</span> — Quick Map of Words Taking Multiple Cases</div>
+        <div class="multi-grid">
+          <div class="multi-chip">
+            <div class="mc-word">विना / पृथक्</div>
+            <div class="mc-cases"><span class="pill p2">द्वितीया</span><span class="pill p3">तृतीया</span><span class="pill p5">पञ्चमी</span></div>
+          </div>
+          <div class="multi-chip">
+            <div class="mc-word">अलम् (Watch Meaning!)</div>
+            <div class="mc-cases"><span class="pill p3">तृतीया (Stop!)</span><span class="pill p4">चतुर्थी (Match)</span></div>
+          </div>
+          <div class="multi-chip">
+            <div class="mc-word">तुल्यः / सदृशः</div>
+            <div class="mc-cases"><span class="pill p3">तृतीया</span><span class="pill p6">षष्ठी</span></div>
+          </div>
+          <div class="multi-chip">
+            <div class="mc-word">निर्धारणम् / अनादरः</div>
+            <div class="mc-cases"><span class="pill p6">षष्ठी</span><span class="pill p7">सप्तमी</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: KARAKA-SAMBADDHAH KECANA VICARAH (VISUAL CHART!) -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">3</span>
+        <h2><span class="skt">कारकसम्बद्धाः केचन विचाराः</span> — Three Golden Kāraka Principles (Visual Charts)</h2>
+      </div>
+      <p class="simple-en" style="margin-bottom:1.1rem;">
+        These three concluding Pāṇinian maxims tie together everything you learned across Modules 1–7:
+      </p>
+
+      <div class="vicara-wrap">
+
+        <!-- CHART 1: VIBHAKTEH NIRNAYAH KATHAM? -->
+        <div class="vicara-chart-card">
+          <div class="vicara-head">
+            <h3>१. विभक्तेः निर्णयः कथम्? <span style="font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:600; color:var(--text-muted);">(How is Case Decided?)</span></h3>
+            <span class="vicara-tag">Principle 1 • अभिहित vs अनभिहित</span>
+          </div>
+          <div class="diagram-scroll">
+            <svg class="v-svg" viewBox="0 0 920 225" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="v-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#800000" />
+                </marker>
+              </defs>
+              <!-- Root Node -->
+              <rect x="20" y="74" width="210" height="78" rx="12" fill="#fceaea" stroke="#800000" stroke-width="2.2" />
+              <text x="125" y="106" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="16" font-weight="700" fill="#800000">प्रत्ययः (तिङ् / कृत्)</text>
+              <text x="125" y="132" text-anchor="middle" font-size="12" fill="#5a2626">कम् अर्थम् आह? (What does it express?)</text>
+
+              <!-- 3 Branches -->
+              <path d="M 230 92 L 300 42" fill="none" stroke="#800000" stroke-width="2.2" marker-end="url(#v-arr)" />
+              <path d="M 230 113 L 300 113" fill="none" stroke="#800000" stroke-width="2.2" marker-end="url(#v-arr)" />
+              <path d="M 230 134 L 300 184" fill="none" stroke="#800000" stroke-width="2.2" marker-end="url(#v-arr)" />
+
+              <!-- Row 1: Kartari -->
+              <rect x="306" y="14" width="275" height="54" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" />
+              <text x="443" y="38" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="16" font-weight="700" fill="#1565c0">पाचकः ओदनं पचति।</text>
+              <text x="443" y="57" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" fill="#2c4e78">तिङ् → कर्ता अभिहितः</text>
+              <path d="M 581 41 L 626 41" fill="none" stroke="#1565c0" stroke-width="2.2" marker-end="url(#v-arr)" />
+              <rect x="632" y="14" width="268" height="54" rx="10" fill="#ffffff" stroke="#1565c0" stroke-width="1.8" />
+              <text x="766" y="38" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="#1565c0">कर्तरि प्रथमा (पाचकः)</text>
+              <text x="766" y="57" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" fill="#2e7d32">अनभिहिते कर्मणि द्वितीया (ओदनम्)</text>
+
+              <!-- Row 2: Karmani -->
+              <rect x="306" y="86" width="275" height="54" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" />
+              <text x="443" y="110" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="16" font-weight="700" fill="#2e7d32">पाचकेन ओदनः पच्यते।</text>
+              <text x="443" y="129" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" fill="#2e5932">तिङ् → कर्म अभिहितम्</text>
+              <path d="M 581 113 L 626 113" fill="none" stroke="#2e7d32" stroke-width="2.2" marker-end="url(#v-arr)" />
+              <rect x="632" y="86" width="268" height="54" rx="10" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8" />
+              <text x="766" y="110" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="#2e7d32">कर्मणि प्रथमा (ओदनः)</text>
+              <text x="766" y="129" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" fill="#d84315">अनभिहिते कर्तरि तृतीया (पाचकेन)</text>
+
+              <!-- Row 3: Bhave -->
+              <rect x="306" y="158" width="275" height="54" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" />
+              <text x="443" y="182" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="16" font-weight="700" fill="#6a1b9a">वृक्षेण वर्ध्यते।</text>
+              <text x="443" y="201" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" fill="#582c6e">तिङ् → भावः अभिहितः</text>
+              <path d="M 581 185 L 626 185" fill="none" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#v-arr)" />
+              <rect x="632" y="158" width="268" height="54" rx="10" fill="#ffffff" stroke="#6a1b9a" stroke-width="1.8" />
+              <text x="766" y="182" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="#d84315">अनभिहिते कर्तरि तृतीया (वृक्षेण)</text>
+              <text x="766" y="201" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" fill="#6a1b9a">अकर्मकत्वात् कर्म नास्ति</text>
+            </svg>
+          </div>
+          <a href="kartr-karaka.html#shabdabodha-chart" class="btn-bodha-sm">📊 Open Full Interactive Śābdabodha Chart &rarr;</a>
+        </div>
+
+        <!-- CHART 2: VIVAKSHATAH KARAKANI BHAVANTI -->
+        <div class="vicara-chart-card">
+          <div class="vicara-head">
+            <h3>२. विवक्षातः कारकाणि भवन्ति। <span style="font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:600; color:var(--text-muted);">(Speaker’s Intent Decides the Kāraka!)</span></h3>
+            <span class="vicara-tag">Principle 2 • वक्तुम् इच्छा = विवक्षा</span>
+          </div>
+          <div class="diagram-scroll">
+            <svg class="v-svg" viewBox="0 0 920 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="v-arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#d84315" />
+                </marker>
+                <marker id="v-arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#00695c" />
+                </marker>
+              </defs>
+
+              <!-- Source -->
+              <rect x="20" y="50" width="225" height="90" rx="14" fill="#faf3dc" stroke="#d4af37" stroke-width="2.2" />
+              <text x="132" y="84" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="19" font-weight="700" fill="#5a0000">वस्तु : यानम् 🚗</text>
+              <text x="132" y="109" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14" fill="#5c4d45">वाक्यप्रयोक्तुः इच्छा (विवक्षा)</text>
+              <text x="132" y="128" text-anchor="middle" font-size="11.5" fill="#7c6c62">Same vehicle, two valid views!</text>
+
+              <!-- Top Fork: Karana -->
+              <path d="M 245 78 L 352 46" fill="none" stroke="#d84315" stroke-width="2.6" marker-end="url(#v-arr-o)" />
+              <rect x="260" y="22" width="136" height="22" rx="11" fill="#fbe9e7" stroke="#d84315" stroke-width="1.2" />
+              <text x="328" y="37" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" font-weight="700" fill="#d84315">करणत्व-विवक्षा</text>
+
+              <rect x="360" y="14" width="538" height="68" rx="12" fill="#fbe9e7" stroke="#d84315" stroke-width="2" />
+              <text x="510" y="44" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="20" font-weight="700" fill="#bf360c">यानेन ग्रामं गच्छति। ✓</text>
+              <text x="510" y="68" text-anchor="middle" font-size="12" fill="#6b341e">Viewed as the instrument of travel (तृतीया)</text>
+              <rect x="700" y="28" width="180" height="40" rx="9" fill="#ffffff" stroke="#d84315" stroke-width="1.3" />
+              <text x="790" y="53" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14" font-weight="700" fill="#d84315">साधकतमं करणम्</text>
+
+              <!-- Bottom Fork: Adhikarana -->
+              <path d="M 245 112 L 352 142" fill="none" stroke="#00695c" stroke-width="2.6" marker-end="url(#v-arr-t)" />
+              <rect x="255" y="144" width="146" height="22" rx="11" fill="#e0f2f1" stroke="#00695c" stroke-width="1.2" />
+              <text x="328" y="159" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" font-weight="700" fill="#00695c">अधिकरणत्व-विवक्षा</text>
+
+              <rect x="360" y="106" width="538" height="68" rx="12" fill="#e0f2f1" stroke="#00695c" stroke-width="2" />
+              <text x="510" y="136" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="20" font-weight="700" fill="#004d40">याने ग्रामं गच्छति। ✓</text>
+              <text x="510" y="160" text-anchor="middle" font-size="12" fill="#2e5954">Viewed as the place/seat inside which one rides (सप्तमी)</text>
+              <rect x="700" y="120" width="180" height="40" rx="9" fill="#ffffff" stroke="#00695c" stroke-width="1.3" />
+              <text x="790" y="145" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14" font-weight="700" fill="#00695c">आधारोऽधिकरणम्</text>
+            </svg>
+          </div>
+          <p class="simple-en" style="margin-top:0.5rem;"><strong>Takeaway:</strong> Both sentences are 100% grammatical! In Sanskrit, Kāraka is not rigidly fixed in physical objects—it flows from how the speaker chooses to frame the event.</p>
+        </div>
+
+        <!-- CHART 3: UPAPADAVIBHAKTEH KARAKAVIBHAKTIR BALIYASI -->
+        <div class="vicara-chart-card">
+          <div class="vicara-head">
+            <h3>३. उपपदविभक्तेः कारकविभक्तिः बलीयसी। <span style="font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:600; color:var(--text-muted);">(Kāraka Case Overrides Upapada Case!)</span></h3>
+            <span class="vicara-tag">Principle 3 • Famous Paribhāṣā</span>
+          </div>
+          <div class="diagram-scroll">
+            <svg class="v-svg" viewBox="0 0 920 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left Box: Only Upapada -->
+              <rect x="20" y="20" width="350" height="178" rx="14" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2.2" />
+              <rect x="20" y="20" width="350" height="34" rx="12" fill="#6a1b9a" />
+              <text x="195" y="42" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="#ffffff">केवलम् उपपदम् (No Verb)</text>
+              <text x="195" y="92" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="24" font-weight="700" fill="#4a148c">सूर्याय नमः।</text>
+              <rect x="48" y="114" width="294" height="62" rx="9" fill="#ffffff" stroke="#d9b3ea" stroke-width="1.3" />
+              <text x="195" y="140" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="#6a1b9a">केवलं ‘नमः’ शब्दः अस्ति</text>
+              <text x="195" y="162" text-anchor="middle" font-size="12" fill="#5c4d45">Only Upapada applies → चतुर्थी (सूर्याय)</text>
+
+              <!-- Center VS Badge -->
+              <circle cx="445" cy="109" r="34" fill="#800000" stroke="#d4af37" stroke-width="3" />
+              <text x="445" y="106" text-anchor="middle" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#fde68a">VS</text>
+              <text x="445" y="124" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12" font-weight="700" fill="#ffffff">बलीयसी!</text>
+
+              <!-- Right Box: Karaka Wins! -->
+              <rect x="520" y="14" width="380" height="190" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3" />
+              <rect x="520" y="14" width="380" height="36" rx="12" fill="#2e7d32" />
+              <text x="710" y="38" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" font-weight="700" fill="#ffffff">🏆 कारकविभक्तिः जयति! (Verb Enters)</text>
+              <text x="710" y="84" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="22" font-weight="700" fill="#1b5e20">बालः देवं नमस्करोति।</text>
+              <text x="710" y="110" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="17" font-weight="700" fill="#2e7d32">मुनित्रयं नमस्कृत्य…</text>
+              <rect x="546" y="124" width="328" height="66" rx="9" fill="#ffffff" stroke="#a5d6a7" stroke-width="1.4" />
+              <text x="710" y="148" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14" font-weight="700" fill="#1b5e20">‘करोति’ क्रियायोगे देवः कर्म → द्वितीया (देवम्)!</text>
+              <text x="710" y="172" text-anchor="middle" font-size="12" fill="#b71c1c">✗ न तु ‘देवाय नमस्करोति’ (Kāraka 2nd beats Upapada 4th!)</text>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: LIVE-CLASS DRILLS (23 Qs) -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">4</span>
+        <h2><span class="skt">कक्षा-अभ्यासाः</span> — Live-Class Practice (Curated Across All 6 Cases)</h2>
+      </div>
+
+      <div class="score-bar">
+        <div class="score-text">Class / Self Score: <span id="score-val">0</span> / <span id="score-total">23</span></div>
+        <button class="btn-reset" onclick="resetDrills()">↺ Reset Practice</button>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('dr', '1', this)">१. द्वितीया &amp; तृतीया (6 Qs)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '2', this)">२. चतुर्थी &amp; पञ्चमी (6 Qs)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '3', this)">३. षष्ठी &amp; सप्तमी (6 Qs)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '4', this)">⚡ ४. कारक-विचार Boss Round (5 Qs)</button>
+      </div>
+
+      <div class="tab-panel active" id="dr-1"><div id="dr1-box"></div></div>
+      <div class="tab-panel" id="dr-2"><div id="dr2-box"></div></div>
+      <div class="tab-panel" id="dr-3"><div id="dr3-box"></div></div>
+      <div class="tab-panel" id="dr-4"><div id="dr4-box"></div></div>
+    </section>
+
+    <!-- SECTION 5: HOMEWORK FOR NEXT CLASS -->
+    <section class="hw-card">
+      <div class="sec-header" style="border-bottom-color: var(--gold);">
+        <span class="sec-num" style="background:var(--gold); color:var(--maroon-dark);">📝</span>
+        <h2><span class="skt">अग्रिमकक्षायाः गृहकार्यम्</span> — Assignment for Next Class</h2>
+      </div>
+      <p class="simple-en" style="margin-bottom:1rem;">
+        Complete these remaining textbook exercises in your notebook before our next session. Use <strong>Print / Save PDF</strong> above for a clean offline worksheet.
+      </p>
+
+      <div class="hw-grid">
+        <div class="hw-group">
+          <h3>१. अभ्यासः १२.१७ &amp; १२.१८ (द्वितीया)</h3>
+          <ol class="hw-list">
+            <li>_________ (भ्रष्टः) धिक्।</li>
+            <li>_________ (दिनत्रयम्) आरभ्य वृष्टिः वर्तते।</li>
+            <li>वृक्षस्य _________ (दूरम्) यानं वर्तते।</li>
+            <li>छात्रः _________ (सप्ताहः) क्रीडति।</li>
+            <li>_________ (शाला) अभितः उद्यानं वर्तते।</li>
+            <li><em>उपपदं योजयत:</em> नदीम् _________ गृहाणि वर्तन्ते। (उभयतः/अभितः)</li>
+            <li><em>उपपदं योजयत:</em> गुडं _________ पिपीलिकाः सन्ति। (सर्वतः/परितः)</li>
+          </ol>
+        </div>
+
+        <div class="hw-group">
+          <h3>२. अभ्यासः १२.१९ (तृतीया)</h3>
+          <ol class="hw-list">
+            <li>_________ (प्रकृतिः) दुष्टः।</li>
+            <li>_________ (सुखम्) पठति।</li>
+            <li>ग्रामस्य _________ (अन्तिकम्) वनम् अस्ति।</li>
+            <li>_________ (जलम्) विना वृक्षाः न वर्धन्ते।</li>
+            <li>_________ (प्रायः) इयं पाठशाला।</li>
+            <li>_________ (निद्रा) आलस्यं वर्धते।</li>
+            <li>_________ (नाम) अयं हरीशः।</li>
+          </ol>
+        </div>
+
+        <div class="hw-group">
+          <h3>३. अभ्यासः १२.२० (चतुर्थी)</h3>
+          <ol class="hw-list">
+            <li>_________ (ब्रह्मा) स्वाहा।</li>
+            <li>अर्जुनः _________ (कर्णः) अलम्।</li>
+            <li>रामः _________ (रावणः) समर्थः।</li>
+            <li>अध्ययनं _________ (छात्राः) हितम्।</li>
+            <li>_________ (शिशुः) क्षीरं हितम्।</li>
+            <li>औषधम् _________ (आरोग्यम्)। <em>(तादर्थ्ये)</em></li>
+            <li>_________ (आदित्यः) नमः।</li>
+          </ol>
+        </div>
+
+        <div class="hw-group">
+          <h3>४. अभ्यासः १२.२१ (पञ्चमी)</h3>
+          <ol class="hw-list">
+            <li>_________ (चन्द्रः) सूर्यः पृथक्।</li>
+            <li>_________ (पनसफलम्) आम्रफलम् अन्यत्।</li>
+            <li>_________ (बाल्यम्) प्रभृति अध्ययने आसक्तः।</li>
+            <li>_________ (दशवादनम्) आरभ्य कार्यक्रमः प्रचलति।</li>
+            <li>नगरात् _________ (अन्तिकम्) वनमस्ति।</li>
+            <li>_________ (जाड्यम्) शीघ्रं न उत्तिष्ठति।</li>
+            <li>_________ (सूर्योदयः) परम् अध्ययनं करोति।</li>
+          </ol>
+        </div>
+
+        <div class="hw-group">
+          <h3>५. अभ्यासः १२.२२ (षष्ठी)</h3>
+          <ol class="hw-list">
+            <li>_________ (ग्रामः) दूरेण तडागः वर्तते।</li>
+            <li>_________ (भारतम्) अन्तिकेन सागरः वर्तते।</li>
+            <li>_________ (चन्द्रः) तुल्यं मुखम्।</li>
+            <li>_________ (रामः) पुत्रौ लवकुशौ।</li>
+            <li>_________ (वृक्षः) शाखा।</li>
+            <li>_________ (युधिष्ठिरः) धर्मः।</li>
+            <li>आयुः नश्यति _________ (पश्यन्तः) प्रतिदिनम्।</li>
+          </ol>
+        </div>
+
+        <div class="hw-group">
+          <h3>६. अभ्यासः १२.२३ (सप्तमी)</h3>
+          <ol class="hw-list">
+            <li>_________ (जनवरिमासः) आरभ्य मार्च्-मासं यावत् पाठाः भवन्ति।</li>
+            <li>_________ (प्रथमदिनाङ्कः) आरभ्य दिनत्रयं कार्यक्रमः प्रचलति।</li>
+            <li>ग्रामस्य _________ (दूरम्) विद्यालयः।</li>
+            <li>आचार्यः _________ (प्रश्नः कृतः) उत्तरं वदति।</li>
+            <li>भारतस्य _________ (समीपम्) कैलासपर्वतः वर्तते।</li>
+            <li>_________ (बालाः) उमा बुद्धिमती।</li>
+            <li>_________ (राक्षसाः) विभीषणः उत्तमः।</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchTab(prefix, key, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`[id^="${prefix}-"]`).forEach(p => p.classList.remove('active'));
+      document.getElementById(`${prefix}-${key}`).classList.add('active');
+    }
+
+    function toggleDrawer(id, btn) {
+      const el = document.getElementById(id);
+      const open = el.classList.toggle('show');
+      if (open) {
+        btn.dataset.orig = btn.dataset.orig || btn.textContent;
+        btn.textContent = '➖ गोपयतु (Hide Secondary Notes)';
+      } else {
+        btn.textContent = btn.dataset.orig;
+      }
+    }
+
+    const drills = {
+      dr1: [
+        { p: '१. ________ (कृष्णः) अन्तरेण नान्या गतिः। (१२.१७)', opts: ['कृष्णाय', 'कृष्णम्', 'कृष्णात्'], ans: 1, exp: 'अन्तरान्तरेण युक्ते (2.3.4) → द्वितीया: कृष्णम्!' },
+        { p: '२. ________ (आचार्यः) परितः अन्तेवासिनः सन्ति। (१२.१७)', opts: ['आचार्यम्', 'आचार्येण', 'आचार्यस्य'], ans: 0, exp: 'परितः योगे द्वितीया → आचार्यम्!' },
+        { p: '३. जलं ________ सस्यानि न वर्धन्ते। (१२.१८ — उचितम् उपपदम्)', opts: ['प्रति', 'विना', 'धिक्'], ans: 1, exp: '“Without water” → विना (जलं विना)!' },
+        { p: '४. रामः ________ (लक्ष्मणः) सह वनं जगाम। (१२.१९)', opts: ['लक्ष्मणम्', 'लक्ष्मणात्', 'लक्ष्मणेन'], ans: 2, exp: 'सहयुक्तेऽप्रधाने (2.3.19) → तृतीया: लक्ष्मणेन!' },
+        { p: '५. ________ (रामः) सदृशः राजा नास्ति। (१२.१९)', opts: ['रामेण', 'रामाय', 'रामात्'], ans: 0, exp: 'तुल्यार्थैः (सदृशः) योगे तृतीया (वा षष्ठी) → रामेण!' },
+        { p: '६. व्याकरणं ________ (मासः) शृणोति / अवगच्छति। (अपवर्गे — १२.१९)', opts: ['मासस्य', 'मासेन', 'मासाय'], ans: 1, exp: 'फलप्राप्तौ (अपवर्गे) तृतीया → मासेन!' }
+      ],
+      dr2: [
+        { p: '१. श्री ________ (गुरवः — बहु.) नमः। (१२.२०)', opts: ['गुरवे', 'गुरुभ्यः', 'गुरूणाम्'], ans: 1, exp: 'नमः योगे चतुर्थी; गुरवः बहुवचनम् → गुरुभ्यः!' },
+        { p: '२. ________ (लोकः) स्वस्ति। (१२.२०)', opts: ['लोकाय', 'लोकम्', 'लोकेन'], ans: 0, exp: 'स्वस्ति योगे चतुर्थी → लोकाय!' },
+        { p: '३. ________ (अग्निः) स्वाहा। (१२.२०)', opts: ['अग्निना', 'अग्नेः', 'अग्नये'], ans: 2, exp: 'स्वाहा योगे चतुर्थी (अग्नि → अग्नये)!' },
+        { p: '४. ________ (ग्रामः) बहिः विद्यालयः वर्तते। (१२.२१)', opts: ['ग्रामस्य', 'ग्रामात्', 'ग्रामे'], ans: 1, exp: 'बहिः योगे पञ्चमी → ग्रामात्!' },
+        { p: '५. ________ (कृष्णः) प्राक् रामः आसीत्। (१२.२१)', opts: ['कृष्णात्', 'कृष्णाय', 'कृष्णम्'], ans: 0, exp: 'प्राक् (before) योगे पञ्चमी → कृष्णात्!' },
+        { p: '६. ________ (उत्साहः) फलं खादति। (१२.२१ — गुणेऽस्त्रियाम्)', opts: ['उत्साहाय', 'उत्साहात्', 'उत्साहम्'], ans: 1, exp: 'गुणवाचके अस्त्रीलिङ्गे हेतौ विकल्पेन पञ्चमी → उत्साहात् (पक्षे उत्साहेन)!' }
+      ],
+      dr3: [
+        { p: '१. ________ (पाणिनिः) सदृशः सूत्रकारः नास्ति। (१२.२२ — षष्ठी)', opts: ['पाणिनेः', 'पाणिनाय', 'पाणिनौ'], ans: 0, exp: 'तुल्यार्थे (सदृशः) षष्ठी (पाणिनि → पाणिनेः)!' },
+        { p: '२. ________ (पाण्डवाः) अर्जुनः मध्यमः। (१२.२२ — निर्धारणे षष्ठी)', opts: ['पाण्डवैः', 'पाण्डवानाम्', 'पाण्डवेभ्यः'], ans: 1, exp: 'यतश्च निर्धारणम् (2.3.41) → षष्ठी बहुवचनम्: पाण्डवानाम्!' },
+        { p: '३. ________ (नद्यः) गङ्गा पूज्यतमा। (१२.२२ — निर्धारणे षष्ठी)', opts: ['नदीनाम्', 'नद्याः', 'नदीभिः'], ans: 0, exp: 'नदी (ईकारान्त-स्त्री.) → षष्ठी बहुवचनम्: नदीनाम्!' },
+        { p: '४. ________ (पाण्डवाः) नकुलः कनिष्ठः। (१२.२३ — निर्धारणे सप्तमी)', opts: ['पाण्डवात्', 'पाण्डवेषु', 'पाण्डवान्'], ans: 1, exp: 'यतश्च निर्धारणम् → सप्तमी बहुवचनम्: पाण्डवेषु!' },
+        { p: '५. ________ (छात्राः अधीयानाः) अध्यापकः समायातः। (१२.२३ — सतिसप्तमी)', opts: ['छात्रेषु अधीयानेषु', 'छात्राणाम् अधीयानानाम्', 'छात्रैः अधीयानैः'], ans: 0, exp: 'यस्य च भावेन भावलक्षणम् (सतिसप्तमी) → छात्रेषु अधीयानेषु!' },
+        { p: '६. ________ (बालः क्रीड्यमानः) पतितः। (१२.२३ — सतिसप्तमी, बहु. बालाः)', opts: ['बालान् क्रीड्यमानान्', 'बालेषु क्रीड्यमानेषु', 'बालेभ्यः क्रीड्यमानेभ्यः'], ans: 1, exp: 'सतिसप्तमी → बालेषु क्रीड्यमानेषु!' }
+      ],
+      dr4: [
+        { p: '१. कः प्रयोगः साधुः? (“The boy bows to God” with नमस्करोति)', opts: ['बालः देवाय नमस्करोति।', 'बालः देवं नमस्करोति।'], ans: 1, exp: 'उपपदविभक्तेः कारकविभक्तिः बलीयसी! ‘करोति’ क्रियायोगे कर्मत्वात् द्वितीया (देवम्) एव साध्वी!' },
+        { p: '२. “अलं कोलाहलेन” vs “रामः रावणाय अलम्” — अत्र विभक्तिभेदः किमर्थम्?', opts: ['निषेधार्थे तृतीया, पर्याप्त्यर्थे (समर्थः) चतुर्थी', 'उभयत्र अपि समानः अर्थः'], ans: 0, exp: 'अतिसुन्दरम्! निषेधे (Stop!) → तृतीया; समर्थार्थे (Match for) → चतुर्थी!' },
+        { p: '३. “यानेन ग्रामं गच्छति” तथा “याने ग्रामं गच्छति” — किम् उभयमपि साधु?', opts: ['केवलं ‘यानेन’ साधु', 'आम्! उभयमपि साधु (विवक्षातः कारकाणि भवन्ति)'], ans: 1, exp: 'समीचीनम्! करणत्व-विवक्षायां यानेन, अधिकरणत्व-विवक्षायां याने — उभयमपि साधु!' },
+        { p: '४. “सप्ताहम् अधीते” vs “सप्ताहेन अधीते” — अत्र कः अर्थभेदः?', opts: ['द्वितीया = निरन्तरम् अध्ययनम्; तृतीया = फलप्राप्तिसहिता (अपवर्गे) समाप्तिः', 'कोऽपि भेदः नास्ति'], ans: 0, exp: 'समीचीनम्! फलप्राप्तेः अभावे द्वितीया (2.3.5), फलप्राप्तेः सत्त्वे तृतीया (अपवर्गे 2.3.6)!' },
+        { p: '५. “मुनित्रयं नमस्कृत्य” इत्यत्र ‘मुनित्रयम्’ इति द्वितीया किमर्थम्?', opts: ['नमः योगे उपपदविभक्तिः', 'कृ-धातोः योगे कारकविभक्तिः बलीयसी (कर्मणि द्वितीया)'], ans: 1, exp: 'समीचीनम्! उपपदविभक्तेः कारकविभक्तिः बलीयसी!' }
+      ]
+    };
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderDrill(key, boxId) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = '';
+      drills[key].forEach((item, idx) => {
+        const qId = `${key}-${idx}`;
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <div class="q-prompt skt">${item.p}</div>
+          <div class="opt-row" id="opts-${qId}"></div>
+          <div class="fb" id="fb-${qId}"></div>
+        `;
+        const optRow = card.querySelector(`#opts-${qId}`);
+        item.opts.forEach((txt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn skt';
+          btn.textContent = txt;
+          btn.onclick = () => checkAns(qId, oIdx, item.ans, item.exp, optRow, btn);
+          optRow.appendChild(btn);
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function checkAns(qId, chosen, correct, exp, optRow, clickedBtn) {
+      if (answered.has(qId)) return;
+      answered.add(qId);
+      const btns = optRow.querySelectorAll('button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+      });
+      const fb = document.getElementById(`fb-${qId}`);
+      fb.classList.add('show');
+      if (chosen === correct) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        fb.classList.add('ok');
+        fb.innerHTML = `✓ <strong>समीचीनम्!</strong> ${exp}`;
+      } else {
+        clickedBtn.classList.add('wrong');
+        fb.classList.add('err');
+        fb.innerHTML = `✗ <strong>पुनः चिन्तयतु।</strong> ${exp}`;
+      }
+    }
+
+    function resetDrills() {
+      score = 0;
+      answered.clear();
+      document.getElementById('score-val').textContent = '0';
+      renderDrill('dr1', 'dr1-box');
+      renderDrill('dr2', 'dr2-box');
+      renderDrill('dr3', 'dr3-box');
+      renderDrill('dr4', 'dr4-box');
+    }
+
+    resetDrills();
+  </script>
+</body>
+</html>
