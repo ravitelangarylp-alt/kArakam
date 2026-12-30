@@ -300,6 +300,37 @@
       margin: 0.4rem 0;
     }
 
+    /* Quick Jump Chips inside Section 2 */
+    .chart-jump-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #fff;
+      border: 1.5px solid var(--gold);
+      color: var(--maroon);
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .jump-chip:hover {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #fff;
+    }
+
     /* Doubt / Hook Box */
     .doubt-box {
       background: linear-gradient(135deg, #fff9ec 0%, #fef3d6 100%);
@@ -378,6 +409,51 @@
     /* =========================================
        SECTION 3: SHABDABODHA FLOWCHART STYLES
        ========================================= */
+    .pratyaya-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, #fffaf0 0%, #faf0d7 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .pratyaya-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .m-tab {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.45rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .m-tab.active, .m-tab:hover {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+      box-shadow: 0 2px 8px rgba(128, 0, 0, 0.18);
+    }
+
+    .sync-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
     .selector-bar {
       background: var(--bg-cream);
       border: 1px solid var(--border);
@@ -932,7 +1008,7 @@
 
     @media print {
       .topbar, .sticky-legend, .btn-print, .btn-reset, .btn-reveal, .game-tabs,
-      .selector-bar, .controls-bar, .kb-hint { display: none !important; }
+      .pratyaya-switcher, .selector-bar, .controls-bar, .kb-hint, .chart-jump-row { display: none !important; }
       .reveal-panel, .tab-panel, .game-panel, .bodha-box { display: block !important; }
       body { background: #fff; }
       .section-card { box-shadow: none; break-inside: avoid; border-color: #ccc; }
@@ -968,7 +1044,7 @@
     <div class="hero-box">
       <span class="hero-tag">Module 1 • Classroom Teaching &amp; Self-Study Tool</span>
       <h1><span class="skt">कर्तृ-कारकम्</span> (Kartṛ-Kārakam)</h1>
-      <p>From “Who is the Kartā?” to <em>Anabhihite</em>, Interactive Śābdabodha Chart, and all three Vibhaktis of Kartā (Prathamā, Tṛtīyā &amp; Ṣaṣṭhī)</p>
+      <p>From “Who is the Kartā?” to <em>Anabhihite</em>, Interactive Śābdabodha Chart (तिङ् &amp; कृत्), and all three Vibhaktis of Kartā (Prathamā, Tṛtīyā &amp; Ṣaṣṭhī)</p>
     </div>
 
     <!-- SECTION 1: WHAT IS KARTA + THE BIG QUESTION -->
@@ -1057,27 +1133,35 @@
       </div>
 
       <p style="font-size:0.93rem; color:var(--text-muted);">
-        In this lesson, we focus on the <strong>two main ways</strong> a suffix expresses (or does not express) Kartā: <strong>तिङ् (Verb endings)</strong> and <strong>कृत् (Primary suffixes)</strong>. Click the tabs to compare:
+        In this lesson, we focus on the <strong>two main ways</strong> a suffix expresses (or does not express) Kartā: <strong>तिङ् (Verb endings)</strong> and <strong>कृत् (Primary suffixes)</strong>. Click either tab below — the interactive Śābdabodha chart in Section 3 updates automatically!
       </p>
 
       <div class="tab-row">
-        <button class="tab-btn active" onclick="switchTab('ana', 'ting', this)">1. <span class="skt">तिङ्-प्रत्ययः</span> (Verb Endings)</button>
-        <button class="tab-btn" onclick="switchTab('ana', 'krt', this)">2. <span class="skt">कृत्-प्रत्ययः</span> (Primary Suffixes)</button>
+        <button class="tab-btn active" id="ana-tab-ting" onclick="switchTab('ana', 'ting', this)">1. <span class="skt">तिङ्-प्रत्ययः</span> (Verb Endings)</button>
+        <button class="tab-btn" id="ana-tab-krt" onclick="switchTab('ana', 'krt', this)">2. <span class="skt">कृत्-प्रत्ययः</span> (Primary Suffixes)</button>
       </div>
 
       <div class="tab-panel active" id="ana-ting">
         <div class="compare-grid">
           <div class="compare-card blue-top">
             <h4 style="color:var(--kartr);">कर्ता अभिहितः (Expressed by तिङ्)</h4>
-            <div class="ex-big"><span class="w c-prathama">रामः</span> <span class="w c-karma">ग्रामं</span> <span class="w c-kriya">गच्छति</span>।</div>
+            <div class="ex-big"><span class="w c-prathama">रामः</span> <span class="w c-karma">वनं</span> <span class="w c-kriya">गच्छति</span>।</div>
             <p class="simple-skt">अत्र <strong>तिप्</strong>-प्रत्ययः कर्तारम् उक्तवान्।</p>
             <p class="simple-en">The active ending <strong>-ति</strong> already expresses the Kartā (<em>Abhihita</em>) → hence <strong>रामः (Prathamā)</strong>.</p>
+            <div class="chart-jump-row">
+              <button class="jump-chip skt" onclick="jumpToChart('ting', 'kartari', 0)">📊 रामः वनं गच्छति ↓</button>
+              <button class="jump-chip skt" onclick="jumpToChart('ting', 'kartari', 1)">📊 रामः ओदनं पचति ↓</button>
+            </div>
           </div>
           <div class="compare-card orange-top">
             <h4 style="color:var(--tritiya);">कर्ता अनभिहितः (Not expressed by तिङ्)</h4>
-            <div class="ex-big"><span class="w c-tritiya">रामेण</span> <span class="w c-karma">ग्रामः</span> <span class="w c-kriya">गम्यते</span>।</div>
-            <p class="simple-skt">अत्र <strong>ते</strong>-प्रत्ययः कर्म उक्तवान्, न कर्तारम्।</p>
+            <div class="ex-big"><span class="w c-tritiya">रामेण</span> <span class="w c-karma">वनं</span> <span class="w c-kriya">गम्यते</span>।</div>
+            <p class="simple-skt">अत्र <strong>ते</strong>-प्रत्ययः कर्म (वा भावं) उक्तवान्, न कर्तारम्।</p>
             <p class="simple-en">The passive ending <strong>-ते</strong> expresses the Karma, leaving Kartā unexpressed (<em>Anabhihita</em>) → hence <strong>रामेण (Tṛtīyā)</strong>.</p>
+            <div class="chart-jump-row">
+              <button class="jump-chip skt" onclick="jumpToChart('ting', 'karmani', 0)">📊 रामेण वनं गम्यते ↓</button>
+              <button class="jump-chip skt" onclick="jumpToChart('ting', 'bhave', 0)">📊 रामेण सुप्यते ↓</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1086,41 +1170,56 @@
         <div class="compare-grid">
           <div class="compare-card blue-top">
             <h4 style="color:var(--kartr);">कर्ता अभिहितः (Expressed by कृत्)</h4>
-            <div class="ex-big"><span class="w c-prathama">रामः</span> पाठकः। / <span class="w c-prathama">रामः</span> पठितवान्।</div>
+            <div class="ex-big"><span class="w c-prathama">रामः</span> ग्रन्थस्य पाठकः। / <span class="w c-prathama">रामः</span> ग्रन्थं पठितवान्।</div>
             <p class="simple-skt">अत्र <strong>ण्वुल् / क्तवतु</strong> प्रत्ययः कर्तारम् उक्तवान्।</p>
             <p class="simple-en">Suffixes like <strong>ण्वुल् (-अक)</strong> and <strong>क्तवतु (-तवत्)</strong> denote the doer → Kartā is <em>Abhihita</em> → <strong>Prathamā</strong>.</p>
+            <div class="chart-jump-row">
+              <button class="jump-chip skt" onclick="jumpToChart('krt', 'kartari', 0)">📊 रामः ग्रन्थं पठितवान् ↓</button>
+              <button class="jump-chip skt" onclick="jumpToChart('krt', 'kartari', 1)">📊 रामः ग्रन्थस्य पाठकः ↓</button>
+            </div>
           </div>
           <div class="compare-card orange-top">
             <h4 style="color:var(--tritiya);">कर्ता अनभिहितः (Not expressed by कृत्)</h4>
             <div class="ex-big"><span class="w c-tritiya">रामेण</span> ग्रन्थः पठितः। / <span class="w c-shashthi">रामस्य</span> पठनम्।</div>
             <p class="simple-skt">अत्र <strong>क्त / ल्युट्</strong> प्रत्ययः कर्म वा भावं वा उक्तवान्।</p>
             <p class="simple-en"><strong>क्त</strong> expresses Karma and <strong>ल्युट्</strong> expresses action (Bhāva) → Kartā is <em>Anabhihita</em> → <strong>Tṛtīyā / Ṣaṣṭhī</strong>.</p>
+            <div class="chart-jump-row">
+              <button class="jump-chip skt" onclick="jumpToChart('krt', 'karmani', 0)">📊 रामेण ग्रन्थः पठितः ↓</button>
+              <button class="jump-chip skt" onclick="jumpToChart('krt', 'bhave', 0)">📊 रामस्य पठनम् ↓</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: INTERACTIVE SHABDABODHA CHART -->
+    <!-- SECTION 3: INTERACTIVE SHABDABODHA CHART (TING & KRT) -->
     <section class="section-card" id="shabdabodha-chart">
       <div class="sec-header">
         <span class="sec-num">3</span>
-        <h2><span class="skt">वैयाकरण-शाब्दबोध-चित्रम्</span> — How <em>Anabhihite</em> Works Visually (PPT Chart)</h2>
+        <h2><span class="skt">वैयाकरण-शाब्दबोध-चित्रम्</span> — How <em>Anabhihite</em> Works Visually (तिङ् &amp; कृत् PPT Chart)</h2>
       </div>
 
-      <p class="simple-en" style="margin-bottom:0.9rem;">
-        Switch between <strong>कर्तरि (Active)</strong>, <strong>कर्मणि (Passive)</strong>, and <strong>भावे (Impersonal)</strong> below to watch how <strong>फलम्, व्यापारः, अभेदः, सङ्ख्या</strong>, and <strong>कालः</strong> connect through arrows. Click <strong>▶ PPT Mode (Step 1)</strong> to walk through one step at a time!
+      <p class="simple-en" style="margin-bottom:0.85rem;">
+        Toggle between <strong>तिङ्-प्रत्ययः (Verb Endings)</strong> and <strong>कृत्-प्रत्ययः (Primary Suffixes)</strong>, then compare <strong>कर्तरि, कर्मणि,</strong> and <strong>भावे</strong> to watch how <strong>फलम्, व्यापारः, अभेदः, सङ्ख्या / लिङ्ग-वचनम्</strong>, and <strong>कालः</strong> connect through arrows. Click <strong>▶ PPT Mode (Step 1)</strong> to step through live!
       </p>
+
+      <!-- Top-level Suffix Mode Switcher (तिङ् vs कृत्) -->
+      <div class="pratyaya-switcher">
+        <div class="pratyaya-btns">
+          <span class="group-label">प्रत्यय-प्रकारः:</span>
+          <button class="m-tab active" id="mode-btn-ting" onclick="selectMode('ting')">१. <span class="skt">तिङ्-प्रत्ययः</span> (Verb Endings)</button>
+          <button class="m-tab" id="mode-btn-krt" onclick="selectMode('krt')">२. <span class="skt">कृत्-प्रत्ययः</span> (Primary Suffixes)</button>
+        </div>
+        <span class="sync-note" id="mode-hint">Viewing तिङ्-अभिधानम् (तिप् / ते)</span>
+      </div>
 
       <!-- Prayoga & Sentence Picker -->
       <div class="selector-bar">
-        <div class="prayoga-group">
-          <span class="group-label">प्रयोगः:</span>
-          <button class="p-tab active" onclick="selectPrayoga('kartari', this)"><span class="skt">कर्तरि प्रयोगः</span> (Active)</button>
-          <button class="p-tab" onclick="selectPrayoga('karmani', this)"><span class="skt">कर्मणि प्रयोगः</span> (Passive)</button>
-          <button class="p-tab" onclick="selectPrayoga('bhave', this)"><span class="skt">भावे प्रयोगः</span> (Impersonal)</button>
+        <div class="prayoga-group" id="prayoga-buttons">
+          <!-- Filled dynamically by JS -->
         </div>
         <div class="prayoga-group" id="example-buttons">
-          <!-- Filled by JS -->
+          <!-- Filled dynamically by JS -->
         </div>
       </div>
 
@@ -1447,11 +1546,29 @@
       btn.textContent = el.classList.contains('show') ? 'गोपयतु (Hide Answer)' : 'उत्तरं पश्यतु (Reveal the Key)';
     }
 
-    function switchTab(prefix, key, btn) {
-      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll(`[id^="${prefix}-"]`).forEach(p => p.classList.remove('active'));
+    function switchTab(prefix, key, btn, fromChart = false) {
+      const tabRow = btn ? btn.parentElement : document.getElementById(`ana-tab-${key}`).parentElement;
+      tabRow.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      (btn || document.getElementById(`ana-tab-${key}`)).classList.add('active');
+      document.querySelectorAll(`[id^="${prefix}-"]`).forEach(p => {
+        if (!p.id.startsWith(`${prefix}-tab-`)) p.classList.remove('active');
+      });
       document.getElementById(`${prefix}-${key}`).classList.add('active');
+
+      // Sync Section 2 (तिङ् / कृत्) -> Section 3 Chart automatically!
+      if (prefix === 'ana' && !fromChart && (key === 'ting' || key === 'krt')) {
+        selectMode(key, true);
+      }
+    }
+
+    function jumpToChart(mode, prayoga, exIdx) {
+      selectMode(mode, true);
+      currentPrayoga = prayoga;
+      currentIdx = exIdx;
+      renderPrayogaButtons();
+      renderExampleButtons();
+      renderChart(6, false);
+      document.getElementById('shabdabodha-chart').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     const ubhayaExamples = [
@@ -1480,167 +1597,408 @@
     }
 
     // =========================================
-    // 2. SHABDABODHA PPT FLOWCHART (SECTION 3)
+    // 2. SHABDABODHA PPT FLOWCHART (SECTION 3 — तिङ् & कृत्)
     // =========================================
     const DATA = {
-      kartari: [
-        {
-          id: 'k1',
-          sentence: 'रामः वनं गच्छति।',
-          en: '(Rāma goes to the forest.)',
-          badge: 'कर्तरि प्रयोगः — तिङ्-प्रत्ययः कर्तारम् आह',
-          kartaStem: 'राम', kartaSuf: 'सु (प्रथमा)', kartaSub: 'प्रातिपदिकार्थः (रामः)',
-          karmaStem: 'वन', karmaSuf: 'अम् (द्वितीया)', karmaSub: 'अम् = फलाश्रयः (वननिष्ठम्)',
-          dhatu: 'गम् (धातुः)', ting: 'तिप् (तिङ्)',
-          phala: 'उत्तरदेश-संयोगः', phalaEn: '(Reaching destination)',
-          vyapara: 'चलन-क्रिया', vyaparaEn: '(Walking effort)',
-          activeMode: 'कर्ता', activeModeSub: 'व्यापाराश्रयः (अभिहितः)',
-          sankhya: 'एकत्वम्', kala: 'वर्तमानः',
-          bodhaSkt: 'वननिष्ठ-उत्तरदेशसंयोगानुकूलः, वर्तमानकालिकः, रामाभिन्न-एककर्तृकः चलन-व्यापारः।',
-          bodhaEn: 'A present-time walking activity (व्यापारः) residing in one Rāma (कर्ता), leading to contact (फलम्) residing in the forest (वनम्).',
-          steps: [
-            { skt: '१. पद-विभागः — वाक्ये त्रीणि पदानि: (राम + सु), (वन + अम्), (गम् + तिप्)।', en: 'Step 1 (Morpheme Split): Break the sentence into stems, case endings, verb root (गम्), and verb ending (तिप्).' },
-            { skt: '२. धातोः अर्थद्वयम् — गम्-धातोः फलम् (उत्तरदेशसंयोगः) तथा व्यापारः (चलनक्रिया)। व्यापारः फलानुकूलः।', en: 'Step 2 (Two Meanings of Root): Every verb root expresses both Result (फलम्) and Process (व्यापारः).' },
-            { skt: '३. तिप्-प्रत्ययार्थः — कर्तरि प्रयोगे तिप् ‘कर्ता’ (व्यापाराश्रयः), ‘सङ्ख्या’ (एकत्वम्), ‘कालः’ (वर्तमानः) च आह।', en: 'Step 3 (Meaning of तिप्): Out of कर्ता/कर्म/भावः, तिप् selects कर्ता (Agent), plus Number (एकत्वम्) and Tense (वर्तमानः).' },
-            { skt: '४. द्वितीया-अन्वयः (फलाश्रयः) — अम्-प्रत्ययः फलाश्रयम् आह। अतः ‘फलम्’ वन-पदे आश्रय-सम्बन्धेन तिष्ठति।', en: 'Step 4 (Karma Arrow): Because Karma is unexpressed by तिप्, द्वितीया (अम्) denotes the locus of फलम् → arrow connects फलम् to वन.' },
-            { skt: '५. व्यापार-अभेद-सङ्ख्या-काल-अन्वयः — व्यापारः रामे आश्रितः, तिप्-कर्ता रामे अभेदेन अन्वेति, सङ्ख्या कर्तरि (रामे), कालश्च व्यापारे।', en: 'Step 5 (Kartā, Number & Tense Arrows): व्यापारः rests in राम; तिप्’s कर्ता equates with राम (अभेदः); सङ्ख्या rests in कर्ता (राम); कालः qualifies व्यापारः!' },
-            { skt: '६. सम्पूर्णः शाब्दबोधः — सर्वैः सम्बन्धैः युक्तं सम्पूर्णं वाक्यार्थ-चित्रम्।', en: 'Step 6 (Complete Śābdabodha): All semantic roles and arrows unite into the complete Vaiyākaraṇa sentence meaning below.' }
-          ]
+      ting: {
+        col3Label: '③ क्रिया-पदम् (धातुः + तिङ्-प्रत्ययः)',
+        sufBoxSub: 'तिङ्-प्रत्ययः (Verb Ending)',
+        sufMeaningHead: 'तिङ्-अर्थः (त्रयः विकल्पाः)',
+        prayogaLabels: {
+          kartari: '<span class="skt">कर्तरि प्रयोगः</span> (Active)',
+          karmani: '<span class="skt">कर्मणि प्रयोगः</span> (Passive)',
+          bhave:   '<span class="skt">भावे प्रयोगः</span> (Impersonal)'
         },
-        {
-          id: 'k2',
-          sentence: 'रामः ओदनं पचति।',
-          en: '(Rāma cooks rice.)',
-          badge: 'कर्तरि प्रयोगः — तिङ्-प्रत्ययः कर्तारम् आह',
-          kartaStem: 'राम', kartaSuf: 'सु (प्रथमा)', kartaSub: 'प्रातिपदिकार्थः (रामः)',
-          karmaStem: 'ओदन', karmaSuf: 'अम् (द्वितीया)', karmaSub: 'अम् = फलाश्रयः (ओदननिष्ठम्)',
-          dhatu: 'पच् (धातुः)', ting: 'तिप् (तिङ्)',
-          phala: 'विक्लित्तिः (मृदुत्वम्)', phalaEn: '(Softening of grains)',
-          vyapara: 'अधिश्रयणादिः', vyaparaEn: '(Cooking effort)',
-          activeMode: 'कर्ता', activeModeSub: 'व्यापाराश्रयः (अभिहितः)',
-          sankhya: 'एकत्वम्', kala: 'वर्तमानः',
-          bodhaSkt: 'ओदननिष्ठ-विक्लित्त्यनुकूलः, वर्तमानकालिकः, रामाभिन्न-एककर्तृकः अधिश्रयणादि-व्यापारः।',
-          bodhaEn: 'A present-time cooking effort (व्यापारः) residing in one Rāma (कर्ता), producing softening (फलम्) residing in the rice (ओदनम्).',
-          steps: [
-            { skt: '१. पद-विभागः — (राम + सु), (ओदन + अम्), (पच् + तिप्)।', en: 'Step 1 (Morpheme Split): Separate stems, case suffixes, root पच्, and ending तिप्.' },
-            { skt: '२. धातोः अर्थद्वयम् — पच्-धातोः फलं विक्लित्तिः (मृदुत्वम्), व्यापारः अधिश्रयण-अग्निप्रज्वालनादिः।', en: 'Step 2 (Root Meanings): पच् expresses the result (softening) and the process (placing pot, heating, stirring).' },
-            { skt: '३. तिप्-प्रत्ययार्थः — कर्तरि तिप्-प्रत्ययः कर्ता (व्यापाराश्रयः), सङ्ख्या (एकत्वम्), कालः (वर्तमानः) च द्योतयति।', en: 'Step 3 (Meaning of तिप्): तिप् activates कर्ता (Agent) along with singular number and present tense.' },
-            { skt: '४. द्वितीया-अन्वयः (फलाश्रयः) — अम्-प्रत्ययेन विक्लित्तिरूपं फलम् ओदने आश्रय-सम्बन्धेन अन्वेति।', en: 'Step 4 (Karma Arrow): द्वितीया (अम्) links the result (विक्लित्तिः) directly into ओदन.' },
-            { skt: '५. व्यापार-अभेद-सङ्ख्या-काल-अन्वयः — व्यापारः रामे आश्रितः; तिप्-कर्ता तथा सङ्ख्या कर्तरि (रामे) अन्विता; कालः व्यापारे।', en: 'Step 5 (Kartā, Number & Tense Arrows): Process, agent identity (अभेदः), and number all converge on राम; tense links to व्यापारः.' },
-            { skt: '६. सम्पूर्णः शाब्दबोधः — सर्वसम्बन्धसहितं सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Review the full syntactic graph and final meaning below.' }
-          ]
-        }
-      ],
-      karmani: [
-        {
-          id: 'm1',
-          sentence: 'रामेण वनं गम्यते।',
-          en: '(The forest is gone to by Rāma.)',
-          badge: 'कर्मणि प्रयोगः — तिङ्-प्रत्ययः कर्म आह',
-          kartaStem: 'राम', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (रामनिष्ठः)',
-          karmaStem: 'वन', karmaSuf: 'सु (प्रथमा)', karmaSub: 'प्रातिपदिकार्थः (वनम् — अभेदः)',
-          dhatu: 'गम् (धातुः)', ting: 'यक् + ते (तिङ्)',
-          phala: 'उत्तरदेश-संयोगः', phalaEn: '(Reaching destination)',
-          vyapara: 'चलन-क्रिया', vyaparaEn: '(Walking effort)',
-          activeMode: 'कर्म', activeModeSub: 'फलाश्रयः (अभिहितम्)',
-          sankhya: 'एकत्वम्', kala: 'वर्तमानः',
-          bodhaSkt: 'रामनिष्ठ-चलनव्यापारजन्य-उत्तरदेशसंयोगस्य आश्रयः (वनाभिन्नम् एकं) कर्म (वर्तमानकाले)।',
-          bodhaEn: 'Notice the flip! In Karmaṇi, ते expresses कर्म (वनम्) and सङ्ख्या moves to कर्म (वनम्), while तृतीया (टा) carries the व्यापाराश्रय to राम!',
-          steps: [
-            { skt: '१. पद-विभागः — कर्मणि वाक्ये (राम + टा), (वन + सु), (गम् + यक् + ते)।', en: 'Step 1 (Morpheme Split): Notice the case shift — राम takes तृतीया (टा), वन takes प्रथमा (सु), verb takes यक् + ते.' },
-            { skt: '२. धातोः अर्थद्वयम् — गम्-धातोः अर्थद्वयं समानमेव: फलम् (उत्तरदेशसंयोगः), व्यापारः (चलनक्रिया)।', en: 'Step 2 (Root Meanings): The root गम् still has the exact same two components — फलम् and व्यापारः.' },
-            { skt: '३. ते-प्रत्ययार्थः — कर्मणि प्रयोगे ‘ते’ प्रत्ययः ‘कर्म’ (फलाश्रयः), ‘सङ्ख्या’ (एकत्वम्), ‘कालः’ (वर्तमानः) च आह।', en: 'Step 3 (Meaning of ते): Now the highlight shifts! ते expresses कर्म (Object), plus Number and Tense.' },
-            { skt: '४. प्रथमा-फलाश्रय-अन्वयः — ‘ते’-प्रत्ययोक्तं कर्म (फलाश्रयः) वनेन सह अभेद-सम्बन्धेन अन्वेति; फलम् वने तिष्ठति।', en: 'Step 4 (Karma Focus): Because कर्म is already expressed by ते, वन takes प्रथमा, and फलम् + ते(कर्म) connect directly to वन!' },
-            { skt: '५. तृतीया-व्यापार-सङ्ख्या-काल-अन्वयः — अनभिहिते कर्तरि तृतीया (टा) व्यापाराश्रयम् आह (राम); सङ्ख्या कर्मणि (वने) अन्वेति!', en: 'Step 5 (The Key Shift!): व्यापारः connects via तृतीया to राम, while सङ्ख्या (एकत्वम्) swings over to कर्म (वनम्)!' },
-            { skt: '६. सम्पूर्णः शाब्दबोधः — कर्मणि प्रयोगे सङ्ख्या-अभेदयोः कर्मणि अन्वयः स्पष्टं दृश्यते।', en: 'Step 6 (Complete Śābdabodha): Compare with Kartari — watch how the Number & Abheda arrows point to कर्म (वन) instead of कर्ता!' }
-          ]
+        hint: 'Viewing तिङ्-अभिधानम् (तिप् / ते)',
+        kartari: [
+          {
+            id: 'tk1',
+            sentence: 'रामः वनं गच्छति।',
+            en: '(Rāma goes to the forest.)',
+            badge: 'कर्तरि तिङ् — तिप्-प्रत्ययः कर्तारम् आह',
+            kartaStem: 'राम', kartaSuf: 'सु (प्रथमा)', kartaSub: 'प्रातिपदिकार्थः (रामः)', kartaCaseNote: 'प्रथमा (अभिहितः कर्ता)', kartaCase: 'prathama',
+            karmaStem: 'वन', karmaSuf: 'अम् (द्वितीया)', karmaSub: 'अम् = फलाश्रयः (वननिष्ठम्)', karmaCaseNote: 'द्वितीया = फलाश्रयः (कर्मत्वम्)', karmaCase: 'dvitiya',
+            dhatu: 'गम् (धातुः)', suf: 'तिप् (तिङ्)',
+            phala: 'उत्तरदेश-संयोगः', phalaEn: '(Reaching destination)',
+            vyapara: 'चलन-क्रिया', vyaparaEn: '(Walking effort)',
+            activeMode: 'कर्ता', activeModeSub: 'व्यापाराश्रयः (अभिहितः)',
+            leftAttrTitle: 'कालः', leftAttrVal: 'वर्तमानः',
+            rightAttrTitle: 'सङ्ख्या', rightAttrVal: 'एकत्वम्',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (रामे व्यापारः)',
+            arrowRightAttr: 'सङ्ख्या-अन्वयः (कर्तरि एकत्वम्)',
+            arrowAbheda: 'तिप् (कर्ता) → रामे अभेद-सम्बन्धः',
+            bodhaSkt: 'वननिष्ठ-उत्तरदेशसंयोगानुकूलः, वर्तमानकालिकः, रामाभिन्न-एककर्तृकः चलन-व्यापारः।',
+            bodhaEn: 'A present-time walking activity (व्यापारः) residing in one Rāma (कर्ता), leading to contact (फलम्) residing in the forest (वनम्).',
+            steps: [
+              { skt: '१. पद-विभागः — वाक्ये त्रीणि पदानि: (राम + सु), (वन + अम्), (गम् + तिप्)।', en: 'Step 1 (Morpheme Split): Break the sentence into stems, case endings, verb root (गम्), and verb ending (तिप्).' },
+              { skt: '२. धातोः अर्थद्वयम् — गम्-धातोः फलम् (उत्तरदेशसंयोगः) तथा व्यापारः (चलनक्रिया)। व्यापारः फलानुकूलः।', en: 'Step 2 (Two Meanings of Root): Every verb root expresses both Result (फलम्) and Process (व्यापारः).' },
+              { skt: '३. तिप्-प्रत्ययार्थः — कर्तरि प्रयोगे तिप् ‘कर्ता’ (व्यापाराश्रयः), ‘सङ्ख्या’ (एकत्वम्), ‘कालः’ (वर्तमानः) च आह।', en: 'Step 3 (Meaning of तिप्): Out of कर्ता/कर्म/भावः, तिप् selects कर्ता (Agent), plus Number (एकत्वम्) and Tense (वर्तमानः).' },
+              { skt: '४. द्वितीया-अन्वयः (फलाश्रयः) — अम्-प्रत्ययः फलाश्रयम् आह। अतः ‘फलम्’ वन-पदे आश्रय-सम्बन्धेन तिष्ठति।', en: 'Step 4 (Karma Arrow): Because Karma is unexpressed by तिप्, द्वितीया (अम्) denotes the locus of फलम् → arrow connects फलम् to वन.' },
+              { skt: '५. व्यापार-अभेद-सङ्ख्या-काल-अन्वयः — व्यापारः रामे आश्रितः, तिप्-कर्ता रामे अभेदेन अन्वेति, सङ्ख्या कर्तरि (रामे), कालश्च व्यापारे।', en: 'Step 5 (Kartā, Number & Tense Arrows): व्यापारः rests in राम; तिप्’s कर्ता equates with राम (अभेदः); सङ्ख्या rests in कर्ता (राम); कालः qualifies व्यापारः!' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — सर्वैः सम्बन्धैः युक्तं सम्पूर्णं वाक्यार्थ-चित्रम्।', en: 'Step 6 (Complete Śābdabodha): All semantic roles and arrows unite into the complete Vaiyākaraṇa sentence meaning below.' }
+            ]
+          },
+          {
+            id: 'tk2',
+            sentence: 'रामः ओदनं पचति।',
+            en: '(Rāma cooks rice.)',
+            badge: 'कर्तरि तिङ् — तिप्-प्रत्ययः कर्तारम् आह',
+            kartaStem: 'राम', kartaSuf: 'सु (प्रथमा)', kartaSub: 'प्रातिपदिकार्थः (रामः)', kartaCaseNote: 'प्रथमा (अभिहितः कर्ता)', kartaCase: 'prathama',
+            karmaStem: 'ओदन', karmaSuf: 'अम् (द्वितीया)', karmaSub: 'अम् = फलाश्रयः (ओदननिष्ठम्)', karmaCaseNote: 'द्वितीया = फलाश्रयः (कर्मत्वम्)', karmaCase: 'dvitiya',
+            dhatu: 'पच् (धातुः)', suf: 'तिप् (तिङ्)',
+            phala: 'विक्लित्तिः (मृदुत्वम्)', phalaEn: '(Softening of grains)',
+            vyapara: 'अधिश्रयणादिः', vyaparaEn: '(Cooking effort)',
+            activeMode: 'कर्ता', activeModeSub: 'व्यापाराश्रयः (अभिहितः)',
+            leftAttrTitle: 'कालः', leftAttrVal: 'वर्तमानः',
+            rightAttrTitle: 'सङ्ख्या', rightAttrVal: 'एकत्वम्',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (रामे व्यापारः)',
+            arrowRightAttr: 'सङ्ख्या-अन्वयः (कर्तरि एकत्वम्)',
+            arrowAbheda: 'तिप् (कर्ता) → रामे अभेद-सम्बन्धः',
+            bodhaSkt: 'ओदननिष्ठ-विक्लित्त्यनुकूलः, वर्तमानकालिकः, रामाभिन्न-एककर्तृकः अधिश्रयणादि-व्यापारः।',
+            bodhaEn: 'A present-time cooking effort (व्यापारः) residing in one Rāma (कर्ता), producing softening (फलम्) residing in the rice (ओदनम्).',
+            steps: [
+              { skt: '१. पद-विभागः — (राम + सु), (ओदन + अम्), (पच् + तिप्)।', en: 'Step 1 (Morpheme Split): Separate stems, case suffixes, root पच्, and ending तिप्.' },
+              { skt: '२. धातोः अर्थद्वयम् — पच्-धातोः फलं विक्लित्तिः (मृदुत्वम्), व्यापारः अधिश्रयण-अग्निप्रज्वालनादिः।', en: 'Step 2 (Root Meanings): पच् expresses the result (softening) and the process (placing pot, heating, stirring).' },
+              { skt: '३. तिप्-प्रत्ययार्थः — कर्तरि तिप्-प्रत्ययः कर्ता (व्यापाराश्रयः), सङ्ख्या (एकत्वम्), कालः (वर्तमानः) च द्योतयति।', en: 'Step 3 (Meaning of तिप्): तिप् activates कर्ता (Agent) along with singular number and present tense.' },
+              { skt: '४. द्वितीया-अन्वयः (फलाश्रयः) — अम्-प्रत्ययेन विक्लित्तिरूपं फलम् ओदने आश्रय-सम्बन्धेन अन्वेति।', en: 'Step 4 (Karma Arrow): द्वितीया (अम्) links the result (विक्लित्तिः) directly into ओदन.' },
+              { skt: '५. व्यापार-अभेद-सङ्ख्या-काल-अन्वयः — व्यापारः रामे आश्रितः; तिप्-कर्ता तथा सङ्ख्या कर्तरि (रामे) अन्विता; कालः व्यापारे।', en: 'Step 5 (Kartā, Number & Tense Arrows): Process, agent identity (अभेदः), and number all converge on राम; tense links to व्यापारः.' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — सर्वसम्बन्धसहितं सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Review the full syntactic graph and final meaning below.' }
+            ]
+          }
+        ],
+        karmani: [
+          {
+            id: 'tm1',
+            sentence: 'रामेण वनं गम्यते।',
+            en: '(The forest is gone to by Rāma.)',
+            badge: 'कर्मणि तिङ् — ते-प्रत्ययः कर्म आह',
+            kartaStem: 'राम', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (रामनिष्ठः)', kartaCaseNote: 'तृतीया (अनभिहितः कर्ता)', kartaCase: 'tritiya',
+            karmaStem: 'वन', karmaSuf: 'सु (प्रथमा)', karmaSub: 'प्रातिपदिकार्थः (वनम् — अभेदः)', karmaCaseNote: 'प्रथमा (अभिहितं कर्म)', karmaCase: 'prathama',
+            dhatu: 'गम् (धातुः)', suf: 'यक् + ते (तिङ्)',
+            phala: 'उत्तरदेश-संयोगः', phalaEn: '(Reaching destination)',
+            vyapara: 'चलन-क्रिया', vyaparaEn: '(Walking effort)',
+            activeMode: 'कर्म', activeModeSub: 'फलाश्रयः (अभिहितम्)',
+            leftAttrTitle: 'कालः', leftAttrVal: 'वर्तमानः',
+            rightAttrTitle: 'सङ्ख्या', rightAttrVal: 'एकत्वम्',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (तृतीया-द्वारा)',
+            arrowRightAttr: 'सङ्ख्या-अन्वयः (कर्मणि एकत्वम्!)',
+            arrowAbheda: 'ते (कर्म) → कर्मणि अभेद-सम्बन्धः',
+            bodhaSkt: 'रामनिष्ठ-चलनव्यापारजन्य-उत्तरदेशसंयोगस्य आश्रयः (वनाभिन्नम् एकं) कर्म (वर्तमानकाले)।',
+            bodhaEn: 'Notice the flip! In Karmaṇi, ते expresses कर्म (वनम्) and सङ्ख्या moves to कर्म (वनम्), while तृतीया (टा) carries the व्यापाराश्रय to राम!',
+            steps: [
+              { skt: '१. पद-विभागः — कर्मणि वाक्ये (राम + टा), (वन + सु), (गम् + यक् + ते)।', en: 'Step 1 (Morpheme Split): Notice the case shift — राम takes तृतीया (टा), वन takes प्रथमा (सु), verb takes यक् + ते.' },
+              { skt: '२. धातोः अर्थद्वयम् — गम्-धातोः अर्थद्वयं समानमेव: फलम् (उत्तरदेशसंयोगः), व्यापारः (चलनक्रिया)।', en: 'Step 2 (Root Meanings): The root गम् still has the exact same two components — फलम् and व्यापारः.' },
+              { skt: '३. ते-प्रत्ययार्थः — कर्मणि प्रयोगे ‘ते’ प्रत्ययः ‘कर्म’ (फलाश्रयः), ‘सङ्ख्या’ (एकत्वम्), ‘कालः’ (वर्तमानः) च आह।', en: 'Step 3 (Meaning of ते): Now the highlight shifts! ते expresses कर्म (Object), plus Number and Tense.' },
+              { skt: '४. प्रथमा-फलाश्रय-अन्वयः — ‘ते’-प्रत्ययोक्तं कर्म (फलाश्रयः) वनेन सह अभेद-सम्बन्धेन अन्वेति; फलम् वने तिष्ठति।', en: 'Step 4 (Karma Focus): Because कर्म is already expressed by ते, वन takes प्रथमा, and फलम् + ते(कर्म) connect directly to वन!' },
+              { skt: '५. तृतीया-व्यापार-सङ्ख्या-काल-अन्वयः — अनभिहिते कर्तरि तृतीया (टा) व्यापाराश्रयम् आह (राम); सङ्ख्या कर्मणि (वने) अन्वेति!', en: 'Step 5 (The Key Shift!): व्यापारः connects via तृतीया to राम, while सङ्ख्या (एकत्वम्) swings over to कर्म (वनम्)!' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — कर्मणि प्रयोगे सङ्ख्या-अभेदयोः कर्मणि अन्वयः स्पष्टं दृश्यते।', en: 'Step 6 (Complete Śābdabodha): Compare with Kartari — watch how the Number & Abheda arrows point to कर्म (वन) instead of कर्ता!' }
+            ]
+          },
+          {
+            id: 'tm2',
+            sentence: 'रामेण ओदनः पच्यते।',
+            en: '(The rice is cooked by Rāma.)',
+            badge: 'कर्मणि तिङ् — ते-प्रत्ययः कर्म आह',
+            kartaStem: 'राम', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (रामनिष्ठः)', kartaCaseNote: 'तृतीया (अनभिहितः कर्ता)', kartaCase: 'tritiya',
+            karmaStem: 'ओदन', karmaSuf: 'सु (प्रथमा)', karmaSub: 'प्रातिपदिकार्थः (ओदनः — अभेदः)', karmaCaseNote: 'प्रथमा (अभिहितं कर्म)', karmaCase: 'prathama',
+            dhatu: 'पच् (धातुः)', suf: 'यक् + ते (तिङ्)',
+            phala: 'विक्लित्तिः (मृदुत्वम्)', phalaEn: '(Softening of grains)',
+            vyapara: 'अधिश्रयणादिः', vyaparaEn: '(Cooking effort)',
+            activeMode: 'कर्म', activeModeSub: 'फलाश्रयः (अभिहितम्)',
+            leftAttrTitle: 'कालः', leftAttrVal: 'वर्तमानः',
+            rightAttrTitle: 'सङ्ख्या', rightAttrVal: 'एकत्वम्',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (तृतीया-द्वारा)',
+            arrowRightAttr: 'सङ्ख्या-अन्वयः (कर्मणि एकत्वम्!)',
+            arrowAbheda: 'ते (कर्म) → कर्मणि अभेद-सम्बन्धः',
+            bodhaSkt: 'रामनिष्ठ-अधिश्रयणादिव्यापारजन्य-विक्लित्तेः आश्रयः ओदनाभिन्नम् एकं कर्म (वर्तमानकाले)।',
+            bodhaEn: 'The softening (फलम्) produced by Rāma’s cooking effort resides in one rice (ओदनः), which is expressed by ते.',
+            steps: [
+              { skt: '१. पद-विभागः — (राम + टा), (ओदन + सु), (पच् + यक् + ते)।', en: 'Step 1 (Morpheme Split): राम takes तृतीया (टा), ओदन takes प्रथमा (सु), verb takes यक् + ते.' },
+              { skt: '२. धातोः अर्थद्वयम् — पच्-धातोः फलम् (विक्लित्तिः) तथा व्यापारः (अधिश्रयणादिः)।', en: 'Step 2 (Root Meanings): Root पच् splits into फलम् (softening) and व्यापारः (cooking effort).' },
+              { skt: '३. ते-प्रत्ययार्थः — कर्मणि ‘ते’ प्रत्ययः कर्म (फलाश्रयः), सङ्ख्या, कालः च आह।', en: 'Step 3 (Meaning of ते): ते selects कर्म (Object), plus Number and Tense.' },
+              { skt: '४. कर्म-अन्वयः — फलम् (विक्लित्तिः) ओदने आश्रितम्; ते-प्रत्ययोक्तं कर्म ओदनेन सह अभेद-सम्बन्धेन युज्यते।', en: 'Step 4 (Karma Arrow): Both फलम् and the कर्म slot of ते link cleanly to ओदन (प्रथमा).' },
+              { skt: '५. व्यापार-सङ्ख्या-काल-अन्वयः — तृतीया (टा) व्यापारं रामे योजयति; सङ्ख्या कर्मणि (ओदने) अन्वेति; कालः व्यापारे।', en: 'Step 5 (Kartā, Number & Tense Arrows): व्यापारः links via तृतीया to राम; सङ्ख्या links to कर्म (ओदन); कालः links to व्यापारः.' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — कर्मणि प्रयोगस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Full Karmaṇi syntactic chart completed.' }
+            ]
+          }
+        ],
+        bhave: [
+          {
+            id: 'tb1',
+            sentence: 'रामेण सुप्यते।',
+            en: '(Sleeping is done by Rāma.)',
+            badge: 'भावे तिङ् — अकर्मकधातौ ते भावम् आह',
+            kartaStem: 'राम', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (रामनिष्ठः)', kartaCaseNote: 'तृतीया (अनभिहितः कर्ता)', kartaCase: 'tritiya',
+            emptyKarmaTitle: 'अकर्मकः धातुः', emptyKarmaSub: 'अत्र कर्म नास्ति', emptyKarmaEn: '(No Karma / Object)',
+            dhatu: 'स्वप् (अकर्मकः)', suf: 'यक् + ते (तिङ्)',
+            vyapara: 'स्वाप-क्रिया (भावः)', vyaparaEn: '(Action of sleeping)',
+            activeMode: 'भावः', activeModeSub: 'क्रियामात्रम् (अभिहितः)',
+            leftAttrTitle: 'कालः', leftAttrVal: 'वर्तमानः',
+            rightAttrTitle: 'सङ्ख्या', rightAttrVal: 'नित्यम् एकत्वम्',
+            arrowLeftAttr: 'काल-अन्वयः (व्यापारे)',
+            arrowRightAttr: 'सङ्ख्या — नित्यम् एकवचनम् (भावे)',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (तृतीया-द्वारा)',
+            bodhaSkt: 'रामनिष्ठः वर्तमानकालिकः स्वाप-व्यापारः (भावः एव प्रधानः, कर्म नास्ति)।',
+            bodhaEn: 'In Bhāve Prayoga (intransitive root), there is NO Karma! ते expresses pure action (भावः), always 3rd person singular, and तृतीया links the action to राम.',
+            steps: [
+              { skt: '१. पद-विभागः — अकर्मके भावे प्रयोगे केवलं द्वे पदे: (राम + टा), (स्वप् + यक् + ते)। अत्र कर्म नास्ति!', en: 'Step 1 (Morpheme Split): Only two words (राम + टा, स्वप् + यक् + ते). Because स्वप् is intransitive, there is NO Karma!' },
+              { skt: '२. धात्वर्थः (भावः/व्यापारः) — अकर्मकधातौ फलव्यापारयोः आश्रयः एकः एव (स्वापक्रिया मात्रम्)।', en: 'Step 2 (Root Meaning): In an intransitive root, the action/state (स्वाप-व्यापारः) is unified without a separate object.' },
+              { skt: '३. ते-प्रत्ययार्थः — भावे प्रयोगे ‘ते’ प्रत्ययः ‘भावः’ (क्रियामात्रम्), नित्यम् एकवचनम्, कालः च आह।', en: 'Step 3 (Meaning of ते): ते selects भावः (pure action), fixed singular number (एकत्वम्), and present tense.' },
+              { skt: '४. भाव-अभेद-अन्वयः — ते-प्रत्ययोक्तः ‘भावः’ धात्वर्थ-व्यापारेण सह अभेदेन अन्वेति।', en: 'Step 4 (Bhāva Link): The भावः slot of ते merges directly into the verb’s action (व्यापारः).' },
+              { skt: '५. तृतीया-सङ्ख्या-काल-अन्वयः — अनभिहिते कर्तरि तृतीया (टा) व्यापारं रामे योजयति; सङ्ख्या (नित्यम् एकत्वम्) कालश्च व्यापारे।', en: 'Step 5 (Kartā, Number & Tense): तृतीया connects व्यापारः to राम; both fixed singular number and tense remain on the action itself!' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — भावे प्रयोगस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Complete Bhāve Prayoga diagram.' }
+            ]
+          },
+          {
+            id: 'tb2',
+            sentence: 'बालकेन हस्यते।',
+            en: '(Laughing is done by the boy.)',
+            badge: 'भावे तिङ् — अकर्मकधातौ ते भावम् आह',
+            kartaStem: 'बालक', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (बालकनिष्ठः)', kartaCaseNote: 'तृतीया (अनभिहितः कर्ता)', kartaCase: 'tritiya',
+            emptyKarmaTitle: 'अकर्मकः धातुः', emptyKarmaSub: 'अत्र कर्म नास्ति', emptyKarmaEn: '(No Karma / Object)',
+            dhatu: 'हस् (अकर्मकः)', suf: 'यक् + ते (तिङ्)',
+            vyapara: 'हसन-क्रिया (भावः)', vyaparaEn: '(Action of laughing)',
+            activeMode: 'भावः', activeModeSub: 'क्रियामात्रम् (अभिहितः)',
+            leftAttrTitle: 'कालः', leftAttrVal: 'वर्तमानः',
+            rightAttrTitle: 'सङ्ख्या', rightAttrVal: 'नित्यम् एकत्वम्',
+            arrowLeftAttr: 'काल-अन्वयः (व्यापारे)',
+            arrowRightAttr: 'सङ्ख्या — नित्यम् एकवचनम् (भावे)',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (तृतीया-द्वारा)',
+            bodhaSkt: 'बालकनिष्ठः वर्तमानकालिकः हसन-व्यापारः (भावः प्रधानः, कर्म नास्ति)।',
+            bodhaEn: 'Present-time laughing action (भावः) residing in the boy (via तृतीया). The verb stays permanently singular even if Kartā becomes plural (बालकैः हस्यते)!',
+            steps: [
+              { skt: '१. पद-विभागः — (बालक + टा), (हस् + यक् + ते)। हस् अकर्मकधातुः, अतः कर्म नास्ति।', en: 'Step 1 (Morpheme Split): बालक takes तृतीया (टा); हस् (laugh) is intransitive, so the Karma column is empty.' },
+              { skt: '२. धात्वर्थः — हस्-धातोः अर्थः हसनक्रिया (भावः)।', en: 'Step 2 (Root Meaning): Root हस् denotes the action/state of laughing.' },
+              { skt: '३. ते-प्रत्ययार्थः — भावे ‘ते’ प्रत्ययः भावम् (क्रियामात्रम्), नित्यम् एकत्वम्, वर्तमानकालं च आह।', en: 'Step 3 (Meaning of ते): ते activates भावः with obligatory singular number and present tense.' },
+              { skt: '४. भाव-अन्वयः — ते-प्रत्ययोक्तः भावः हसनक्रियायाम् अभेदेन अन्वेति।', en: 'Step 4 (Bhāva Link): भावः equates with the laughing action itself.' },
+              { skt: '५. तृतीया-सङ्ख्या-काल-अन्वयः — तृतीया (टा) हसनव्यापारं बालके योजयति; सङ्ख्या (एकत्वम्) कालश्च व्यापारे।', en: 'Step 5 (Kartā, Number & Tense): तृतीया links laughing to बालक; singular number and tense stay anchored to the action.' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — भावे प्रयोगस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Complete Bhāve diagram.' }
+            ]
+          }
+        ]
+      },
+
+      krt: {
+        col3Label: '③ कृदन्त-पदम् (धातुः + कृत्-प्रत्ययः + सुप्)',
+        sufBoxSub: 'कृत्-प्रत्ययः (Primary Suffix)',
+        sufMeaningHead: 'कृत्-अर्थः (त्रयः विकल्पाः)',
+        prayogaLabels: {
+          kartari: '<span class="skt">कर्तरि कृत्</span> (कर्ता अभिहितः)',
+          karmani: '<span class="skt">कर्मणि कृत्</span> (कर्म अभिहितम्)',
+          bhave:   '<span class="skt">भावे कृत्</span> (भावः अभिहितः)'
         },
-        {
-          id: 'm2',
-          sentence: 'रामेण ओदनः पच्यते।',
-          en: '(The rice is cooked by Rāma.)',
-          badge: 'कर्मणि प्रयोगः — तिङ्-प्रत्ययः कर्म आह',
-          kartaStem: 'राम', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (रामनिष्ठः)',
-          karmaStem: 'ओदन', karmaSuf: 'सु (प्रथमा)', karmaSub: 'प्रातिपदिकार्थः (ओदनः — अभेदः)',
-          dhatu: 'पच् (धातुः)', ting: 'यक् + ते (तिङ्)',
-          phala: 'विक्लित्तिः (मृदुत्वम्)', phalaEn: '(Softening of grains)',
-          vyapara: 'अधिश्रयणादिः', vyaparaEn: '(Cooking effort)',
-          activeMode: 'कर्म', activeModeSub: 'फलाश्रयः (अभिहितम्)',
-          sankhya: 'एकत्वम्', kala: 'वर्तमानः',
-          bodhaSkt: 'रामनिष्ठ-अधिश्रयणादिव्यापारजन्य-विक्लित्तेः आश्रयः ओदनाभिन्नम् एकं कर्म (वर्तमानकाले)।',
-          bodhaEn: 'The softening (फलम्) produced by Rāma’s cooking effort resides in one rice (ओदनः), which is expressed by ते.',
-          steps: [
-            { skt: '१. पद-विभागः — (राम + टा), (ओदन + सु), (पच् + यक् + ते)।', en: 'Step 1 (Morpheme Split): राम takes तृतीया (टा), ओदन takes प्रथमा (सु), verb takes यक् + ते.' },
-            { skt: '२. धातोः अर्थद्वयम् — पच्-धातोः फलम् (विक्लित्तिः) तथा व्यापारः (अधिश्रयणादिः)।', en: 'Step 2 (Root Meanings): Root पच् splits into फलम् (softening) and व्यापारः (cooking effort).' },
-            { skt: '३. ते-प्रत्ययार्थः — कर्मणि ‘ते’ प्रत्ययः कर्म (फलाश्रयः), सङ्ख्या, कालः च आह।', en: 'Step 3 (Meaning of ते): ते selects कर्म (Object), plus Number and Tense.' },
-            { skt: '४. कर्म-अन्वयः — फलम् (विक्लित्तिः) ओदने आश्रितम्; ते-प्रत्ययोक्तं कर्म ओदनेन सह अभेद-सम्बन्धेन युज्यते।', en: 'Step 4 (Karma Arrow): Both फलम् and the कर्म slot of ते link cleanly to ओदन (प्रथमा).' },
-            { skt: '५. व्यापार-सङ्ख्या-काल-अन्वयः — तृतीया (टा) व्यापारं रामे योजयति; सङ्ख्या कर्मणि (ओदने) अन्वेति; कालः व्यापारे।', en: 'Step 5 (Kartā, Number & Tense Arrows): व्यापारः links via तृतीया to राम; सङ्ख्या links to कर्म (ओदन); कालः links to व्यापारः.' },
-            { skt: '६. सम्पूर्णः शाब्दबोधः — कर्मणि प्रयोगस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Full Karmaṇi syntactic chart completed.' }
-          ]
-        }
-      ],
-      bhave: [
-        {
-          id: 'b1',
-          sentence: 'रामेण सुप्यते।',
-          en: '(Sleeping is done by Rāma.)',
-          badge: 'भावे प्रयोगः — अकर्मकधातौ तिङ् भावम् आह',
-          kartaStem: 'राम', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (रामनिष्ठः)',
-          dhatu: 'स्वप् (अकर्मकः)', ting: 'यक् + ते (तिङ्)',
-          vyapara: 'स्वाप-क्रिया (भावः)', vyaparaEn: '(Action of sleeping)',
-          activeMode: 'भावः', activeModeSub: 'क्रियामात्रम् (अभिहितः)',
-          sankhya: 'नित्यम् एकत्वम्', kala: 'वर्तमानः',
-          bodhaSkt: 'रामनिष्ठः वर्तमानकालिकः स्वाप-व्यापारः (भावः एव प्रधानः, कर्म नास्ति)।',
-          bodhaEn: 'In Bhāve Prayoga (intransitive root), there is NO Karma! ते expresses pure action (भावः), always 3rd person singular, and तृतीया links the action to राम.',
-          steps: [
-            { skt: '१. पद-विभागः — अकर्मके भावे प्रयोगे केवलं द्वे पदे: (राम + टा), (स्वप् + यक् + ते)। अत्र कर्म नास्ति!', en: 'Step 1 (Morpheme Split): Only two words (राम + टा, स्वप् + यक् + ते). Because स्वप् is intransitive, there is NO Karma!' },
-            { skt: '२. धात्वर्थः (भावः/व्यापारः) — अकर्मकधातौ फलव्यापारयोः आश्रयः एकः एव (स्वापक्रिया मात्रम्)।', en: 'Step 2 (Root Meaning): In an intransitive root, the action/state (स्वाप-व्यापारः) is unified without a separate object.' },
-            { skt: '३. ते-प्रत्ययार्थः — भावे प्रयोगे ‘ते’ प्रत्ययः ‘भावः’ (क्रियामात्रम्), नित्यम् एकवचनम्, कालः च आह।', en: 'Step 3 (Meaning of ते): ते selects भावः (pure action), fixed singular number (एकत्वम्), and present tense.' },
-            { skt: '४. भाव-अभेद-अन्वयः — ते-प्रत्ययोक्तः ‘भावः’ धात्वर्थ-व्यापारेण सह अभेदेन अन्वेति।', en: 'Step 4 (Bhāva Link): The भावः slot of ते merges directly into the verb’s action (व्यापारः).' },
-            { skt: '५. तृतीया-सङ्ख्या-काल-अन्वयः — अनभिहिते कर्तरि तृतीया (टा) व्यापारं रामे योजयति; सङ्ख्या (नित्यम् एकत्वम्) कालश्च व्यापारे।', en: 'Step 5 (Kartā, Number & Tense): तृतीया connects व्यापारः to राम; both fixed singular number and tense remain on the action itself!' },
-            { skt: '६. सम्पूर्णः शाब्दबोधः — भावे प्रयोगस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Complete Bhāve Prayoga diagram.' }
-          ]
-        },
-        {
-          id: 'b2',
-          sentence: 'बालकेन हस्यते।',
-          en: '(Laughing is done by the boy.)',
-          badge: 'भावे प्रयोगः — अकर्मकधातौ तिङ् भावम् आह',
-          kartaStem: 'बालक', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (बालकनिष्ठः)',
-          dhatu: 'हस् (अकर्मकः)', ting: 'यक् + ते (तिङ्)',
-          vyapara: 'हसन-क्रिया (भावः)', vyaparaEn: '(Action of laughing)',
-          activeMode: 'भावः', activeModeSub: 'क्रियामात्रम् (अभिहितः)',
-          sankhya: 'नित्यम् एकत्वम्', kala: 'वर्तमानः',
-          bodhaSkt: 'बालकनिष्ठः वर्तमानकालिकः हसन-व्यापारः (भावः प्रधानः, कर्म नास्ति)।',
-          bodhaEn: 'Present-time laughing action (भावः) residing in the boy (via तृतीया). The verb stays permanently singular even if Kartā becomes plural (बालकैः हस्यते)!',
-          steps: [
-            { skt: '१. पद-विभागः — (बालक + टा), (हस् + यक् + ते)। हस् अकर्मकधातुः, अतः कर्म नास्ति।', en: 'Step 1 (Morpheme Split): बालक takes तृतीया (टा); हस् (laugh) is intransitive, so the Karma column is empty.' },
-            { skt: '२. धात्वर्थः — हस्-धातोः अर्थः हसनक्रिया (भावः)।', en: 'Step 2 (Root Meaning): Root हस् denotes the action/state of laughing.' },
-            { skt: '३. ते-प्रत्ययार्थः — भावे ‘ते’ प्रत्ययः भावम् (क्रियामात्रम्), नित्यम् एकत्वम्, वर्तमानकालं च आह।', en: 'Step 3 (Meaning of ते): ते activates भावः with obligatory singular number and present tense.' },
-            { skt: '४. भाव-अन्वयः — ते-प्रत्ययोक्तः भावः हसनक्रियायाम् अभेदेन अन्वेति।', en: 'Step 4 (Bhāva Link): भावः equates with the laughing action itself.' },
-            { skt: '५. तृतीया-सङ्ख्या-काल-अन्वयः — तृतीया (टा) हसनव्यापारं बालके योजयति; सङ्ख्या (एकत्वम्) कालश्च व्यापारे।', en: 'Step 5 (Kartā, Number & Tense): तृतीया links laughing to बालक; singular number and tense stay anchored to the action.' },
-            { skt: '६. सम्पूर्णः शाब्दबोधः — भावे प्रयोगस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Complete Bhāve diagram.' }
-          ]
-        }
-      ]
+        hint: 'Viewing कृत्-अभिधानम् (क्तवतु / ण्वुल् / क्त / अनीयर् / ल्युट्)',
+        kartari: [
+          {
+            id: 'kk1',
+            sentence: 'रामः ग्रन्थं पठितवान्।',
+            en: '(Rāma read the book.)',
+            badge: 'कर्तरि कृत् — क्तवतु-प्रत्ययः कर्तारम् आह',
+            kartaStem: 'राम', kartaSuf: 'सु (प्रथमा)', kartaSub: 'प्रातिपदिकार्थः (रामः)', kartaCaseNote: 'प्रथमा (अभिहितः कर्ता)', kartaCase: 'prathama',
+            karmaStem: 'ग्रन्थ', karmaSuf: 'अम् (द्वितीया)', karmaSub: 'अम् = फलाश्रयः (ग्रन्थनिष्ठम्)', karmaCaseNote: 'द्वितीया = फलाश्रयः (अनभिहितं कर्म)', karmaCase: 'dvitiya',
+            dhatu: 'पठ् (धातुः)', suf: 'क्तवतु + सु',
+            phala: 'अर्थबोधः / पाठः', phalaEn: '(Reading / Comprehension)',
+            vyapara: 'पठन-क्रिया', vyaparaEn: '(Act of reading)',
+            activeMode: 'कर्ता', activeModeSub: 'व्यापाराश्रयः (अभिहितः)',
+            leftAttrTitle: 'कालः', leftAttrVal: 'भूतकालः (निष्ठा)',
+            rightAttrTitle: 'लिङ्ग-वचनम्', rightAttrVal: 'पुं. एकवचनम्',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (रामे व्यापारः)',
+            arrowRightAttr: 'लिङ्ग-वचन-अन्वयः (कर्तरि पुं. एक.)',
+            arrowAbheda: 'क्तवतु (कर्ता) → रामे अभेद-सम्बन्धः',
+            bodhaSkt: 'ग्रन्थनिष्ठ-फलानुकूल-भूतकालिक-पठनव्यापाराश्रयः रामाभिन्नः एकः कर्ता।',
+            bodhaEn: 'Just like तिप्, the suffix क्तवतु expresses Kartā (Abhihita → रामः Prathamā) and past tense; its gender & number (पुं. एक.) agree with रामः, while unexpressed Karma takes Dvitīyā (ग्रन्थम्)!',
+            steps: [
+              { skt: '१. पद-विभागः — (राम + सु), (ग्रन्थ + अम्), (पठ् + क्तवतु + सु)। अत्र ‘पठितवान्’ कृदन्त-पदम्!', en: 'Step 1 (Morpheme Split): Break the sentence into stems, case endings, root पठ्, and the Kṛt suffix क्तवतु (+ सु).' },
+              { skt: '२. धातोः अर्थद्वयम् — पठ्-धातोः फलम् (अर्थबोधः/पाठः) तथा व्यापारः (पठनक्रिया)। व्यापारः फलानुकूलः।', en: 'Step 2 (Two Meanings of Root): Just like in tiṅantas, the root पठ् gives both Result (फलम्) and Activity (व्यापारः).' },
+              { skt: '३. क्तवतु-प्रत्ययार्थः — कर्तरि कृत्-प्रत्ययः ‘क्तवतु’ कर्तारं (व्यापाराश्रयं), भूतकालं (निष्ठा), सुप्-द्वारा लिङ्ग-वचनं च आह।', en: 'Step 3 (Meaning of क्तवतु): Out of कर्ता/कर्म/भावः, क्तवतु selects कर्ता (Agent) in past tense, plus Gender & Number (since Kṛdantas are declinable!).' },
+              { skt: '४. द्वितीया-अन्वयः (अनभिहितं कर्म) — क्तवतु कर्तारम् उक्तवान्, न कर्म। अतः अनभिहिते कर्मणि द्वितीया (अम्) फलाश्रयम् आह (ग्रन्थम्)।', en: 'Step 4 (Karma Arrow): Because Karma is NOT expressed by क्तवतु, it takes Dvitīyā (ग्रन्थम्) as the locus of फलम्.' },
+              { skt: '५. व्यापार-अभेद-लिङ्गवचन-काल-अन्वयः — क्तवतु-कर्ता रामे अभेदेन अन्वेति; व्यापारः रामे आश्रितः; लिङ्ग-वचनं कर्तरि (रामे); भूतकालश्च व्यापारे!', en: 'Step 5 (Kartā, Gender-Number & Tense): क्तवतु’s Kartā equates with राम (अभेदः), so राम takes Prathamā and पठितवान् matches राम in gender & number!' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — क्तवतु-प्रत्ययेन कर्तृ-अभिधानस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Compare with तिप् — Kṛt expresses Kartā the exact same way, giving Prathamā to रामः!' }
+            ]
+          },
+          {
+            id: 'kk2',
+            sentence: 'रामः ग्रन्थस्य पाठकः।',
+            en: '(Rāma is the reader of the book.)',
+            badge: 'कर्तरि कृत् — ण्वुल्-प्रत्ययः कर्तारम् आह (कर्मणि षष्ठी)',
+            kartaStem: 'राम', kartaSuf: 'सु (प्रथमा)', kartaSub: 'प्रातिपदिकार्थः (रामः)', kartaCaseNote: 'प्रथमा (अभिहितः कर्ता)', kartaCase: 'prathama',
+            karmaStem: 'ग्रन्थ', karmaSuf: 'ङस् (षष्ठी)', karmaSub: 'ङस् = फलाश्रयः (ग्रन्थनिष्ठम्)', karmaCaseNote: 'कृद्योगे षष्ठी = कर्म (2.3.65)', karmaCase: 'shashthi',
+            dhatu: 'पठ् (धातुः)', suf: 'ण्वुल् + सु',
+            phala: 'अर्थबोधः / पाठः', phalaEn: '(Reading / Recitation)',
+            vyapara: 'पठन-क्रिया', vyaparaEn: '(Act of reading)',
+            activeMode: 'कर्ता', activeModeSub: 'व्यापाराश्रयः (अभिहितः)',
+            leftAttrTitle: 'कालः', leftAttrVal: 'सामान्यः',
+            rightAttrTitle: 'लिङ्ग-वचनम्', rightAttrVal: 'पुं. एकवचनम्',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (रामे व्यापारः)',
+            arrowRightAttr: 'लिङ्ग-वचन-अन्वयः (कर्तरि पुं. एक.)',
+            arrowAbheda: 'ण्वुल् (कर्ता) → रामे अभेद-सम्बन्धः',
+            bodhaSkt: 'ग्रन्थनिष्ठ-फलानुकूल-पठनव्यापाराश्रयः रामाभिन्नः एकः कर्ता (पाठकः)।',
+            bodhaEn: 'The agentive suffix ण्वुल् (-अक) expresses Kartā (रामः → Prathamā), while the unexpressed Karma takes Ṣaṣṭhī (ग्रन्थस्य) by कर्तृकर्मणोः कृति (2.3.65)!',
+            steps: [
+              { skt: '१. पद-विभागः — (राम + सु), (ग्रन्थ + ङस्), (पठ् + ण्वुल् + सु)। अत्र ‘पाठकः’ (पठ् + ण्वुल्) कर्त्रर्थकः कृदन्तः।', en: 'Step 1 (Morpheme Split): Notice the Karma takes Ṣaṣṭhī (ग्रन्थ + ङस्) with agentive ण्वुल् (पाठकः)!' },
+              { skt: '२. धातोः अर्थद्वयम् — पठ्-धातोः फलम् (अर्थबोधः/पाठः) तथा व्यापारः (पठनक्रिया)।', en: 'Step 2 (Root Meanings): Root पठ् supplies both Result (फलम्) and Activity (व्यापारः).' },
+              { skt: '३. ण्वुल्-प्रत्ययार्थः — ण्वुल्-प्रत्ययः (ण्वुल्तृचौ ३.१.१३३) कर्तारम् (व्यापाराश्रयम्) आह; सुप्-द्वारा पुं. एकवचनम्।', en: 'Step 3 (Meaning of ण्वुल्): ण्वुल् denotes the Agent (कर्ता) in general time, taking masculine singular to match the doer.' },
+              { skt: '४. षष्ठी-अन्वयः (कर्तृकर्मणोः कृति २.३.६५) — कृदन्तयोगे अनभिहिते कर्मणि षष्ठी (ङस्) फलाश्रयम् आह → ग्रन्थस्य!', en: 'Step 4 (Karma Arrow — Ṣaṣṭhī!): Because Karma is unexpressed with ण्वुल्, 2.3.65 assigns Ṣaṣṭhī (ग्रन्थस्य) as the locus of फलम्!' },
+              { skt: '५. व्यापार-अभेद-लिङ्गवचन-अन्वयः — ण्वुल्-कर्ता रामे अभेदेन अन्वेति; व्यापारः लिङ्ग-वचनं च कर्तरि (रामे) अन्वितानि।', en: 'Step 5 (Kartā Arrows): Kartā is Abhihita by ण्वुल् → राम takes Prathamā, with Abheda, Vyāpāra, and Gender-Number pointing to राम!' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — ण्वुल्-प्रत्ययेन कर्तृ-अभिधानं तथा कर्मणि कृद्योगे षष्ठी स्पष्टं दृश्यते।', en: 'Step 6 (Complete Śābdabodha): Notice how this explains Section 4C examples like “उपाध्यायः श्लोकस्य पाठकः” and “भगवान् जगतः कर्ता”!' }
+            ]
+          }
+        ],
+        karmani: [
+          {
+            id: 'km1',
+            sentence: 'रामेण ग्रन्थः पठितः।',
+            en: '(The book was read by Rāma.)',
+            badge: 'कर्मणि कृत् — क्त-प्रत्ययः कर्म आह (कर्तरि तृतीया)',
+            kartaStem: 'राम', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (रामनिष्ठः)', kartaCaseNote: 'तृतीया (अनभिहितः कर्ता)', kartaCase: 'tritiya',
+            karmaStem: 'ग्रन्थ', karmaSuf: 'सु (प्रथमा)', karmaSub: 'प्रातिपदिकार्थः (ग्रन्थः — अभेदः)', karmaCaseNote: 'प्रथमा (अभिहितं कर्म)', karmaCase: 'prathama',
+            dhatu: 'पठ् (धातुः)', suf: 'क्त + सु',
+            phala: 'अर्थबोधः / पाठः', phalaEn: '(Being read / Comprehended)',
+            vyapara: 'पठन-क्रिया', vyaparaEn: '(Reading effort)',
+            activeMode: 'कर्म', activeModeSub: 'फलाश्रयः (अभिहितम्)',
+            leftAttrTitle: 'कालः', leftAttrVal: 'भूतकालः (निष्ठा)',
+            rightAttrTitle: 'लिङ्ग-वचनम्', rightAttrVal: 'पुं. एकवचनम्',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (तृतीया-द्वारा)',
+            arrowRightAttr: 'लिङ्ग-वचन-अन्वयः (कर्मणि पुं. एक.!)',
+            arrowAbheda: 'क्त (कर्म) → ग्रन्थे अभेद-सम्बन्धः',
+            bodhaSkt: 'रामनिष्ठ-भूतकालिक-पठनव्यापारजन्य-फलस्य आश्रयः ग्रन्थाभिन्नम् एकं कर्म।',
+            bodhaEn: 'Watch the flip! With क्त, Karma is Abhihita → ग्रन्थः takes Prathamā and पठितः matches ग्रन्थः in gender & number, while Anabhihita Kartā takes Tṛtīyā (रामेण)!',
+            steps: [
+              { skt: '१. पद-विभागः — कर्मणि कृदन्ते (राम + टा), (ग्रन्थ + सु), (पठ् + क्त + सु)।', en: 'Step 1 (Morpheme Split): Notice the case flip — राम takes Tṛtīyā (टा), ग्रन्थ takes Prathamā (सु), and root पठ् takes क्त!' },
+              { skt: '२. धातोः अर्थद्वयम् — पठ्-धातोः फलम् (अर्थबोधः/पाठः) तथा व्यापारः (पठनक्रिया)।', en: 'Step 2 (Root Meanings): Root पठ् still splits into Result (फलम्) and Activity (व्यापारः).' },
+              { skt: '३. क्त-प्रत्ययार्थः — सकर्मकधातौ ‘क्त’ प्रत्ययः कर्म (फलाश्रयः), भूतकालः, लिङ्ग-वचनं च आह।', en: 'Step 3 (Meaning of क्त): With a transitive root, क्त expresses Karma (Object) in past tense, plus Gender & Number.' },
+              { skt: '४. प्रथमा-फलाश्रय-अभेद-अन्वयः — क्त-प्रत्ययेन कर्म अभिहितम् → अतः ग्रन्थः प्रथमायां तिष्ठति; फलम् अभेदश्च ग्रन्थे अन्वितौ!', en: 'Step 4 (Karma Focus): Because Karma is expressed by क्त, ग्रन्थ takes Prathamā, and both फलम् and क्त(कर्म) connect to ग्रन्थ!' },
+              { skt: '५. तृतीया-व्यापार-लिङ्गवचन-काल-अन्वयः — अनभिहिते कर्तरि तृतीया (टा) व्यापारं रामे योजयति; लिङ्ग-वचनं कर्मणि (ग्रन्थे) अन्वेति!', en: 'Step 5 (The Key Shift!): व्यापारः links via Tṛtīyā to राम, while Gender & Number swing over to Karma (ग्रन्थः → पठितः; कथा → पठिता; पुस्तकम् → पठितम्)!' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — क्त-प्रत्ययेन कर्म-अभिधानस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Compare “रामः ग्रन्थं पठितवान्” (क्तवतु) with “रामेण ग्रन्थः पठितः” (क्त)!' }
+            ]
+          },
+          {
+            id: 'km2',
+            sentence: 'रामेण ग्रन्थः पठनीयः।',
+            en: '(The book ought to be read by Rāma — or रामस्य.)',
+            badge: 'कर्मणि कृत्यः — अनीयर् कर्म आह (कर्तरि तृतीया / षष्ठी)',
+            kartaStem: 'राम', kartaSuf: 'टा / ङस्', kartaSub: 'तृतीया / षष्ठी = व्यापाराश्रयः', kartaCaseNote: 'अनभिहितः कर्ता (2.3.71 वा)', kartaCase: 'tritiya',
+            karmaStem: 'ग्रन्थ', karmaSuf: 'सु (प्रथमा)', karmaSub: 'प्रातिपदिकार्थः (ग्रन्थः — अभेदः)', karmaCaseNote: 'प्रथमा (अभिहितं कर्म)', karmaCase: 'prathama',
+            dhatu: 'पठ् (धातुः)', suf: 'अनीयर् + सु',
+            phala: 'अर्थबोधः / पाठः', phalaEn: '(Being read / Studied)',
+            vyapara: 'पठन-क्रिया', vyaparaEn: '(Reading effort)',
+            activeMode: 'कर्म', activeModeSub: 'फलाश्रयः (अभिहितम्)',
+            leftAttrTitle: 'अर्थः', leftAttrVal: 'विधिः / योग्यता',
+            rightAttrTitle: 'लिङ्ग-वचनम्', rightAttrVal: 'पुं. एकवचनम्',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (तृतीया / षष्ठी)',
+            arrowRightAttr: 'लिङ्ग-वचन-अन्वयः (कर्मणि पुं. एक.!)',
+            arrowAbheda: 'अनीयर् (कर्म) → ग्रन्थे अभेद-सम्बन्धः',
+            bodhaSkt: 'रामनिष्ठ-पठनव्यापारजन्य-फलस्य योग्यः आश्रयः ग्रन्थाभिन्नम् एकं कर्म।',
+            bodhaEn: 'With Kṛtya suffixes (तव्यत् / अनीयर् / यत्), Karma is Abhihita (ग्रन्थः → Prathamā), while Anabhihita Kartā optionally takes Tṛtīyā (रामेण) or Ṣaṣṭhī (रामस्य) by 2.3.71!',
+            steps: [
+              { skt: '१. पद-विभागः — (राम + टा/ङस्), (ग्रन्थ + सु), (पठ् + अनीयर् + सु)। अत्र ‘पठनीयः’ कृत्यप्रत्ययान्तः।', en: 'Step 1 (Morpheme Split): With Kṛtya (अनीयर्), Karma takes Prathamā (ग्रन्थः), and Kartā can take Tṛtīyā (रामेण) or Ṣaṣṭhī (रामस्य)!' },
+              { skt: '२. धातोः अर्थद्वयम् — पठ्-धातोः फलम् (अर्थबोधः/पाठः) तथा व्यापारः (पठनक्रिया)।', en: 'Step 2 (Root Meanings): Root पठ् gives both Result (फलम्) and Activity (व्यापारः).' },
+              { skt: '३. अनीयर्-प्रत्ययार्थः — कृत्यप्रत्ययः ‘अनीयर्’ कर्म (फलाश्रयः), योग्यता/विधिः (ought to be), लिङ्ग-वचनं च आह।', en: 'Step 3 (Meaning of अनीयर्): अनीयर् expresses Karma (Object), obligation/fitness (“ought to be”), and Gender-Number.' },
+              { skt: '४. प्रथमा-फलाश्रय-अभेद-अन्वयः — कर्म अभिहितम् → ग्रन्थः प्रथमायां; फलम् अभेदश्च ग्रन्थे अन्वितौ।', en: 'Step 4 (Karma Focus): Because Karma is expressed by अनीयर्, ग्रन्थः takes Prathamā and receives both फलम् and Abheda.' },
+              { skt: '५. कर्तृ-लिङ्गवचन-विध्यन्वयः — कृत्यानां कर्तरि वा (2.3.71) इति तृतीया वा षष्ठी व्यापारं रामे योजयति; लिङ्ग-वचनं कर्मणि (ग्रन्थे)!', en: 'Step 5 (Optional Kartā Case!): Either Tṛtīyā (रामेण) or Ṣaṣṭhī (रामस्य) links व्यापारः to राम; Gender & Number agree with ग्रन्थः!' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — कृत्यप्रत्यये कर्म-अभिधानस्य सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Directly visualizes Section 4C examples like “लोकहितं मया / मम करणीयम्”!' }
+            ]
+          }
+        ],
+        bhave: [
+          {
+            id: 'kb1',
+            sentence: 'रामस्य पठनम्।',
+            en: '(Rāma’s reading / The reading by Rāma.)',
+            badge: 'भावे कृत् — ल्युट् भावम् आह (कर्तरि षष्ठी 2.3.65)',
+            kartaStem: 'राम', kartaSuf: 'ङस् (षष्ठी)', kartaSub: 'ङस् = व्यापाराश्रयः (रामनिष्ठः)', kartaCaseNote: 'कृद्योगे षष्ठी (अनभिहितः कर्ता)', kartaCase: 'shashthi',
+            emptyKarmaTitle: 'भावप्रधानः कृत्', emptyKarmaSub: 'अत्र कर्म अनुक्तम्', emptyKarmaEn: '(Focus is purely on Action / Bhāva)',
+            dhatu: 'पठ् (धातुः)', suf: 'ल्युट् + सु',
+            vyapara: 'पठन-क्रिया (भावः)', vyaparaEn: '(Action of reading)',
+            activeMode: 'भावः', activeModeSub: 'क्रियामात्रम् (अभिहितः)',
+            leftAttrTitle: 'कालः', leftAttrVal: 'सामान्यः',
+            rightAttrTitle: 'लिङ्ग-वचनम्', rightAttrVal: 'नित्यं नपुं. एक.',
+            arrowLeftAttr: 'काल-अन्वयः (व्यापारे)',
+            arrowRightAttr: 'नित्यं नपुंसकम् एकवचनम् (भावे)',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (कृद्योगे षष्ठी 2.3.65)',
+            bodhaSkt: 'रामनिष्ठः (रामकर्तृकः) पठन-व्यापारः (भावः एव प्रधानः)।',
+            bodhaEn: 'In “रामस्य पठनम्”, ल्युट् expresses pure action (भावः), always neuter singular. Because Kartā is Anabhihita with a Bhāva Kṛdanta, it takes Ṣaṣṭhī (रामस्य) by 2.3.65!',
+            steps: [
+              { skt: '१. पद-विभागः — (राम + ङस्), (पठ् + ल्युट् + सु)। अत्र ल्युट्-प्रत्ययः भावे विहितः।', en: 'Step 1 (Morpheme Split): Only two words: राम + ङस् (Ṣaṣṭhī) and पठ् + ल्युट् + सु (पठनम्).' },
+              { skt: '२. धात्वर्थः (भावः/व्यापारः) — अत्र पठनक्रियामात्रं (भावः) मुख्यं विवक्षितम्।', en: 'Step 2 (Root Meaning): The root पठ् denotes the pure activity of reading (भावः).' },
+              { skt: '३. ल्युट्-प्रत्ययार्थः — ल्युट्-प्रत्ययः ‘भावः’ (क्रियामात्रम्) आह, न तु कर्तारम्; सुप्-द्वारा नित्यं नपुंसकम् एकवचनम्।', en: 'Step 3 (Meaning of ल्युट्): ल्युट् selects भावः (pure action), leaving Kartā unexpressed, and stays neuter singular!' },
+              { skt: '४. भाव-अभेद-अन्वयः — ल्युट्-प्रत्ययोक्तः ‘भावः’ पठनव्यापारेण सह अभेदेन अन्वेति।', en: 'Step 4 (Bhāva Link): The भावः slot of ल्युट् merges directly into the action of reading (पठन-क्रिया).' },
+              { skt: '५. षष्ठी-व्यापार-लिङ्गवचन-अन्वयः — कर्तृकर्मणोः कृति (2.3.65) इति अनभिहिते कर्तरि षष्ठी (ङस्) व्यापारं रामे योजयति!', en: 'Step 5 (Why Ṣaṣṭhī?): Because Kartā is unexpressed with a Bhāva Kṛdanta, Ṣaṣṭhī (रामस्य) connects the action to राम!' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — ल्युट्-प्रत्ययेन भावाभिधानस्य तथा कर्तरि षष्ठ्याः सम्पूर्णं चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Visualizes “बालकस्य पठनम्”, “भक्तस्य नमनम्”, and “कृष्णस्य कृतिः”!' }
+            ]
+          },
+          {
+            id: 'kb2',
+            sentence: 'रामेण सुप्तम्।',
+            en: '(Sleeping was done by Rāma.)',
+            badge: 'भावे कृत् — अकर्मके क्त भावम् आह (कर्तरि तृतीया)',
+            kartaStem: 'राम', kartaSuf: 'टा (तृतीया)', kartaSub: 'टा = व्यापाराश्रयः (रामनिष्ठः)', kartaCaseNote: 'तृतीया (अनभिहितः कर्ता)', kartaCase: 'tritiya',
+            emptyKarmaTitle: 'अकर्मकः धातुः', emptyKarmaSub: 'अत्र कर्म नास्ति', emptyKarmaEn: '(No Karma / Object)',
+            dhatu: 'स्वप् (अकर्मकः)', suf: 'क्त + सु',
+            vyapara: 'स्वाप-क्रिया (भावः)', vyaparaEn: '(Action of sleeping)',
+            activeMode: 'भावः', activeModeSub: 'क्रियामात्रम् (अभिहितः)',
+            leftAttrTitle: 'कालः', leftAttrVal: 'भूतकालः (निष्ठा)',
+            rightAttrTitle: 'लिङ्ग-वचनम्', rightAttrVal: 'नित्यं नपुं. एक.',
+            arrowLeftAttr: 'भूतकाल-अन्वयः (व्यापारे)',
+            arrowRightAttr: 'नित्यं नपुंसकम् एकवचनम् (भावे)',
+            arrowVyapara: 'व्यापाराश्रय-सम्बन्धः (तृतीया-द्वारा)',
+            bodhaSkt: 'रामनिष्ठः भूतकालिकः स्वाप-व्यापारः (भावः एव प्रधानः, कर्म नास्ति)।',
+            bodhaEn: 'Exact past-tense Kṛt counterpart to “रामेण सुप्यते”! With an intransitive root, क्त expresses Bhāva (always neuter singular: सुप्तम्), and Kartā takes Tṛtīyā (रामेण).',
+            steps: [
+              { skt: '१. पद-विभागः — अकर्मकधातौ (राम + टा), (स्वप् + क्त + सु)। अत्र कर्म नास्ति!', en: 'Step 1 (Morpheme Split): राम takes Tṛtīyā (टा); because स्वप् is intransitive, there is NO Karma!' },
+              { skt: '२. धात्वर्थः — स्वप्-धातोः अर्थः स्वापक्रिया (भावः)।', en: 'Step 2 (Root Meaning): Intransitive root स्वप् denotes the action/state of sleeping.' },
+              { skt: '३. क्त-प्रत्ययार्थः — अकर्मके ‘क्त’ प्रत्ययः भावम् (क्रियामात्रम्), भूतकालं, नित्यं नपुंसकम् एकवचनं च आह।', en: 'Step 3 (Meaning of क्त in Bhāve): क्त selects भावः, past tense, and obligatory neuter singular (सुप्तम्)!' },
+              { skt: '४. भाव-अन्वयः — क्त-प्रत्ययोक्तः भावः स्वापक्रियायाम् अभेदेन अन्वेति।', en: 'Step 4 (Bhāva Link): भावः equates directly with the sleeping action.' },
+              { skt: '५. तृतीया-काल-लिङ्गवचन-अन्वयः — निष्ठा-योगे षष्ठीनिषेधात् तृतीया (टा) व्यापारं रामे योजयति; भूतकालः नपुं. एकवचनं च व्यापारे।', en: 'Step 5 (Tṛtīyā with क्त): Unlike ल्युट्, past participle क्त does not allow Ṣaṣṭhī (न लोकाव्ययनिष्ठा... 2.3.69) — so Kartā takes Tṛtīyā (रामेण)!' },
+              { skt: '६. सम्पूर्णः शाब्दबोधः — अकर्मक-क्त-प्रत्ययस्य भावे प्रयोग-चित्रम्।', en: 'Step 6 (Complete Śābdabodha): Compare “रामेण सुप्तम्” (क्त → तृतीया) vs “रामस्य पठनम्” (ल्युट् → षष्ठी)!' }
+            ]
+          }
+        ]
+      }
     };
 
-    let currentPrayoga = 'kartari';
+    let currentMode = 'ting';       // 'ting' or 'krt'
+    let currentPrayoga = 'kartari'; // 'kartari', 'karmani', 'bhave'
     let currentIdx = 0;
     let currentStep = 6;
 
-    function selectPrayoga(prayoga, btn) {
+    function selectMode(mode, skipSection2Sync = false) {
+      currentMode = mode;
+      currentIdx = 0;
+      document.getElementById('mode-btn-ting').classList.toggle('active', mode === 'ting');
+      document.getElementById('mode-btn-krt').classList.toggle('active', mode === 'krt');
+      document.getElementById('mode-hint').textContent = DATA[mode].hint;
+
+      // Keep Section 2 tabs in sync when user clicks Section 3 mode toggle
+      if (!skipSection2Sync) {
+        switchTab('ana', mode, document.getElementById(`ana-tab-${mode}`), true);
+      }
+
+      renderPrayogaButtons();
+      renderExampleButtons();
+      renderChart(6, false);
+    }
+
+    function renderPrayogaButtons() {
+      const box = document.getElementById('prayoga-buttons');
+      const labels = DATA[currentMode].prayogaLabels;
+      const keys = ['kartari', 'karmani', 'bhave'];
+      box.innerHTML = '<span class="group-label">प्रयोगः:</span>' + keys.map(k => `
+        <button class="p-tab ${k === currentPrayoga ? 'active' : ''}" onclick="selectPrayoga('${k}')">${labels[k]}</button>
+      `).join('');
+    }
+
+    function selectPrayoga(prayoga) {
       currentPrayoga = prayoga;
       currentIdx = 0;
-      document.querySelectorAll('.p-tab').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      renderPrayogaButtons();
       renderExampleButtons();
-      renderChart(6);
+      renderChart(6, false);
     }
 
     function renderExampleButtons() {
       const box = document.getElementById('example-buttons');
-      const list = DATA[currentPrayoga];
+      const list = DATA[currentMode][currentPrayoga];
       box.innerHTML = '<span class="group-label">उदाहरणम्:</span>' + list.map((item, idx) => `
         <button class="ex-tab skt ${idx === currentIdx ? 'active' : ''}" onclick="selectExample(${idx})">${item.sentence}</button>
       `).join('');
@@ -1649,7 +2007,7 @@
     function selectExample(idx) {
       currentIdx = idx;
       renderExampleButtons();
-      renderChart(currentStep);
+      renderChart(currentStep, false);
     }
 
     function startPPT() {
@@ -1685,14 +2043,15 @@
           <path d="${d}" fill="none" stroke="#fffdf9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
           <path class="arrow-line${draw}" d="${d}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#${markerId})" />
           <rect x="${lx - lw/2}" y="${ly - 13}" width="${lw}" height="24" rx="12" fill="#ffffff" stroke="${color}" stroke-width="1.5" />
-          <text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13.5" font-weight="700" fill="${color}">${label}</text>
+          <text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13.2" font-weight="700" fill="${color}">${label}</text>
         </g>
       `;
     }
 
     function renderChart(step, animateNow = false) {
       currentStep = step;
-      const item = DATA[currentPrayoga][currentIdx];
+      const modeCfg = DATA[currentMode];
+      const item = modeCfg[currentPrayoga][currentIdx];
 
       document.getElementById('sent-skt').textContent = item.sentence;
       document.getElementById('sent-en').textContent = item.en;
@@ -1724,10 +2083,23 @@
       const isKarmani = currentPrayoga === 'karmani';
       const isBhave   = currentPrayoga === 'bhave';
 
-      const C_KARTR   = isKartari ? '#1565c0' : '#c65102';
-      const C_KARTR_B = isKartari ? '#e3f2fd' : '#fff0e5';
-      const C_KARMA   = '#2e7d32';
-      const C_KARMA_B = '#e8f5e9';
+      // Case-aligned colors matching the Sticky Legend
+      const caseColors = {
+        prathama: { fg: '#1565c0', bg: '#e3f2fd', sub: '#2c4e78' },
+        tritiya:  { fg: '#c65102', bg: '#fff0e5', sub: '#7a3508' },
+        shashthi: { fg: '#6a1b9a', bg: '#f3e5f5', sub: '#582c6e' },
+        dvitiya:  { fg: '#2e7d32', bg: '#e8f5e9', sub: '#2e5932' }
+      };
+
+      const kCol = caseColors[item.kartaCase || (isKartari ? 'prathama' : 'tritiya')];
+      const mCol = (item.karmaCase === 'shashthi')
+        ? { fg: '#6a1b9a', bg: '#f3e5f5', sub: '#582c6e' }
+        : { fg: '#2e7d32', bg: '#e8f5e9', sub: '#2e5932' };
+
+      const C_KARTR   = kCol.fg;
+      const C_KARTR_B = kCol.bg;
+      const C_KARMA   = mCol.fg;
+      const C_KARMA_B = mCol.bg;
       const C_DHATU   = '#800000';
       const C_DHATU_B = '#fceaea';
       const C_TING    = '#6a1b9a';
@@ -1737,10 +2109,10 @@
 
       const defs = `
         <defs>
-          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <marker id="arr-karta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="${C_KARTR}" />
           </marker>
-          <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <marker id="arr-karma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="${C_KARMA}" />
           </marker>
           <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -1761,288 +2133,16 @@
       const colLabels = `
         <text x="140" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c6c62">① कर्तृ-पदम् (Agent)</text>
         <text x="415" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c6c62">② कर्म-पदम् (Object)</text>
-        <text x="850" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c6c62">③ क्रिया-पदम् (धातुः + तिङ्-प्रत्ययः)</text>
+        <text x="850" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c6c62">${modeCfg.col3Label}</text>
       `;
+
+      const kSufParts = item.kartaSuf.split(' ');
+      const kSufMain = kSufParts[0];
+      const kSufRest = kSufParts.slice(1).join(' ');
 
       let col2Top = '';
       if (!isBhave) {
-        col2Top = `
-          <rect class="box-main" x="300" y="26" width="230" height="68" rx="12" fill="${C_KARMA_B}" stroke="${C_KARMA}" stroke-width="2.2" />
-          <text x="362" y="57" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="21" font-weight="700" fill="${C_KARMA}">${item.karmaStem}</text>
-          <text x="415" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="#5c4d45">+</text>
-          <text x="472" y="55" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARMA}">${item.karmaSuf.split(' ')[0]}</text>
-          <text x="472" y="75" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" fill="#2e5932">${item.karmaSuf.split(' ')[1] || ''}</text>
-          <text x="362" y="78" text-anchor="middle" font-size="11" fill="#5c4d45">प्रातिपदिकम्</text>
-        `;
-      } else {
-        col2Top = `
-          <rect x="305" y="38" width="220" height="156" rx="14" fill="#f7f4ee" stroke="#c8bcab" stroke-width="1.8" stroke-dasharray="6,5" />
-          <text x="415" y="106" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="18" font-weight="700" fill="#8b7d72">अकर्मकः धातुः</text>
-          <text x="415" y="132" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" fill="#8b7d72">अत्र कर्म नास्ति</text>
-          <text x="415" y="154" text-anchor="middle" font-size="12" fill="#9c8f85">(No Karma / Object)</text>
-        `;
-      }
-
-      const step1SVG = `
-        <g class="${clsFor(1, animateNow)}">
-          <rect class="box-main" x="25" y="26" width="230" height="68" rx="12" fill="${C_KARTR_B}" stroke="${C_KARTR}" stroke-width="2.2" />
-          <text x="88" y="57" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="21" font-weight="700" fill="${C_KARTR}">${item.kartaStem}</text>
-          <text x="140" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="#5c4d45">+</text>
-          <text x="197" y="55" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARTR}">${item.kartaSuf.split(' ')[0]}</text>
-          <text x="197" y="75" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" fill="#4a3a30">${item.kartaSuf.split(' ')[1] || ''}</text>
-          <text x="88" y="78" text-anchor="middle" font-size="11" fill="#5c4d45">प्रातिपदिकम्</text>
-          ${col2Top}
-          <rect class="box-main" x="615" y="26" width="185" height="68" rx="12" fill="${C_DHATU_B}" stroke="${C_DHATU}" stroke-width="2.2" />
-          <text x="707" y="58" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="21" font-weight="700" fill="${C_DHATU}">${item.dhatu.split(' ')[0]}</text>
-          <text x="707" y="79" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" fill="#5a2626">${item.dhatu.split(' ')[1] || '(धातुः)'}</text>
-          <text x="830" y="66" text-anchor="middle" font-size="22" font-weight="700" fill="#5c4d45">+</text>
-          <rect class="box-main" x="860" y="26" width="225" height="68" rx="12" fill="${C_TING_B}" stroke="${C_TING}" stroke-width="2.2" />
-          <text x="972" y="58" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="20" font-weight="700" fill="${C_TING}">${item.ting}</text>
-          <text x="972" y="79" text-anchor="middle" font-size="12" fill="#582c6e">तिङ्-प्रत्ययः (Verb Ending)</text>
-        </g>
-      `;
-
-      let step2SVG = '';
-      if (!isBhave) {
-        step2SVG = `
-          <g class="${clsFor(2, animateNow)}">
-            <line x1="707" y1="94" x2="707" y2="132" stroke="${C_DHATU}" stroke-width="2.2" marker-end="url(#arr-maroon)" />
-            <rect class="box-main" x="615" y="136" width="185" height="66" rx="11" fill="#f1faf2" stroke="${C_KARMA}" stroke-width="2" />
-            <text x="707" y="158" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARMA}">फलम् : ${item.phala}</text>
-            <text x="707" y="184" text-anchor="middle" font-size="11.5" fill="#476349">${item.phalaEn}</text>
-            <line x1="707" y1="234" x2="707" y2="206" stroke="${C_DHATU}" stroke-width="2" marker-end="url(#arr-maroon)" />
-            <rect x="665" y="209" width="84" height="19" rx="9" fill="#fffdf9" stroke="#e2c9c9" stroke-width="1" />
-            <text x="707" y="222" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="11.5" font-weight="700" fill="${C_DHATU}">फलानुकूलः</text>
-            <rect class="box-main" x="615" y="236" width="185" height="66" rx="11" fill="#fff5f5" stroke="${C_DHATU}" stroke-width="2" />
-            <text x="707" y="260" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_DHATU}">व्यापारः : ${item.vyapara}</text>
-            <text x="707" y="284" text-anchor="middle" font-size="11.5" fill="#6b3e3e">${item.vyaparaEn}</text>
-          </g>
-        `;
-      } else {
-        step2SVG = `
-          <g class="${clsFor(2, animateNow)}">
-            <line x1="707" y1="94" x2="707" y2="162" stroke="${C_DHATU}" stroke-width="2.2" marker-end="url(#arr-maroon)" />
-            <rect class="box-main" x="615" y="166" width="185" height="82" rx="11" fill="#fff5f5" stroke="${C_DHATU}" stroke-width="2.2" />
-            <text x="707" y="196" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="16.5" font-weight="700" fill="${C_DHATU}">व्यापारः (भावः)</text>
-            <text x="707" y="218" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" fill="#5a2626">${item.vyapara}</text>
-            <text x="707" y="237" text-anchor="middle" font-size="11.5" fill="#6b3e3e">${item.vyaparaEn}</text>
-          </g>
-        `;
-      }
-
-      const modes = ['कर्ता', 'कर्म', 'भावः'];
-      const modePills = modes.map((m, i) => {
-        const mx = 870 + i * 70;
-        const active = (m === item.activeMode);
-        const fill = active ? C_TING : '#f5f0f7';
-        const txt  = active ? '#ffffff' : '#9c86a6';
-        const strk = active ? C_TING : '#d9c8e0';
-        return `
-          <rect x="${mx}" y="162" width="64" height="28" rx="8" fill="${fill}" stroke="${strk}" stroke-width="1.5" />
-          <text x="${mx + 32}" y="181" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14" font-weight="700" fill="${txt}">${m}${active ? ' ✓' : ''}</text>
-        `;
-      }).join('');
-
-      const step3SVG = `
-        <g class="${clsFor(3, animateNow)}">
-          <line x1="972" y1="94" x2="972" y2="132" stroke="${C_TING}" stroke-width="2.2" marker-end="url(#arr-purple)" />
-          <rect class="box-main" x="860" y="136" width="225" height="94" rx="11" fill="#ffffff" stroke="${C_TING}" stroke-width="2" />
-          <text x="972" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="${C_TING}">तिङ्-अर्थः (त्रयः विकल्पाः)</text>
-          ${modePills}
-          <text x="972" y="216" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="${C_TING}">${item.activeModeSub}</text>
-          <line x1="914" y1="230" x2="914" y2="250" stroke="${C_KALA}" stroke-width="1.8" />
-          <rect class="box-main" x="860" y="252" width="108" height="56" rx="10" fill="#e0f2f1" stroke="${C_KALA}" stroke-width="1.8" />
-          <text x="914" y="274" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="${C_KALA}">कालः</text>
-          <text x="914" y="296" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13.5" fill="#184d47">${item.kala}</text>
-          <line x1="1031" y1="230" x2="1031" y2="250" stroke="${C_SANKHYA}" stroke-width="1.8" />
-          <rect class="box-main" x="977" y="252" width="108" height="56" rx="10" fill="#fbe9e7" stroke="${C_SANKHYA}" stroke-width="1.8" />
-          <text x="1031" y="274" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="${C_SANKHYA}">सङ्ख्या</text>
-          <text x="1031" y="296" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" fill="#7a2c14">${item.sankhya}</text>
-        </g>
-      `;
-
-      let step4SVG = '';
-      let step5SVG = '';
-
-      if (isKartari) {
-        step4SVG = `
-          <g class="${clsFor(4, animateNow)}">
-            <line x1="415" y1="94" x2="415" y2="132" stroke="${C_KARMA}" stroke-width="2" marker-end="url(#arr-green)" />
-            <rect class="box-main" x="300" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARMA}" stroke-width="2" />
-            <text x="415" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARMA}">${item.karmaSub}</text>
-            <text x="415" y="191" text-anchor="middle" font-size="12" fill="#476349">द्वितीया = फलाश्रयः (कर्मत्वम्)</text>
-          </g>
-          ${renderArrow('M 615 169 L 535 169', C_KARMA, 'आश्रयः', 575, 150, 66, 4, animateNow, 'arr-green')}
-        `;
-
-        step5SVG = `
-          <g class="${clsFor(5, animateNow)}">
-            <line x1="140" y1="94" x2="140" y2="132" stroke="${C_KARTR}" stroke-width="2" marker-end="url(#arr-blue)" />
-            <rect class="box-main" x="25" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARTR}" stroke-width="2" />
-            <text x="140" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="16" font-weight="700" fill="${C_KARTR}">${item.kartaSub}</text>
-            <text x="140" y="191" text-anchor="middle" font-size="12" fill="#2c4e78">प्रथमा (अभिहितः कर्ता)</text>
-          </g>
-          ${renderArrow('M 860 280 L 804 280', C_KALA, 'कालः', 831, 260, 48, 5, animateNow, 'arr-teal')}
-          ${renderArrow('M 707 302 L 707 356 Q 707 368 695 368 L 218 368 Q 206 368 206 356 L 206 212', C_KARTR, 'व्यापाराश्रय-सम्बन्धः (रामे व्यापारः)', 460, 368, 224, 5, animateNow, 'arr-blue')}
-          ${renderArrow('M 1031 308 L 1031 412 Q 1031 424 1019 424 L 152 424 Q 140 424 140 412 L 140 212', C_SANKHYA, 'सङ्ख्या-अन्वयः (कर्तरि एकत्वम्)', 540, 424, 210, 5, animateNow, 'arr-orange')}
-          ${renderArrow('M 1085 184 L 1094 184 Q 1106 184 1106 196 L 1106 468 Q 1106 480 1094 480 L 86 480 Q 74 480 74 468 L 74 212', C_TING, 'तिप् (कर्ता) → रामे अभेद-सम्बन्धः', 540, 480, 224, 5, animateNow, 'arr-purple')}
-        `;
-      } else if (isKarmani) {
-        step4SVG = `
-          <g class="${clsFor(4, animateNow)}">
-            <line x1="415" y1="94" x2="415" y2="132" stroke="${C_KARMA}" stroke-width="2" marker-end="url(#arr-green)" />
-            <rect class="box-main" x="300" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARMA}" stroke-width="2" />
-            <text x="415" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARMA}">${item.karmaSub}</text>
-            <text x="415" y="191" text-anchor="middle" font-size="12" fill="#476349">प्रथमा (अभिहितं कर्म)</text>
-          </g>
-          ${renderArrow('M 615 169 L 535 169', C_KARMA, 'आश्रयः', 575, 150, 66, 4, animateNow, 'arr-green')}
-          ${renderArrow('M 1085 184 L 1094 184 Q 1106 184 1106 196 L 1106 468 Q 1106 480 1094 480 L 387 480 Q 375 480 375 468 L 375 212', C_TING, 'ते (कर्म) → कर्मणि अभेद-सम्बन्धः', 750, 480, 224, 4, animateNow, 'arr-purple')}
-        `;
-
-        step5SVG = `
-          <g class="${clsFor(5, animateNow)}">
-            <line x1="140" y1="94" x2="140" y2="132" stroke="${C_KARTR}" stroke-width="2" marker-end="url(#arr-blue)" />
-            <rect class="box-main" x="25" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARTR}" stroke-width="2" />
-            <text x="140" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARTR}">${item.kartaSub}</text>
-            <text x="140" y="191" text-anchor="middle" font-size="12" fill="#7a3508">तृतीया (अनभिहितः कर्ता)</text>
-          </g>
-          ${renderArrow('M 860 280 L 804 280', C_KALA, 'कालः', 831, 260, 48, 5, animateNow, 'arr-teal')}
-          ${renderArrow('M 707 302 L 707 356 Q 707 368 695 368 L 152 368 Q 140 368 140 356 L 140 212', C_KARTR, 'व्यापाराश्रय-सम्बन्धः (तृतीया-द्वारा)', 325, 368, 224, 5, animateNow, 'arr-blue')}
-          ${renderArrow('M 1031 308 L 1031 412 Q 1031 424 1019 424 L 467 424 Q 455 424 455 412 L 455 212', C_SANKHYA, 'सङ्ख्या-अन्वयः (कर्मणि एकत्वम्!)', 750, 424, 214, 5, animateNow, 'arr-orange')}
-        `;
-      } else {
-        step4SVG = `
-          ${renderArrow('M 860 198 L 804 198', C_TING, 'भावः', 831, 178, 48, 4, animateNow, 'arr-purple')}
-        `;
-
-        step5SVG = `
-          <g class="${clsFor(5, animateNow)}">
-            <line x1="140" y1="94" x2="140" y2="132" stroke="${C_KARTR}" stroke-width="2" marker-end="url(#arr-blue)" />
-            <rect class="box-main" x="25" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARTR}" stroke-width="2" />
-            <text x="140" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARTR}">${item.kartaSub}</text>
-            <text x="140" y="191" text-anchor="middle" font-size="12" fill="#7a3508">तृतीया (अनभिहितः कर्ता)</text>
-          </g>
-          ${renderArrow('M 914 308 L 914 340 Q 914 352 902 352 L 772 352 Q 760 352 760 340 L 760 252', C_KALA, 'काल-अन्वयः (व्यापारे)', 845, 352, 140, 5, animateNow, 'arr-teal')}
-          ${renderArrow('M 1031 308 L 1031 398 Q 1031 410 1019 410 L 719 410 Q 707 410 707 398 L 707 252', C_SANKHYA, 'सङ्ख्या — नित्यम् एकवचनम् (भावे)', 875, 410, 224, 5, animateNow, 'arr-orange')}
-          ${renderArrow('M 655 248 L 655 456 Q 655 468 643 468 L 152 468 Q 140 468 140 456 L 140 212', C_KARTR, 'व्यापाराश्रय-सम्बन्धः (तृतीया-द्वारा)', 400, 468, 224, 5, animateNow, 'arr-blue')}
-        `;
-      }
-
-      svg.innerHTML = defs + colLabels + step1SVG + step2SVG + step3SVG + step4SVG + step5SVG;
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') changeStep(1);
-      if (e.key === 'ArrowLeft') changeStep(-1);
-    });
-
-    // =========================================
-    // 3. LIVE-CLASS GAMES (SECTION 6)
-    // =========================================
-    function switchGame(gKey, btn) {
-      document.querySelectorAll('.game-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById(`panel-${gKey}`).classList.add('active');
-    }
-
-    const g1Data = [
-      { prompt: '१. बालकः पुस्तकं पठति। (कर्ता: बालकः)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 0, exp: 'तिप्-प्रत्ययः कर्तारम् उक्तवान् → कर्ता अभिहितः → प्रथमा।' },
-      { prompt: '२. रामेण फलं खादितम्। (कर्ता: रामेण)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 1, exp: 'क्त-प्रत्ययः कर्म उक्तवान् → कर्ता अनभिहितः → तृतीया।' },
-      { prompt: '३. उपाध्यायः श्लोकस्य पाठकः। (कर्ता: उपाध्यायः)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 0, exp: 'ण्वुल्-प्रत्ययः कर्तरि विहितः → कर्ता अभिहितः → प्रथमा।' },
-      { prompt: '४. भक्तस्य नमनम्। (कर्ता: भक्तस्य)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 1, exp: 'ल्युट्-प्रत्ययः भावे विहितः → कर्ता अनभिहितः → षष्ठी।' },
-      { prompt: '५. शिष्येण गुरुः सेव्यते। (कर्ता: शिष्येण)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 1, exp: 'कर्मणि ते-प्रत्ययः कर्म उक्तवान् → कर्ता अनभिहितः → तृतीया।' }
-    ];
-
-    const g2Data = [
-      { prompt: '१. छात्रेण श्लोकस्य जिज्ञासा।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 1, exp: 'असाधु! ‘जिज्ञासा’ has the feminine ‘अ’-प्रत्यय (स्त्रियां क्तिन् 3.3.94), so Kartā MUST be Ṣaṣṭhī: छात्रस्य श्लोकस्य जिज्ञासा।' },
-      { prompt: '२. लतायाः प्रश्नः प्रष्टव्यः।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 0, exp: 'साधु! With Kṛtya suffix (-तव्य), Kartā optionally takes Ṣaṣṭhī (कृत्यानां कर्तरि वा 2.3.71).' },
-      { prompt: '३. महेशः ‘रामम्’ इति उक्तवान्। (Meaning: Maheśa uttered the word "Rāma")', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 1, exp: 'असाधु! With ‘इति’, Prathamā is used: महेशः ‘रामः’ इति उक्तवान्।' },
-      { prompt: '४. कृष्णेन जगतः कृतिः।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 0, exp: 'साधु! By उभयप्राप्तौ कर्मणि (2.3.66), Karma gets Ṣaṣṭhī (जगतः) and Kartā can take Tṛtīyā (कृष्णेन) or Ṣaṣṭhī (कृष्णस्य).' },
-      { prompt: '५. हरीशः गृहस्य निर्माता।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 0, exp: 'साधु! With agentive तृच् (निर्माता), Kartā is Abhihita (प्रथमा) and Karma takes Ṣaṣṭhī (गृहस्य).' }
-    ];
-
-    const g3Data = [
-      { prompt: '१. ________ देवः सेव्यः। (भक्त)', opts: ['भक्तेन', 'भक्तस्य', 'उभयमपि साधु (Both)'], ans: 2, exp: '‘सेव्यः’ is a Kṛtya form → by कृत्यानां कर्तरि वा (2.3.71), both भक्तेन and भक्तस्य are correct!' },
-      { prompt: '२. ________ गीतस्य पिपठिषा। (महेश)', opts: ['महेशेन', 'महेशस्य', 'उभयमपि साधु (Both)'], ans: 1, exp: '‘पिपठिषा’ ends in feminine ‘अ’-प्रत्यय → obligatory Ṣaṣṭhī: महेशस्य only!' },
-      { prompt: '३. ________ पुस्तकस्य पठनम्। (बालक)', opts: ['बालकेन', 'बालकस्य', 'उभयमपि साधु (Both)'], ans: 2, exp: 'Both Kartā and Karma are Anabhihita → by उभयप्राप्तौ कर्मणि (2.3.66), both बालकेन and बालकस्य are valid!' },
-      { prompt: '४. महेशः ________ इति उक्तवान्। (राम)', opts: ['रामः', 'रामम्', 'रामेण'], ans: 0, exp: 'इति-शब्दस्य प्रयोगे प्रथमा विभक्तिः → रामः।' },
-      { prompt: '५. ________ ग्रन्थः पठ्यते। (राम)', opts: ['रामः', 'रामेण', 'रामस्य'], ans: 1, exp: 'In Karmaṇi tiṅanta (पठ्यते), Anabhihita Kartā takes Tṛtīyā (कर्तृकरणयोस्तृतीया) → रामेण।' }
-    ];
-
-    const g4Data = [
-      { prompt: '१. लोकहितं मया / मम करणीयम्।', opts: ['कर्तृकरणयोस्तृतीया', 'कृत्यानां कर्तरि वा', 'उभयप्राप्तौ कर्मणि'], ans: 1, exp: 'कृत्यानां कर्तरि वा (2.3.71) gives optional Ṣaṣṭhī/Tṛtīyā with Kṛtya suffixes like अनीयर्.' },
-      { prompt: '२. भगवान् जगतः कर्ता।', opts: ['कर्तृकर्मणोः कृति', 'कृत्यानां कर्तरि वा', 'प्रातिपदिकार्थ...'], ans: 0, exp: 'कर्तृकर्मणोः कृति (2.3.65) gives Ṣaṣṭhī to Karma (जगतः) with agentive तृच् (कर्ता).' },
-      { prompt: '३. भक्तेन / भक्तस्य देवस्य नमनम्।', opts: ['कर्तृकरणयोस्तृतीया', 'उभयप्राप्तौ कर्मणि', 'कृत्यानां कर्तरि वा'], ans: 1, exp: 'उभयप्राप्तौ कर्मणि (2.3.66) applies when both Kartā and Karma are unexpressed with a Bhāva Kṛdanta.' },
-      { prompt: '४. रामः वनं गच्छति। (रामः इत्यत्र प्रथमा)', opts: ['कर्तृकरणयोस्तृतीया', 'प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा', 'कर्तृकर्मणोः कृति'], ans: 1, exp: 'Since Kartā is already expressed by तिप्, Prathamā is added by 2.3.46 in the sense of Prātipadikārtha.' }
-    ];
-
-    let score = 0;
-    const totalQ = g1Data.length + g2Data.length + g3Data.length + g4Data.length;
-    const answered = new Set();
-
-    function renderGame(list, boxId, prefix) {
-      const box = document.getElementById(boxId);
-      box.innerHTML = '';
-      list.forEach((item, idx) => {
-        const qId = `${prefix}-${idx}`;
-        const card = document.createElement('div');
-        card.className = 'q-card';
-        card.innerHTML = `
-          <div class="q-prompt skt">${item.prompt}</div>
-          <div class="opt-row" id="opts-${qId}"></div>
-          <div class="fb" id="fb-${qId}"></div>
-        `;
-        const optRow = card.querySelector(`#opts-${qId}`);
-        item.opts.forEach((text, oIdx) => {
-          const btn = document.createElement('button');
-          btn.className = 'opt-btn skt';
-          btn.textContent = text;
-          btn.onclick = () => checkAns(qId, oIdx, item.ans, item.exp, optRow, btn);
-          optRow.appendChild(btn);
-        });
-        box.appendChild(card);
-      });
-    }
-
-    function checkAns(qId, chosen, correct, exp, optRow, clickedBtn) {
-      if (answered.has(qId)) return;
-      answered.add(qId);
-      const btns = optRow.querySelectorAll('button');
-      btns.forEach((b, i) => {
-        b.disabled = true;
-        if (i === correct) b.classList.add('correct');
-      });
-      const fb = document.getElementById(`fb-${qId}`);
-      fb.classList.add('show');
-      if (chosen === correct) {
-        score++;
-        document.getElementById('score-val').textContent = score;
-        fb.classList.add('ok');
-        fb.innerHTML = `✓ <strong>समीचीनम् (Correct)!</strong> ${exp}`;
-      } else {
-        clickedBtn.classList.add('wrong');
-        fb.classList.add('err');
-        fb.innerHTML = `✗ <strong>Not quite.</strong> ${exp}`;
-      }
-    }
-
-    function resetAllGames() {
-      score = 0;
-      answered.clear();
-      document.getElementById('score-val').textContent = '0';
-      document.getElementById('score-total').textContent = totalQ;
-      renderGame(g1Data, 'g1-box', 'g1');
-      renderGame(g2Data, 'g2-box', 'g2');
-      renderGame(g3Data, 'g3-box', 'g3');
-      renderGame(g4Data, 'g4-box', 'g4');
-    }
-
-    // Initialize all widgets
-    toggleUbhaya('both', null);
-    renderExampleButtons();
-    renderChart(6);
-    resetAllGames();
-  </script>
-</body>
-</html>
+        const mSufParts = item.karmaSuf.split(' ');
+        const mSufMain = mSufParts[0];
+        const mSufRest = mSufParts.slice(1).join(' ');
+       
