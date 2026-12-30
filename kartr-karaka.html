@@ -2146,3 +2146,284 @@
         const mSufMain = mSufParts[0];
         const mSufRest = mSufParts.slice(1).join(' ');
        
+        col2Top = `
+          <rect class="box-main" x="300" y="26" width="230" height="68" rx="12" fill="${C_KARMA_B}" stroke="${C_KARMA}" stroke-width="2.2" />
+          <text x="362" y="57" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="21" font-weight="700" fill="${C_KARMA}">${item.karmaStem}</text>
+          <text x="415" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="#5c4d45">+</text>
+          <text x="472" y="55" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARMA}">${mSufMain}</text>
+          <text x="472" y="75" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" fill="${mCol.sub}">${mSufRest}</text>
+          <text x="362" y="78" text-anchor="middle" font-size="11" fill="#5c4d45">प्रातिपदिकम्</text>
+        `;
+      } else {
+        col2Top = `
+          <rect x="305" y="38" width="220" height="156" rx="14" fill="#f7f4ee" stroke="#c8bcab" stroke-width="1.8" stroke-dasharray="6,5" />
+          <text x="415" y="106" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="18" font-weight="700" fill="#8b7d72">${item.emptyKarmaTitle}</text>
+          <text x="415" y="132" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" fill="#8b7d72">${item.emptyKarmaSub}</text>
+          <text x="415" y="154" text-anchor="middle" font-size="11.5" fill="#9c8f85">${item.emptyKarmaEn}</text>
+        `;
+      }
+
+      const step1SVG = `
+        <g class="${clsFor(1, animateNow)}">
+          <rect class="box-main" x="25" y="26" width="230" height="68" rx="12" fill="${C_KARTR_B}" stroke="${C_KARTR}" stroke-width="2.2" />
+          <text x="88" y="57" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="21" font-weight="700" fill="${C_KARTR}">${item.kartaStem}</text>
+          <text x="140" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="#5c4d45">+</text>
+          <text x="197" y="55" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARTR}">${kSufMain}</text>
+          <text x="197" y="75" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" fill="${kCol.sub}">${kSufRest}</text>
+          <text x="88" y="78" text-anchor="middle" font-size="11" fill="#5c4d45">प्रातिपदिकम्</text>
+          ${col2Top}
+          <rect class="box-main" x="615" y="26" width="185" height="68" rx="12" fill="${C_DHATU_B}" stroke="${C_DHATU}" stroke-width="2.2" />
+          <text x="707" y="58" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="21" font-weight="700" fill="${C_DHATU}">${item.dhatu.split(' ')[0]}</text>
+          <text x="707" y="79" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13" fill="#5a2626">${item.dhatu.split(' ')[1] || '(धातुः)'}</text>
+          <text x="830" y="66" text-anchor="middle" font-size="22" font-weight="700" fill="#5c4d45">+</text>
+          <rect class="box-main" x="860" y="26" width="225" height="68" rx="12" fill="${C_TING_B}" stroke="${C_TING}" stroke-width="2.2" />
+          <text x="972" y="58" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="19.5" font-weight="700" fill="${C_TING}">${item.suf}</text>
+          <text x="972" y="79" text-anchor="middle" font-size="12" fill="#582c6e">${modeCfg.sufBoxSub}</text>
+        </g>
+      `;
+
+      let step2SVG = '';
+      if (!isBhave) {
+        step2SVG = `
+          <g class="${clsFor(2, animateNow)}">
+            <line x1="707" y1="94" x2="707" y2="132" stroke="${C_DHATU}" stroke-width="2.2" marker-end="url(#arr-maroon)" />
+            <rect class="box-main" x="615" y="136" width="185" height="66" rx="11" fill="#f1faf2" stroke="#2e7d32" stroke-width="2" />
+            <text x="707" y="158" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" font-weight="700" fill="#2e7d32">फलम् : ${item.phala}</text>
+            <text x="707" y="184" text-anchor="middle" font-size="11.2" fill="#476349">${item.phalaEn}</text>
+            <line x1="707" y1="234" x2="707" y2="206" stroke="${C_DHATU}" stroke-width="2" marker-end="url(#arr-maroon)" />
+            <rect x="665" y="209" width="84" height="19" rx="9" fill="#fffdf9" stroke="#e2c9c9" stroke-width="1" />
+            <text x="707" y="222" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="11.5" font-weight="700" fill="${C_DHATU}">फलानुकूलः</text>
+            <rect class="box-main" x="615" y="236" width="185" height="66" rx="11" fill="#fff5f5" stroke="${C_DHATU}" stroke-width="2" />
+            <text x="707" y="260" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" font-weight="700" fill="${C_DHATU}">व्यापारः : ${item.vyapara}</text>
+            <text x="707" y="284" text-anchor="middle" font-size="11.2" fill="#6b3e3e">${item.vyaparaEn}</text>
+          </g>
+        `;
+      } else {
+        step2SVG = `
+          <g class="${clsFor(2, animateNow)}">
+            <line x1="707" y1="94" x2="707" y2="162" stroke="${C_DHATU}" stroke-width="2.2" marker-end="url(#arr-maroon)" />
+            <rect class="box-main" x="615" y="166" width="185" height="82" rx="11" fill="#fff5f5" stroke="${C_DHATU}" stroke-width="2.2" />
+            <text x="707" y="196" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="16.5" font-weight="700" fill="${C_DHATU}">व्यापारः (भावः)</text>
+            <text x="707" y="218" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" fill="#5a2626">${item.vyapara}</text>
+            <text x="707" y="237" text-anchor="middle" font-size="11.5" fill="#6b3e3e">${item.vyaparaEn}</text>
+          </g>
+        `;
+      }
+
+      const modes = ['कर्ता', 'कर्म', 'भावः'];
+      const modePills = modes.map((m, i) => {
+        const mx = 870 + i * 70;
+        const active = (m === item.activeMode);
+        const fill = active ? C_TING : '#f5f0f7';
+        const txt  = active ? '#ffffff' : '#9c86a6';
+        const strk = active ? C_TING : '#d9c8e0';
+        return `
+          <rect x="${mx}" y="162" width="64" height="28" rx="8" fill="${fill}" stroke="${strk}" stroke-width="1.5" />
+          <text x="${mx + 32}" y="181" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14" font-weight="700" fill="${txt}">${m}${active ? ' ✓' : ''}</text>
+        `;
+      }).join('');
+
+      const step3SVG = `
+        <g class="${clsFor(3, animateNow)}">
+          <line x1="972" y1="94" x2="972" y2="132" stroke="${C_TING}" stroke-width="2.2" marker-end="url(#arr-purple)" />
+          <rect class="box-main" x="860" y="136" width="225" height="94" rx="11" fill="#ffffff" stroke="${C_TING}" stroke-width="2" />
+          <text x="972" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="${C_TING}">${modeCfg.sufMeaningHead}</text>
+          ${modePills}
+          <text x="972" y="216" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14.5" font-weight="700" fill="${C_TING}">${item.activeModeSub}</text>
+          <line x1="914" y1="230" x2="914" y2="250" stroke="${C_KALA}" stroke-width="1.8" />
+          <rect class="box-main" x="860" y="252" width="108" height="56" rx="10" fill="#e0f2f1" stroke="${C_KALA}" stroke-width="1.8" />
+          <text x="914" y="274" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="14" font-weight="700" fill="${C_KALA}">${item.leftAttrTitle}</text>
+          <text x="914" y="295" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.5" fill="#184d47">${item.leftAttrVal}</text>
+          <line x1="1031" y1="230" x2="1031" y2="250" stroke="${C_SANKHYA}" stroke-width="1.8" />
+          <rect class="box-main" x="977" y="252" width="108" height="56" rx="10" fill="#fbe9e7" stroke="${C_SANKHYA}" stroke-width="1.8" />
+          <text x="1031" y="274" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="13.5" font-weight="700" fill="${C_SANKHYA}">${item.rightAttrTitle}</text>
+          <text x="1031" y="295" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="12.2" fill="#7a2c14">${item.rightAttrVal}</text>
+        </g>
+      `;
+
+      let step4SVG = '';
+      let step5SVG = '';
+
+      if (isKartari) {
+        step4SVG = `
+          <g class="${clsFor(4, animateNow)}">
+            <line x1="415" y1="94" x2="415" y2="132" stroke="${C_KARMA}" stroke-width="2" marker-end="url(#arr-karma)" />
+            <rect class="box-main" x="300" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARMA}" stroke-width="2" />
+            <text x="415" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" font-weight="700" fill="${C_KARMA}">${item.karmaSub}</text>
+            <text x="415" y="191" text-anchor="middle" font-size="11.8" fill="${mCol.sub}">${item.karmaCaseNote}</text>
+          </g>
+          ${renderArrow('M 615 169 L 535 169', C_KARMA, 'आश्रयः', 575, 150, 66, 4, animateNow, 'arr-karma')}
+        `;
+
+        step5SVG = `
+          <g class="${clsFor(5, animateNow)}">
+            <line x1="140" y1="94" x2="140" y2="132" stroke="${C_KARTR}" stroke-width="2" marker-end="url(#arr-karta)" />
+            <rect class="box-main" x="25" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARTR}" stroke-width="2" />
+            <text x="140" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15.5" font-weight="700" fill="${C_KARTR}">${item.kartaSub}</text>
+            <text x="140" y="191" text-anchor="middle" font-size="11.8" fill="${kCol.sub}">${item.kartaCaseNote}</text>
+          </g>
+          ${renderArrow('M 860 280 L 804 280', C_KALA, item.leftAttrTitle, 831, 260, 50, 5, animateNow, 'arr-teal')}
+          ${renderArrow('M 707 302 L 707 356 Q 707 368 695 368 L 218 368 Q 206 368 206 356 L 206 212', C_KARTR, item.arrowVyapara, 460, 368, 240, 5, animateNow, 'arr-karta')}
+          ${renderArrow('M 1031 308 L 1031 412 Q 1031 424 1019 424 L 152 424 Q 140 424 140 412 L 140 212', C_SANKHYA, item.arrowRightAttr, 540, 424, 242, 5, animateNow, 'arr-orange')}
+          ${renderArrow('M 1085 184 L 1094 184 Q 1106 184 1106 196 L 1106 468 Q 1106 480 1094 480 L 86 480 Q 74 480 74 468 L 74 212', C_TING, item.arrowAbheda, 540, 480, 248, 5, animateNow, 'arr-purple')}
+        `;
+      } else if (isKarmani) {
+        step4SVG = `
+          <g class="${clsFor(4, animateNow)}">
+            <line x1="415" y1="94" x2="415" y2="132" stroke="${C_KARMA}" stroke-width="2" marker-end="url(#arr-karma)" />
+            <rect class="box-main" x="300" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARMA}" stroke-width="2" />
+            <text x="415" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" font-weight="700" fill="${C_KARMA}">${item.karmaSub}</text>
+            <text x="415" y="191" text-anchor="middle" font-size="11.8" fill="${mCol.sub}">${item.karmaCaseNote}</text>
+          </g>
+          ${renderArrow('M 615 169 L 535 169', C_KARMA, 'आश्रयः', 575, 150, 66, 4, animateNow, 'arr-karma')}
+          ${renderArrow('M 1085 184 L 1094 184 Q 1106 184 1106 196 L 1106 468 Q 1106 480 1094 480 L 387 480 Q 375 480 375 468 L 375 212', C_TING, item.arrowAbheda, 745, 480, 248, 4, animateNow, 'arr-purple')}
+        `;
+
+        step5SVG = `
+          <g class="${clsFor(5, animateNow)}">
+            <line x1="140" y1="94" x2="140" y2="132" stroke="${C_KARTR}" stroke-width="2" marker-end="url(#arr-karta)" />
+            <rect class="box-main" x="25" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARTR}" stroke-width="2" />
+            <text x="140" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" font-weight="700" fill="${C_KARTR}">${item.kartaSub}</text>
+            <text x="140" y="191" text-anchor="middle" font-size="11.8" fill="${kCol.sub}">${item.kartaCaseNote}</text>
+          </g>
+          ${renderArrow('M 860 280 L 804 280', C_KALA, item.leftAttrTitle, 831, 260, 50, 5, animateNow, 'arr-teal')}
+          ${renderArrow('M 707 302 L 707 356 Q 707 368 695 368 L 152 368 Q 140 368 140 356 L 140 212', C_KARTR, item.arrowVyapara, 345, 368, 240, 5, animateNow, 'arr-karta')}
+          ${renderArrow('M 1031 308 L 1031 412 Q 1031 424 1019 424 L 467 424 Q 455 424 455 412 L 455 212', C_SANKHYA, item.arrowRightAttr, 745, 424, 244, 5, animateNow, 'arr-orange')}
+        `;
+      } else {
+        step4SVG = `
+          ${renderArrow('M 860 198 L 804 198', C_TING, 'भावः', 831, 178, 48, 4, animateNow, 'arr-purple')}
+        `;
+
+        step5SVG = `
+          <g class="${clsFor(5, animateNow)}">
+            <line x1="140" y1="94" x2="140" y2="132" stroke="${C_KARTR}" stroke-width="2" marker-end="url(#arr-karta)" />
+            <rect class="box-main" x="25" y="136" width="230" height="72" rx="11" fill="#ffffff" stroke="${C_KARTR}" stroke-width="2" />
+            <text x="140" y="164" text-anchor="middle" font-family="'Tiro Devanagari Sanskrit', serif" font-size="15" font-weight="700" fill="${C_KARTR}">${item.kartaSub}</text>
+            <text x="140" y="191" text-anchor="middle" font-size="11.8" fill="${kCol.sub}">${item.kartaCaseNote}</text>
+          </g>
+          ${renderArrow('M 914 308 L 914 340 Q 914 352 902 352 L 772 352 Q 760 352 760 340 L 760 252', C_KALA, item.arrowLeftAttr, 845, 352, 162, 5, animateNow, 'arr-teal')}
+          ${renderArrow('M 1031 308 L 1031 398 Q 1031 410 1019 410 L 719 410 Q 707 410 707 398 L 707 252', C_SANKHYA, item.arrowRightAttr, 875, 410, 240, 5, animateNow, 'arr-orange')}
+          ${renderArrow('M 655 248 L 655 456 Q 655 468 643 468 L 152 468 Q 140 468 140 456 L 140 212', C_KARTR, item.arrowVyapara, 400, 468, 268, 5, animateNow, 'arr-karta')}
+        `;
+      }
+
+      svg.innerHTML = defs + colLabels + step1SVG + step2SVG + step3SVG + step4SVG + step5SVG;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeStep(1);
+      if (e.key === 'ArrowLeft') changeStep(-1);
+    });
+
+    // =========================================
+    // 3. LIVE-CLASS GAMES (SECTION 6)
+    // =========================================
+    function switchGame(gKey, btn) {
+      document.querySelectorAll('.game-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${gKey}`).classList.add('active');
+    }
+
+    const g1Data = [
+      { prompt: '१. बालकः पुस्तकं पठति। (कर्ता: बालकः)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 0, exp: 'तिप्-प्रत्ययः कर्तारम् उक्तवान् → कर्ता अभिहितः → प्रथमा।' },
+      { prompt: '२. रामेण फलं खादितम्। (कर्ता: रामेण)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 1, exp: 'क्त-प्रत्ययः कर्म उक्तवान् → कर्ता अनभिहितः → तृतीया।' },
+      { prompt: '३. उपाध्यायः श्लोकस्य पाठकः। (कर्ता: उपाध्यायः)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 0, exp: 'ण्वुल्-प्रत्ययः कर्तरि विहितः → कर्ता अभिहितः → प्रथमा।' },
+      { prompt: '४. भक्तस्य नमनम्। (कर्ता: भक्तस्य)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 1, exp: 'ल्युट्-प्रत्ययः भावे विहितः → कर्ता अनभिहितः → षष्ठी।' },
+      { prompt: '५. शिष्येण गुरुः सेव्यते। (कर्ता: शिष्येण)', opts: ['अभिहितः (Expressed)', 'अनभिहितः (Unexpressed)'], ans: 1, exp: 'कर्मणि ते-प्रत्ययः कर्म उक्तवान् → कर्ता अनभिहितः → तृतीया।' }
+    ];
+
+    const g2Data = [
+      { prompt: '१. छात्रेण श्लोकस्य जिज्ञासा।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 1, exp: 'असाधु! ‘जिज्ञासा’ has the feminine ‘अ’-प्रत्यय (स्त्रियां क्तिन् 3.3.94), so Kartā MUST be Ṣaṣṭhī: छात्रस्य श्लोकस्य जिज्ञासा।' },
+      { prompt: '२. लतायाः प्रश्नः प्रष्टव्यः।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 0, exp: 'साधु! With Kṛtya suffix (-तव्य), Kartā optionally takes Ṣaṣṭhī (कृत्यानां कर्तरि वा 2.3.71).' },
+      { prompt: '३. महेशः ‘रामम्’ इति उक्तवान्। (Meaning: Maheśa uttered the word "Rāma")', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 1, exp: 'असाधु! With ‘इति’, Prathamā is used: महेशः ‘रामः’ इति उक्तवान्।' },
+      { prompt: '४. कृष्णेन जगतः कृतिः।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 0, exp: 'साधु! By उभयप्राप्तौ कर्मणि (2.3.66), Karma gets Ṣaṣṭhī (जगतः) and Kartā can take Tṛtīyā (कृष्णेन) or Ṣaṣṭhī (कृष्णस्य).' },
+      { prompt: '५. हरीशः गृहस्य निर्माता।', opts: ['साधु (Correct)', 'असाधु (Incorrect)'], ans: 0, exp: 'साधु! With agentive तृच् (निर्माता), Kartā is Abhihita (प्रथमा) and Karma takes Ṣaṣṭhī (गृहस्य).' }
+    ];
+
+    const g3Data = [
+      { prompt: '१. ________ देवः सेव्यः। (भक्त)', opts: ['भक्तेन', 'भक्तस्य', 'उभयमपि साधु (Both)'], ans: 2, exp: '‘सेव्यः’ is a Kṛtya form → by कृत्यानां कर्तरि वा (2.3.71), both भक्तेन and भक्तस्य are correct!' },
+      { prompt: '२. ________ गीतस्य पिपठिषा। (महेश)', opts: ['महेशेन', 'महेशस्य', 'उभयमपि साधु (Both)'], ans: 1, exp: '‘पिपठिषा’ ends in feminine ‘अ’-प्रत्यय → obligatory Ṣaṣṭhī: महेशस्य only!' },
+      { prompt: '३. ________ पुस्तकस्य पठनम्। (बालक)', opts: ['बालकेन', 'बालकस्य', 'उभयमपि साधु (Both)'], ans: 2, exp: 'Both Kartā and Karma are Anabhihita → by उभयप्राप्तौ कर्मणि (2.3.66), both बालकेन and बालकस्य are valid!' },
+      { prompt: '४. महेशः ________ इति उक्तवान्। (राम)', opts: ['रामः', 'रामम्', 'रामेण'], ans: 0, exp: 'इति-शब्दस्य प्रयोगे प्रथमा विभक्तिः → रामः।' },
+      { prompt: '५. ________ ग्रन्थः पठ्यते। (राम)', opts: ['रामः', 'रामेण', 'रामस्य'], ans: 1, exp: 'In Karmaṇi tiṅanta (पठ्यते), Anabhihita Kartā takes Tṛtīyā (कर्तृकरणयोस्तृतीया) → रामेण।' }
+    ];
+
+    const g4Data = [
+      { prompt: '१. लोकहितं मया / मम करणीयम्।', opts: ['कर्तृकरणयोस्तृतीया', 'कृत्यानां कर्तरि वा', 'उभयप्राप्तौ कर्मणि'], ans: 1, exp: 'कृत्यानां कर्तरि वा (2.3.71) gives optional Ṣaṣṭhī/Tṛtīyā with Kṛtya suffixes like अनीयर्.' },
+      { prompt: '२. भगवान् जगतः कर्ता।', opts: ['कर्तृकर्मणोः कृति', 'कृत्यानां कर्तरि वा', 'प्रातिपदिकार्थ...'], ans: 0, exp: 'कर्तृकर्मणोः कृति (2.3.65) gives Ṣaṣṭhī to Karma (जगतः) with agentive तृच् (कर्ता).' },
+      { prompt: '३. भक्तेन / भक्तस्य देवस्य नमनम्।', opts: ['कर्तृकरणयोस्तृतीया', 'उभयप्राप्तौ कर्मणि', 'कृत्यानां कर्तरि वा'], ans: 1, exp: 'उभयप्राप्तौ कर्मणि (2.3.66) applies when both Kartā and Karma are unexpressed with a Bhāva Kṛdanta.' },
+      { prompt: '४. रामः वनं गच्छति। (रामः इत्यत्र प्रथमा)', opts: ['कर्तृकरणयोस्तृतीया', 'प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा', 'कर्तृकर्मणोः कृति'], ans: 1, exp: 'Since Kartā is already expressed by तिप्, Prathamā is added by 2.3.46 in the sense of Prātipadikārtha.' }
+    ];
+
+    let score = 0;
+    const totalQ = g1Data.length + g2Data.length + g3Data.length + g4Data.length;
+    const answered = new Set();
+
+    function renderGame(list, boxId, prefix) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = '';
+      list.forEach((item, idx) => {
+        const qId = `${prefix}-${idx}`;
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <div class="q-prompt skt">${item.prompt}</div>
+          <div class="opt-row" id="opts-${qId}"></div>
+          <div class="fb" id="fb-${qId}"></div>
+        `;
+        const optRow = card.querySelector(`#opts-${qId}`);
+        item.opts.forEach((text, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn skt';
+          btn.textContent = text;
+          btn.onclick = () => checkAns(qId, oIdx, item.ans, item.exp, optRow, btn);
+          optRow.appendChild(btn);
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function checkAns(qId, chosen, correct, exp, optRow, clickedBtn) {
+      if (answered.has(qId)) return;
+      answered.add(qId);
+      const btns = optRow.querySelectorAll('button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+      });
+      const fb = document.getElementById(`fb-${qId}`);
+      fb.classList.add('show');
+      if (chosen === correct) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        fb.classList.add('ok');
+        fb.innerHTML = `✓ <strong>समीचीनम् (Correct)!</strong> ${exp}`;
+      } else {
+        clickedBtn.classList.add('wrong');
+        fb.classList.add('err');
+        fb.innerHTML = `✗ <strong>Not quite.</strong> ${exp}`;
+      }
+    }
+
+    function resetAllGames() {
+      score = 0;
+      answered.clear();
+      document.getElementById('score-val').textContent = '0';
+      document.getElementById('score-total').textContent = totalQ;
+      renderGame(g1Data, 'g1-box', 'g1');
+      renderGame(g2Data, 'g2-box', 'g2');
+      renderGame(g3Data, 'g3-box', 'g3');
+      renderGame(g4Data, 'g4-box', 'g4');
+    }
+
+    // Initialize all widgets
+    toggleUbhaya('both', null);
+    renderPrayogaButtons();
+    renderExampleButtons();
+    renderChart(6, false);
+    resetAllGames();
+  </script>
+</body>
+</html>
